@@ -1,0 +1,201 @@
+<!-- Breadcrumb -->
+<div class="breadcrumb-card mb-25 d-md-flex align-items-center justify-content-between">
+    <h5 class="mb-0">
+        {{ editMode ? 'Edit Product' : 'Create Product' }}
+    </h5>
+    <ol class="breadcrumb list-unstyled mt-0 mb-0 pl-0">
+        <li class="breadcrumb-item position-relative">
+            <a routerLink="/crm" class="d-inline-block position-relative">
+                <i class="ri-home-8-line"></i>
+                Dashboard
+            </a>
+        </li>
+        <li class="breadcrumb-item position-relative">
+            LMS
+        </li>
+        <li class="breadcrumb-item position-relative">
+            Products
+        </li>
+        <li class="breadcrumb-item position-relative">
+            {{ editMode ? 'Edit Product' : 'Create Product' }}
+        </li>
+    </ol>
+</div>
+
+<!-- Create Product -->
+<form [formGroup]="courseForm" (ngSubmit)="createCourse()">
+    <div class="row">
+        <div class="col-xxl-12 col-xxxl-12">
+            <mat-card class="daxa-card create-course-card mb-25 border-radius bg-white border-none d-block">
+                <mat-card-header>
+                    <mat-card-title>
+                        <h5 class="mb-0">
+                            
+                                        {{ editMode ? 'Edit Product' : 'Add Product' }}
+
+                        </h5>
+                    </mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                    <div class="row">
+
+                         <div class="col-sm-3">
+                            <div class="mb-25">
+                                <label class="main-label d-block lh-1 text-black">
+                                    Product Category
+                                </label>
+                                <mat-form-field>
+                                    <mat-label>
+                                        Select
+                                    </mat-label>
+                                    <mat-select formControlName="category">
+                                        @for (tag of tagsList; track tag) {
+                                        <mat-option [value]="tag">{{tag}}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-3">
+                            <div class="mb-25">
+                                <label class="main-label d-block lh-1 text-black">
+                                    Product Code
+                                </label>
+                                <mat-form-field>
+                                    <mat-label>
+                                        Enter product code
+                                    </mat-label>
+                                    <input matInput formControlName="product_code">
+                                </mat-form-field>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-3">
+                            <div class="mb-25">
+                                <label class="main-label d-block lh-1 text-black">
+                                    Product Title
+                                </label>
+                                <mat-form-field>
+                                    <mat-label>
+                                        Product title
+                                    </mat-label>
+                                    <input matInput formControlName="service_name">
+                                </mat-form-field>
+                            </div>
+                        </div>
+
+                       <div class="col-sm-3">
+                            <div class="mb-25">
+                                <label class="main-label d-block lh-1 text-black">
+                                    Spec
+                                </label>
+                                <mat-form-field>
+                                    <mat-label>
+                                        Enter spec
+                                    </mat-label>
+                                    <input matInput formControlName="spec">
+                                </mat-form-field>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-3">
+                            <div class="mb-25">
+                                <label class="main-label d-block lh-1 text-black">
+                                    Product Price
+                                </label>
+                                <mat-form-field>
+                                    <mat-label>
+                                        Enter rate
+                                    </mat-label>
+                                    <input type="number" matInput formControlName="price">
+                                </mat-form-field>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-3">
+                            <div class="mb-25">
+                                <label class="main-label d-block lh-1 text-black">
+                                    Tax %
+                                </label>
+                                <mat-form-field>
+                                    <mat-label>
+                                        Enter tax %
+                                    </mat-label>
+                                    <input placeholder="5 or 10" type="number" matInput formControlName="tax">
+                                </mat-form-field>
+                            </div>
+                        </div>
+
+                        
+
+                       
+
+
+                        <div class="col-md-4 col-sm-6"  *ngIf="editMode">
+                            <div class="mb-25">
+                                <label class="main-label d-block lh-1 text-black">
+                                     Status
+                                </label>
+                                <mat-form-field>
+                                    <mat-label>
+                                        Select  status
+                                    </mat-label>
+                                    <mat-select formControlName="status">
+                                        <mat-option [value]="true">Active</mat-option>
+                                        <mat-option [value]="false">Inactive</mat-option>
+
+                                    </mat-select>
+                                </mat-form-field>
+
+                            </div>
+                        </div>
+
+
+
+
+                       <div class="col-sm-12">
+  <div class="mb-25">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Product Description</mat-label>
+      <textarea
+        matInput
+        id="description"
+        rows="5"
+        formControlName="description"
+        placeholder="Enter description">
+      </textarea>
+    </mat-form-field>
+  </div>
+</div>
+
+                        <!-- <div class="col-sm-12">
+                            <div class="mb-25">
+                                <label class="main-label d-block lh-1 text-black">
+                                    Product Avatar
+                                </label>
+                                <file-upload class="file-uploader" [multiple]="multiple"></file-upload>
+                            </div>
+                        </div> -->
+
+                        <div class="btn-box">
+
+                            <button mat-button type="submit">
+                                <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-1" role="status"
+                                    aria-hidden="true"></span>
+
+                                {{ editMode ? 'Edit Product' : 'Create Product' }}
+
+                            </button>
+
+                            <!-- <button mat-button>
+                    Cancel
+                </button> -->
+                        </div>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+        </div>
+
+    </div>
+</form>

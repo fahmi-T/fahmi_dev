@@ -1,0 +1,189 @@
+<!-- Breadcrumb -->
+<div class="breadcrumb-card mb-25 d-md-flex align-items-center justify-content-between">
+    <h5 class="mb-0">Reports</h5>
+    <ol class="breadcrumb list-unstyled mt-0 mb-0 pl-0">
+        <li class="breadcrumb-item position-relative">
+            <a routerLink="/" class="d-inline-block position-relative">
+                <i class="ri-home-8-line"></i>
+                Dashboard
+            </a>
+        </li>
+        <li class="breadcrumb-item position-relative">Reports</li>
+    </ol>
+</div>
+
+<mat-card class="daxa-card report-card mb-25 border-radius bg-white border-none d-block">
+    <mat-card-content>
+        <!-- <div class="filters-card">
+            <div class="filters-title">Filters</div>
+            <div class="filters-grid">
+                <mat-form-field appearance="outline">
+                    <mat-label>From Date</mat-label>
+                    <input matInput [matDatepicker]="fromPicker" [(ngModel)]="filters.from_date" />
+                    <mat-datepicker-toggle matSuffix [for]="fromPicker"></mat-datepicker-toggle>
+                    <mat-datepicker #fromPicker></mat-datepicker>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>To Date</mat-label>
+                    <input matInput [matDatepicker]="toPicker" [(ngModel)]="filters.to_date" />
+                    <mat-datepicker-toggle matSuffix [for]="toPicker"></mat-datepicker-toggle>
+                    <mat-datepicker #toPicker></mat-datepicker>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Campaign</mat-label>
+                    <mat-select [(ngModel)]="filters.campaign">
+                        <mat-option class="select-search-option" disabled>
+                            <div (click)="$event.stopPropagation()"
+                                (keydown)="$event.stopPropagation()">
+                                <mat-form-field appearance="outline" class="w-100 select-search-field">
+                                    <input [ngModelOptions]="{standalone: true}" matInput
+                                        [(ngModel)]="campaignSearch" (keyup)="searchCampaigns()"
+                                        placeholder="Search campaign...">
+                                </mat-form-field>
+                            </div>
+                        </mat-option>
+                        <mat-option value="">All</mat-option>
+                        <mat-option *ngFor="let item of campaigns" [value]="item.id">
+                            {{ item.campaign_name }}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+                <app-lead-source-select
+                    [(ngModel)]="filters.lead_source"
+                    label="Lead Source"
+                    placeholder="Select lead source"
+                ></app-lead-source-select>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Sales Person</mat-label>
+                    <mat-select [(ngModel)]="filters.sales_person">
+                        <mat-option value="">All</mat-option>
+                        <mat-option *ngFor="let item of salesPeople" [value]="item">
+                            {{ item }}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+        </div>
+
+        <div class="report-title">CRM Sales Performance Report</div>
+
+     
+
+        <div class="report-table report-table-half">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let row of summaryRows">
+                        <td>{{ row.metric }}</td>
+                        <td>{{ row.amount }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+   <div class="report-filters mt-20">
+            <div class="filter-item">
+                <span class="filter-label">From Date:</span>
+                <span class="filter-value">{{ fromDate }}</span>
+            </div>
+            <div class="filter-item">
+                <span class="filter-label">To Date:</span>
+                <span class="filter-value">{{ toDate }}</span>
+            </div>
+            <div class="filter-item">
+                <span class="filter-label">Sales person</span>
+                <span class="filter-value">{{ salesPerson }}</span>
+            </div>
+        </div>
+        <div class="report-table mt-20">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Lead Name</th>
+                        <th>Customer</th>
+                        <th>Sales Person</th>
+                        <th>Lead Value</th>
+                        <th>Business Value</th>
+                        <th>Expence Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let row of detailRows">
+                        <td>{{ row.date }}</td>
+                        <td>{{ row.leadName }}</td>
+                        <td>{{ row.customer }}</td>
+                        <td>{{ row.salesPerson }}</td>
+                        <td>{{ row.leadValue }}</td>
+                        <td>{{ row.businessValue }}</td>
+                        <td>{{ row.collectionAmount }}</td>
+                        <td>{{ row.status }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div> -->
+
+        <div class="report-title mt-20">Incentives</div>
+        <div class="filters-grid mt-20">
+            <mat-form-field appearance="outline">
+                <mat-label>Search Incentive</mat-label>
+                <input matInput [(ngModel)]="incentiveSearch" (keyup)="onIncentiveSearch()"
+                    placeholder="Search by user" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+                <mat-label>User</mat-label>
+                <mat-select [(ngModel)]="incentiveUserId" (selectionChange)="onIncentiveUserChange()">
+                    <mat-option value="">All</mat-option>
+                    <mat-option *ngFor="let user of users" [value]="user.id">
+                        {{ user.name || user.user_name }}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <div class="d-flex align-items-center">
+                <button mat-button type="button" (click)="clearIncentiveFilters()">
+                    Clear
+                </button>
+            </div>
+        </div>
+        <div class="report-table mt-20">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Incentive ID</th>
+                        <th>Created At</th>
+                        <th>Customer</th>
+                        <th>User</th>
+                        <th>Total Amount</th>
+                        <th>Percentage</th>
+                        <th>Incentive Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let row of incentiveRows">
+                        <td>{{ row.incentive_id }}</td>
+                        <td>{{ row.created_at | date:'medium' }}</td>
+                        <td>{{ row.customer_name }}</td>
+                        <td>{{ row.user_name }}</td>
+                        <td>{{ row.total_amount }}</td>
+                        <td>{{ row.percentage }}%</td>
+                        <td>{{ row.incentive_amount }}</td>
+                    </tr>
+                    <tr *ngIf="!incentiveRows.length">
+                        <td colspan="7">No incentive data found</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </mat-card-content>
+</mat-card>

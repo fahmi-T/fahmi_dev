@@ -1,0 +1,356 @@
+<div class="row">
+    <div class="col-12">
+        <div class="row mb-25" *ngIf="user_type == 'ADMIN' || users?.user_type == 'ADMIN'">
+            <div class="col-auto">
+                <button
+                    mat-raised-button
+                    class="success-btn"
+                    type="button"
+                    (click)="openIncentiveDialog()"
+                >
+                    Create Incentive
+                </button>
+            </div>
+        </div>
+
+        <div id="captureSection">
+            <mat-card
+                class="daxa-card profile-card mb-25 border-radius bg-white border-none d-block"
+                [class.component-dark-theme]="themeService.isDark()"
+                [class.rtl-enabled]="themeService.isRTLEnabled()"
+            >
+                <mat-card-header>
+                    <mat-card-title>
+                        <h5 class="mb-0">Customer Profile</h5>
+                    </mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                    <div class="user d-flex align-items-center">
+                        <div class="image">
+                            <img
+                                [src]="student?.studentImageUrl && student.studentImageUrl.trim() !== '' ? student.studentImageUrl : 'images/profile.jpg'"
+                                class="rounded-circle"
+                                alt="Customer Image"
+                            />
+                        </div>
+
+                        <div class="title">
+                            <span class="d-block fw-medium">
+                                {{ student?.firstName || student?.customer_name || student?.company_name || 'N/A' }}
+                            </span>
+                            <span class="d-block text-body">
+                                {{ student?.company_name || student?.email || '-' }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="row mb-25">
+                        <div class="col-xxl-4 col-lg-6 col-12">
+                            <ul class="info-list pl-0 mb-0 mt-0 list-unstyled">
+                                <li><span class="text-body fw-medium">Customer ID:</span> # {{ student?.id }}</li>
+                                <li><span class="text-body fw-medium">Customer Name:</span> {{ student?.firstName || student?.customer_name || '-' }}</li>
+                                <li><span class="text-body fw-medium">Company Name:</span> {{ student?.company_name || '-' }}</li>
+                                <li><span class="text-body fw-medium">Designation:</span> {{ student?.designation || '-' }}</li>
+                                <li><span class="text-body fw-medium">Email:</span> {{ student?.email || '-' }}</li>
+                                <li><span class="text-body fw-medium">Phone:</span> {{ student?.phone || '-' }}</li>
+                                <li><span class="text-body fw-medium">WhatsApp:</span> {{ student?.whatsappNumber || '-' }}</li>
+                            </ul>
+                        </div>
+
+                        <div class="col-xxl-4 col-lg-6 col-12">
+                            <ul class="info-list pl-0 mb-0 mt-0 list-unstyled">
+                                <li><span class="text-body fw-medium">User Location:</span> {{ student?.user_location || '-' }}</li>
+                                <!-- <li><span class="text-body fw-medium">Created Date:</span> {{ student?.createdAt | date:'medium' }}</li> -->
+                                <li><span class="text-body fw-medium">Status:</span> {{ student?.status || '-' }}</li>
+                                <li><span class="text-body fw-medium">Status Type:</span> {{ student?.otherStatus || '-' }}</li>
+                                <li><span class="text-body fw-medium">Lead Value:</span> {{ student?.lead_value || 0 }}</li>
+                                <li><span class="text-body fw-medium">Institute Type:</span> {{ student?.institute_type || '-' }}</li>
+                                <li><span class="text-body fw-medium">Customer Type:</span> {{ student?.customer_type || '-' }}</li>
+                                <li><span class="text-body fw-medium">Address:</span> {{ student?.address || '-' }}</li>
+                            </ul>
+                        </div>
+
+                        <div class="col-xxl-4 col-lg-6 col-12">
+                            <ul class="info-list pl-0 mb-0 mt-0 list-unstyled">
+                                <li><span class="text-body fw-medium">Code:</span> {{ student?.code || '-' }}</li>
+                                <li>
+                                    <span class="text-body fw-medium">Contact Owners:</span>
+                                    {{ assignedOwners[0]?.name || assignedOwners[0]?.user_name || '-' }}
+                                    <span *ngIf="assignedOwners.length > 1">
+                                        +{{ assignedOwners.length - 1 }} more
+                                    </span>
+                                </li>
+                                <li>
+                                    <span class="text-body fw-medium">Product:</span>
+                                    {{ student?.courses?.[0]?.service_name || '-' }}
+                                </li>
+                                <li>
+                                    <span class="text-body fw-medium">Product Price:</span>
+                                    {{ student?.courses?.[0]?.price || '-' }}
+                                </li>
+                                <!-- <li><span class="text-body fw-medium">Updated Date:</span> {{ student?.updatedAt | date:'medium' }}</li> -->
+                            </ul>
+                        </div>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+        </div>
+    </div>
+</div>
+
+<ng-template #incentiveDialog>
+    <h2 mat-dialog-title>Create Incentive</h2>
+    <div mat-dialog-content>
+        <form [formGroup]="incentiveForm">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black mb-15">Total Amount</label>
+                        <mat-form-field>
+                            <mat-label>Enter total amount</mat-label>
+                            <input type="number" min="0" matInput formControlName="total_amount"
+                                (input)="onIncentiveTotalAmountChange()" />
+                        </mat-form-field>
+                    </div>
+                </div>
+            </div>
+
+            <div *ngIf="incentiveItems.controls.length; else noOwnersBlock" formArrayName="items">
+                <div class="row align-items-end border rounded p-3 mb-25"
+                    *ngFor="let item of incentiveItems.controls; let i = index" [formGroupName]="i">
+                    <div class="col-md-4">
+                        <div class="mb-25">
+                            <label class="main-label d-block lh-1 text-black mb-15">Assigned to</label>
+                            <mat-form-field>
+                                <mat-label>Assigned user</mat-label>
+                                <input matInput formControlName="user_name" readonly />
+                            </mat-form-field>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="mb-25">
+                            <label class="main-label d-block lh-1 text-black mb-15">Percentage</label>
+                            <mat-form-field>
+                                <mat-label>Enter percentage</mat-label>
+                                <input type="number" min="0" matInput formControlName="percentage"
+                                    (input)="onIncentivePercentageChange(i)" />
+                            </mat-form-field>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="mb-25">
+                            <label class="main-label d-block lh-1 text-black mb-15">Incentive Amount</label>
+                            <mat-form-field>
+                                <mat-label>Incentive amount</mat-label>
+                                <input type="number" min="0" matInput formControlName="incentive_amount" />
+                            </mat-form-field>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <ng-template #noOwnersBlock>
+                <div class="text-body mb-15">No contact owners are assigned to this customer.</div>
+            </ng-template>
+        </form>
+    </div>
+    <div mat-dialog-actions class="confirm-actions">
+        <button mat-flat-button color="warn" class="confirm-btn" type="button" (click)="closeIncentiveDialog()">
+            Cancel
+        </button>
+        <button mat-flat-button color="primary" class="confirm-btn" type="button"
+            [disabled]="incentiveForm.invalid || !incentiveItems.controls.length" (click)="submitIncentive()">
+            Submit
+        </button>
+    </div>
+</ng-template>
+
+<div class="row">
+    <div class="col-12">
+        <mat-card class="daxa-card edit-contact-card mb-25 border-radius bg-white border-none d-block">
+            <mat-card-header>
+                <mat-card-title>
+                    <h5 class="mb-0">{{ invoiceEditId ? 'Update Invoice' : 'Create Invoice' }}</h5>
+                </mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+                <form [formGroup]="invoiceForm" (ngSubmit)="onSubmitInvoice()">
+                    <div formArrayName="items">
+                        <div
+                            class="row align-items-end border rounded p-3 mb-25"
+                            *ngFor="let item of items.controls; let i = index"
+                            [formGroupName]="i"
+                        >
+                            <div class="col-md-2">
+                                <div class="mb-25">
+                                    <label class="main-label d-block lh-1 text-black mb-15">Product</label>
+                                    <mat-form-field>
+                                        <mat-label>Select service</mat-label>
+                                        <mat-select formControlName="service_id" (selectionChange)="onServiceChange(i)">
+                                            <mat-option *ngFor="let course of courses" [value]="course.id">
+                                                {{ course.service_name }} ({{ course.price }})
+                                            </mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+                            </div>
+
+                            <div class="col-md-2">
+                                <div class="mb-25">
+                                    <label class="main-label d-block lh-1 text-black mb-15">Qty</label>
+                                    <mat-form-field>
+                                        <mat-label>Enter qty</mat-label>
+                                        <input type="number" min="1" matInput formControlName="qty" (input)="onItemValueChange(i)" />
+                                    </mat-form-field>
+                                </div>
+                            </div>
+
+                            <div class="col-md-2">
+                                <div class="mb-25">
+                                    <label class="main-label d-block lh-1 text-black mb-15">Price</label>
+                                    <mat-form-field>
+                                        <mat-label>Enter price</mat-label>
+                                        <input type="number" min="0" matInput formControlName="price" (input)="onItemValueChange(i)" />
+                                    </mat-form-field>
+                                </div>
+                            </div>
+
+                            <div class="col-md-2">
+                                <div class="mb-25">
+                                    <label class="main-label d-block lh-1 text-black mb-15">Tax</label>
+                                    <mat-form-field>
+                                        <mat-label>Tax</mat-label>
+                                        <input type="number" min="0" matInput formControlName="tax" readonly />
+                                    </mat-form-field>
+                                </div>
+                            </div>
+
+                            <div class="col-md-2">
+                                <div class="mb-25">
+                                    <label class="main-label d-block lh-1 text-black mb-15">Total</label>
+                                    <mat-form-field>
+                                        <mat-label>Total</mat-label>
+                                        <input type="number" min="0" matInput formControlName="total" readonly />
+                                    </mat-form-field>
+                                </div>
+                            </div>
+
+                            <div class="col-md-2">
+                                <div class="mb-25 d-flex gap-2">
+                                    <button mat-button type="button" (click)="addInvoiceItem()">Add Row</button>
+                                    <button mat-button type="button" (click)="removeInvoiceItem(i)" [disabled]="items.length === 1">
+                                        Remove
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-25">
+                        <!-- <div class="col-md-6">
+                            <div class="fw-medium text-black">Admin ID: {{ studentId }}</div>
+                        </div> -->
+                        <div class="col-md-6 text-md-end">
+                            <div class="fw-medium text-black">Grand Total: {{ getGrandTotal() }}</div>
+                        </div>
+                    </div>
+
+                    <div class="btn-box d-flex gap-2">
+                        <button mat-button type="submit">
+                            <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+                            {{ invoiceEditId ? 'Update Invoice' : 'Create Invoice' }}
+                        </button>
+
+                        <button mat-button type="button" *ngIf="invoiceEditId" (click)="resetInvoiceForm()">
+                            Cancel Edit
+                        </button>
+                    </div>
+                </form>
+            </mat-card-content>
+        </mat-card>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <mat-card
+            class="daxa-card all-projects-card mb-25 border-radius bg-white border-none d-block"
+            [class.rtl-enabled]="themeService.isRTLEnabled()"
+        >
+            <mat-card-header>
+                <mat-card-title>
+                    <h5 class="mb-0">Invoices</h5>
+                </mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+                <div class="all-projects-table">
+                    <div class="table-responsive">
+                        <table mat-table [dataSource]="dataSource">
+                            <ng-container matColumnDef="invoice_no">
+                                <th mat-header-cell *matHeaderCellDef>Invoice No</th>
+                                <td mat-cell *matCellDef="let element">{{ element.invoice_no }}</td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="service_name">
+                                <th mat-header-cell *matHeaderCellDef>Product</th>
+                                <td mat-cell *matCellDef="let element">{{ element.service_name || 'N/A' }}</td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="qty">
+                                <th mat-header-cell *matHeaderCellDef>Qty</th>
+                                <td mat-cell *matCellDef="let element">{{ element.qty }}</td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="price">
+                                <th mat-header-cell *matHeaderCellDef>Price</th>
+                                <td mat-cell *matCellDef="let element">{{ element.price }}</td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="tax">
+                                <th mat-header-cell *matHeaderCellDef>Tax</th>
+                                <td mat-cell *matCellDef="let element">{{ element.tax }}</td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="item_total">
+                                <th mat-header-cell *matHeaderCellDef>Item Total</th>
+                                <td mat-cell *matCellDef="let element">{{ element.item_total }}</td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="grand_total">
+                                <th mat-header-cell *matHeaderCellDef>Grand Total</th>
+                                <td mat-cell *matCellDef="let element">{{ element.grand_total }}</td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="created_at">
+                                <th mat-header-cell *matHeaderCellDef>Created At</th>
+                                <td mat-cell *matCellDef="let element">{{ element.created_at | date:'medium' }}</td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="action">
+                                <th mat-header-cell *matHeaderCellDef>Action</th>
+                                <td mat-cell *matCellDef="let element">
+                                    <div class="action-info">
+                                        <a mat-button matTooltip="Edit Invoice" matTooltipPosition="above" (click)="editInvoice(element)">
+                                            <i class="material-symbols-outlined">edit</i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </ng-container>
+
+                            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+                            <tr class="mat-row" *matNoDataRow>
+                                <td class="mat-cell" colspan="8">No invoices found</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <mat-paginator [length]="totalRecords" [pageSize]="20" showFirstLastButtons></mat-paginator>
+                </div>
+            </mat-card-content>
+        </mat-card>
+    </div>
+</div>

@@ -1,0 +1,478 @@
+<ng-template #confirmDialog let-data>
+  <h1 mat-dialog-title class="confirm-title">Payment</h1>
+
+  <div mat-dialog-content class="confirm-content">
+    <form [formGroup]="paymentForm">
+      <div class="row border p-2 mb-25 rounded">
+
+        <!-- Date -->
+        <div class="col-md-4 col-sm-5 mb-25">
+          <mat-form-field class="w-100">
+            <mat-label>Payment Date</mat-label>
+            <input matInput [matDatepicker]="payDate" formControlName="payment_date">
+            <mat-datepicker-toggle matIconSuffix [for]="payDate"></mat-datepicker-toggle>
+            <mat-datepicker #payDate></mat-datepicker>
+          </mat-form-field>
+        </div>
+
+        <!-- Mode of Payment -->
+        <div class="col-md-4 col-sm-5 mb-25">
+          <mat-form-field class="w-100">
+            <mat-label>Mode of Payment</mat-label>
+            <mat-select formControlName="mode_of_payment">
+              <mat-option value="cash">Cash</mat-option>
+              <mat-option value="cheque">Cheque</mat-option>
+              <mat-option value="online">Online Transfer</mat-option>
+              <mat-option value="upi">UPI</mat-option>
+              <mat-option value="card">Card</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <!-- Amount -->
+        <div class="col-md-4 col-sm-5 mb-25">
+          <mat-form-field class="w-100">
+            <mat-label>Amount</mat-label>
+            <input type="number" matInput formControlName="amount">
+          </mat-form-field>
+        </div>
+
+      </div>
+    </form>
+  </div>
+
+  <div mat-dialog-actions class="confirm-actions">
+    <button mat-flat-button color="warn" type="reset" class="confirm-btn" (click)="onCancel()">
+      Cancel
+    </button>
+    <button mat-flat-button color="primary" class="confirm-btn" [disabled]="paymentForm.invalid"
+      (click)="onSubmitPayment(data.id)" cdkFocusInitial>
+      Submit
+    </button>
+  </div>
+</ng-template>
+
+
+<ng-template #confirmDialogEdit let-data>
+  <h1 mat-dialog-title class="confirm-title">Edit Payment Details</h1>
+
+  <div mat-dialog-content class="confirm-content">
+    <form [formGroup]="editPaymentForm">
+      <div class="row border p-2 mb-25 rounded">
+
+        <!-- Date -->
+        <div class="col-md-6 col-sm-5 mb-25">
+          <mat-form-field class="w-100">
+            <mat-label>Due Date</mat-label>
+            <input matInput [matDatepicker]="payDate" formControlName="change_due_date">
+            <mat-datepicker-toggle matIconSuffix [for]="payDate"></mat-datepicker-toggle>
+            <mat-datepicker #payDate></mat-datepicker>
+          </mat-form-field>
+        </div>
+
+
+
+        <!-- Amount -->
+        <div class="col-md-6 col-sm-5 mb-25">
+          <mat-form-field class="w-100">
+            <mat-label>Amount</mat-label>
+            <input type="number" matInput formControlName="change_amount">
+          </mat-form-field>
+        </div>
+
+      </div>
+    </form>
+  </div>
+
+  <div mat-dialog-actions class="confirm-actions">
+    <button mat-flat-button color="warn" type="reset" class="confirm-btn" (click)="onCancel()">
+      Cancel
+    </button>
+    <button mat-flat-button color="primary" class="confirm-btn" (click)="onSubmitEditPayment(data.id)" cdkFocusInitial>
+      Submit
+    </button>
+  </div>
+</ng-template>
+
+
+
+
+
+
+<!-- Confirmation Modal -->
+<ng-template #confirmDialogBox let-data>
+  <h2 mat-dialog-title>Confirm Action</h2>
+  <mat-dialog-content>
+    Are you sure you want to delete this record?
+
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="onCancel()">Cancel</button>
+        <button mat-raised-button color="primary" (click)="confirmDelete(data.id , data.type)" cdkFocusInitial> Confirm</button>
+  </mat-dialog-actions>
+</ng-template>
+
+
+<!-- Breadcrumb -->
+<div class="breadcrumb-card mb-25 d-md-flex align-items-center justify-content-between">
+  <h5 class="mb-0">
+    Payments
+  </h5>
+  <ol class="breadcrumb list-unstyled mt-0 mb-0 pl-0">
+    <li class="breadcrumb-item position-relative">
+      <a routerLink="/crm" class="d-inline-block position-relative">
+        <i class="ri-home-8-line"></i>
+        Dashboard
+      </a>
+    </li>
+    <li class="breadcrumb-item position-relative">
+      Payments
+    </li>
+    <li class="breadcrumb-item position-relative">
+      Payment List
+    </li>
+  </ol>
+</div>
+
+<!-- Invoices -->
+<mat-card class="daxa-card invoices-card mb-25 border-radius bg-white border-none d-block"
+  [class.rtl-enabled]="themeService.isRTLEnabled()">
+  <mat-card-header>
+    <mat-card-title>
+      <!-- <form class="search-box position-relative">
+        <i class="material-symbols-outlined">
+          search
+        </i>
+        <input type="text" class="input-search d-block w-100 border-none outline-0" placeholder="Search invoice..."
+          (keyup)="applyFilter($event)" #input>
+      </form> -->
+    </mat-card-title>
+        <mat-card-subtitle>
+
+           <mat-form-field appearance="fill" class="small-form-field m-2">
+                <mat-label>Customer</mat-label>
+                <mat-select (selectionChange)="filterStudent($event)">
+                    <mat-form-field appearance="outline" class="w-80">
+
+                        <input [ngModelOptions]="{standalone: true}" matInput [(ngModel)]="searchFieldStudent"
+                            (keyup)="searchStudent()" placeholder="search Customer...">
+
+                        <!-- Clear button -->
+                        <button *ngIf="searchFieldStudent" mat-icon-button matSuffix (click)="clearSearchStudent()">
+                            <mat-icon>close</mat-icon>
+                        </button>
+                    </mat-form-field>
+                    <mat-option value="">All</mat-option>
+                    <mat-option *ngFor="let s of students" [value]="s.id">{{ s.firstName }} {{ s.lastName }}</mat-option>
+                </mat-select>
+            </mat-form-field>
+
+
+
+           <mat-form-field appearance="fill" class="small-form-field m-2">
+                <mat-label>Product</mat-label>
+                <mat-select (selectionChange)="filterCourse($event)">
+                    <mat-form-field appearance="outline" class="w-80">
+
+                        <input [ngModelOptions]="{standalone: true}" matInput [(ngModel)]="searchFieldCourse"
+                            (keyup)="searchCourse()" placeholder="search Product...">
+
+                        <!-- Clear button -->
+                        <button *ngIf="searchFieldCourse" mat-icon-button matSuffix (click)="clearSearchCourse()">
+                            <mat-icon>close</mat-icon>
+                        </button>
+                    </mat-form-field>
+                    <mat-option value="">All</mat-option>
+                    <mat-option *ngFor="let s of course" [value]="s.id">{{ s.service_name }}</mat-option>
+                </mat-select>
+            </mat-form-field>
+
+
+   <mat-form-field appearance="fill" class="small-form-field m-2">
+                <mat-label>Status</mat-label>
+                <mat-select (selectionChange)="filterStatus($event)">
+                    <mat-option value="">All</mat-option>
+                    <mat-option value="true">Paid</mat-option>
+                    <mat-option value="false">Unpaid</mat-option>
+              
+                </mat-select>
+            </mat-form-field>
+
+               <mat-form-field appearance="fill" class="small-form-field m-2">
+                <mat-label>Due Date</mat-label>
+                <input matInput [matDatepicker]="duePicker" [(ngModel)]="dueDateFilter"
+                    (dateChange)="filterDueDate($event)" placeholder="Date" />
+                <mat-datepicker-toggle matSuffix [for]="duePicker"></mat-datepicker-toggle>
+                <mat-datepicker #duePicker></mat-datepicker>
+            </mat-form-field>
+             <button mat-button class="add-new-btn" color="primary" (click)="resetFilters()"
+                style="height: 36px; padding: 0 10px; min-width: auto; margin-right: 15px;">
+                <i class="material-symbols-outlined" style="font-size: 14px;"> backspace </i>
+                Clear
+            </button>
+
+
+    </mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    <div class="invoices-table">
+      <div class="table-responsive">
+        <table mat-table [dataSource]="dataSource" multiTemplateDataRows>
+
+          <ng-container matColumnDef="student_name">
+            <th mat-header-cell *matHeaderCellDef>
+              Customer Name
+            </th>
+
+
+
+            <td mat-cell *matCellDef="let element" class="text-black">
+              <div class="info d-flex align-items-center" routerLink="/profile"
+                [queryParams]="{ student_id: element.student_id }" style="cursor: pointer;">
+
+                <span class="d-block fw-medium">
+                  {{element.student_name}}
+                </span>
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- Project Name Column -->
+          <ng-container matColumnDef="course_name">
+            <th mat-header-cell *matHeaderCellDef>
+              Product Name
+            </th>
+            <td mat-cell *matCellDef="let element">
+              {{element.course_name}}
+            </td>
+          </ng-container>
+
+          <!-- Client Column -->
+          <ng-container matColumnDef="payment_type">
+            <th mat-header-cell *matHeaderCellDef>
+              Payment Type
+            </th>
+            <td mat-cell *matCellDef="let element" class="text-black">
+              {{element.payment_type}}
+            </td>
+          </ng-container>
+
+          <!-- Start Date Column -->
+          <ng-container matColumnDef="installment_amount">
+            <th mat-header-cell *matHeaderCellDef>
+              Installment Amount
+            </th>
+            <td mat-cell *matCellDef="let element">
+              {{ element.installment_amount }}
+
+
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="paid_amount">
+            <th mat-header-cell *matHeaderCellDef>
+              Paid Amount
+            </th>
+            <td mat-cell *matCellDef="let element">
+              {{element.paid_amount}}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="balance">
+            <th mat-header-cell *matHeaderCellDef>
+              Balance
+            </th>
+            <td mat-cell *matCellDef="let element">
+              {{element.balance}}
+            </td>
+          </ng-container>
+
+          <!-- End Date Column -->
+          <ng-container matColumnDef="due_date">
+            <th mat-header-cell *matHeaderCellDef>
+              Due Date
+            </th>
+            <td mat-cell *matCellDef="let element">
+              {{element.due_date}}
+
+
+
+            </td>
+          </ng-container>
+
+
+
+
+
+
+          <ng-container matColumnDef="is_paid">
+            <th mat-header-cell *matHeaderCellDef>
+              Status
+            </th>
+            <td mat-cell *matCellDef="let element">
+              <span class="daxa-badge active d-inline-block" *ngIf="element.is_paid">
+                Paid
+              </span>
+              <span class="daxa-badge deactive d-inline-block" *ngIf="!element.is_paid">
+                Unpaid
+              </span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="approve">
+            <th mat-header-cell *matHeaderCellDef>
+              Payment
+            </th>
+            <td mat-cell *matCellDef="let element">
+              <!-- [checked]="tracking" -->
+              <button mat-raised-button class="success-btn" type="button"
+                (click)="openConfirmDialog(element.id)">Pay</button>
+
+            </td>
+          </ng-container>
+
+          <!-- Action Column -->
+          <ng-container matColumnDef="action">
+            <th mat-header-cell *matHeaderCellDef> Action </th>
+            <td mat-cell *matCellDef="let element">
+              <div class="action-info">
+                <a mat-button routerLink="/profile" [queryParams]="{ student_id: element.student_id }" matTooltip="View"
+                  matTooltipPosition="above">
+                  <i class="material-symbols-outlined">
+                    visibility
+                  </i>
+                </a>
+
+                <!-- <button mat-icon-button (click)="onEditInstallment(element)">
+                  <i class="material-symbols-outlined">
+                    edit
+                  </i> </button> -->
+
+
+                <a mat-button matTooltip="Edit Payment" (click)="onEditInstallment(element)" matTooltipPosition="above">
+                  <i class="material-symbols-outlined">
+                    edit
+                  </i>
+                </a>
+
+                    <a mat-button matTooltip="Edit Payment" (click)="openConfirmBox(element.id,'PAYMENT')"
+                                            matTooltipPosition="above">
+                                            <i class="material-symbols-outlined">
+                                            delete
+                                            </i>
+                                        </a>
+
+                <button mat-icon-button (click)="toggleExpand(element)">
+                  <mat-icon matTooltip="Show Details">
+                    {{expandedElement === element ? 'expand_less' : 'expand_more'}}
+                  </mat-icon>
+                </button>
+
+
+              </div>
+            </td>
+          </ng-container>
+
+
+          <ng-container matColumnDef="expandedDetail">
+            <td mat-cell *matCellDef="let element" [attr.colspan]="displayedColumns.length">
+              <div *ngIf="expandedElement === element && element.history?.length > 0">
+
+
+
+
+
+                <!-- 🔹 Header Row -->
+                <div class="row fw-bold text-center mb-25">
+                  <!-- <div class="col-1"></div> -->
+
+                  <div class="col-1">Amount</div>
+                  <div class="col-1"></div>
+
+                  <div class="col-2">Mode</div>
+                  <div class="col-1"></div>
+
+                  <div class="col-2">Date</div>
+                  <div class="col-1"></div>
+
+                  <div class="col-1">Reciept</div>
+                  <div class="col-1"></div>
+
+                  <div class="col-1">Action</div>
+
+
+                </div>
+
+                <!-- 🔹 Data Rows -->
+                <div *ngFor="let d of element.history" class="row mb-2 me-2 text-center">
+                  <!-- <div class="col-1"></div> -->
+
+                  <div class="col-1 alert alert-dark">
+                    {{ d.amount }}
+                  </div>
+                  <div class="col-1"></div>
+
+                  <div class="col-2 alert alert-dark">
+                    {{ d.mode_of_transaction }}
+                  </div>
+                  <div class="col-1"></div>
+
+                  <div class="col-2 alert alert-dark">
+                    {{ d.payment_date }}
+                  </div>
+                  <div class="col-1"></div>
+
+                  <div class="col-1 alert alert-dark">
+                    <mat-icon matTooltip="Download Reciept">
+                      download
+                    </mat-icon>
+
+                  </div>
+                  <div class="col-1"></div>
+
+                  <div class="col-1 alert alert-dark">
+
+                   
+                     <mat-icon matTooltip="Delete" (click)="openConfirmBox(d.id,'HISTORY')">
+                                                    delete
+                                                </mat-icon>
+                  </div>
+
+
+
+
+                </div>
+
+
+
+              </div>
+            </td>
+          </ng-container>
+
+
+
+
+
+
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="element-row"
+            [class.expanded]="expandedElement === row">
+          </tr>
+
+          <!-- Expanded Row -->
+          <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="detail-row"></tr>
+
+          <tr class="mat-row" *matNoDataRow>
+            <td class="mat-cell" colspan="10">No data matching the filter </td>
+          </tr>
+
+        </table>
+      </div>
+      <mat-paginator [length]="totalRecords" [pageSize]="20" showFirstLastButtons>
+      </mat-paginator>
+    </div>
+  </mat-card-content>
+
+</mat-card>

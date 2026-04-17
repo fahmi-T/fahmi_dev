@@ -1,0 +1,13 @@
+<label class="main-label d-block lh-1 text-black">
+    {{ label }}
+</label>
+<mat-form-field>
+    <mat-label>
+        {{ placeholder }}
+    </mat-label>
+    <mat-select [disabled]="disabled" [value]="value" (selectionChange)="handleSelection($event.value)">
+        <mat-option *ngFor="let item of leadSources" [value]="item.value">
+            {{ item.label }}
+        </mat-option>
+    </mat-select>
+</mat-form-field>

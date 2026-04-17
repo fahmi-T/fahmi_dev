@@ -1,0 +1,159 @@
+<!-- Breadcrumb -->
+<div class="breadcrumb-card mb-25 d-md-flex align-items-center justify-content-between">
+    <h5 class="mb-0">
+        Campaigns
+    </h5>
+    <ol class="breadcrumb list-unstyled mt-0 mb-0 pl-0">
+        <li class="breadcrumb-item position-relative">
+            <a routerLink="/crm" class="d-inline-block position-relative">
+                <i class="ri-home-8-line"></i>
+                Dashboard
+            </a>
+        </li>
+        <li class="breadcrumb-item position-relative">
+            CRM
+        </li>
+        <li class="breadcrumb-item position-relative">
+            Campaigns
+        </li>
+    </ol>
+</div>
+
+<!-- Campaigns -->
+<mat-card class="daxa-card campaigns-card border-radius bg-white border-none d-block"
+    [class.rtl-enabled]="themeService.isRTLEnabled()">
+    <mat-card-header>
+        <mat-card-title>
+            <mat-form-field appearance="outline" class="w-80">
+                <mat-label>Search Campaign</mat-label>
+                <input matInput [ngModelOptions]="{standalone: true}" [(ngModel)]="searchField"
+                    (keyup)="applyFilter()">
+                <button *ngIf="searchField" mat-icon-button matSuffix (click)="clearSearch()">
+                    <mat-icon>close</mat-icon>
+                </button>
+            </mat-form-field>
+        </mat-card-title>
+        <mat-card-subtitle>
+            <a mat-button class="add-new-btn" routerLink="/create-campaign">
+                + Add New Campaign
+            </a>
+        </mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+        <div class="campaigns-table">
+            <div class="table-responsive">
+                <table mat-table [dataSource]="dataSource">
+
+                    <ng-container matColumnDef="sr">
+                        <th mat-header-cell *matHeaderCellDef>
+                            #
+                        </th>
+                        <td mat-cell *matCellDef="let element; let i = index">
+                            {{ getSerialNumber(i) }}
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="campaign_name">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Campaign Name
+                        </th>
+                        <td mat-cell *matCellDef="let element" class="text-black">
+                            <span class="d-block fw-medium">
+                                {{element.campaign_name}}
+                            </span>
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="start_date">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Start Date
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{element.start_date}}
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="end_date">
+                        <th mat-header-cell *matHeaderCellDef>
+                            End Date
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{element.end_date}}
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="social_media_spend">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Social Media
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{element.social_media_spend}}
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="google_ads_spend">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Google Ads
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{element.google_ads_spend}}
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="direct_marketing_spend">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Direct Marketing
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{element.direct_marketing_spend}}
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="other_expense_spend">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Other Expense
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{element.other_expense_spend}}
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="total_spent">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Total
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{element.total_spent}}
+                        </td>
+                    </ng-container>
+                    
+                    <ng-container matColumnDef="action">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Action
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                            <div class="action-info">
+                                <a mat-button [routerLink]="'/crm-page/create-campaign'"
+                                    [queryParams]="{ campaign_id: element.id }" matTooltip="Edit Campaign"
+                                    matTooltipPosition="above">
+                                    <i class="material-symbols-outlined">
+                                        edit
+                                    </i>
+                                </a>
+                            </div>
+                        </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+                    <tr class="mat-row" *matNoDataRow>
+                        <td class="mat-cell" colspan="9">No data matching the filter</td>
+                    </tr>
+                </table>
+            </div>
+            <mat-paginator [length]="totalRecords" [pageSize]="20" showFirstLastButtons>
+            </mat-paginator>
+        </div>
+    </mat-card-content>
+</mat-card>

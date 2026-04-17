@@ -1,0 +1,380 @@
+<!-- Breadcrumb -->
+<div class="breadcrumb-card mb-25 d-md-flex align-items-center justify-content-between">
+    <h5 class="mb-0">
+        Customer Details
+    </h5>
+    <ol class="breadcrumb list-unstyled mt-0 mb-0 pl-0">
+        <li class="breadcrumb-item position-relative">
+            <a routerLink="/crm" class="d-inline-block position-relative">
+                <i class="ri-home-8-line"></i>
+                Dashboard
+            </a>
+        </li>
+        <li class="breadcrumb-item position-relative">
+            CRM
+        </li>
+        <li class="breadcrumb-item position-relative">
+
+            {{ editMode ? 'Edit Customer' : 'Create Customer' }}
+
+        </li>
+    </ol>
+</div>
+
+<!-- Edit Contact -->
+<mat-card class="daxa-card edit-contact-card mb-25 border-radius bg-white border-none d-block">
+    <mat-card-content>
+        <form [formGroup]="studentForm" (ngSubmit)="onSubmit()">
+            <div class="row">
+                <div class="col-md-3 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">Title & Customer Name *</label>
+                        <div class="phone-group">
+                            <mat-form-field appearance="outline" class="code-field">
+                                <mat-label>Mr/Mrs</mat-label>
+                                <mat-select formControlName="title">
+                                    <mat-option *ngFor="let option of titleOptions" [value]="option.value">
+                                        {{ option.label }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                            <mat-form-field class="phone-field">
+                                <mat-label>Enter Name</mat-label>
+                                <input matInput formControlName="firstName" />
+                            </mat-form-field>
+                        </div>
+                        <div *ngIf="studentForm.get('firstName')?.touched && studentForm.get('firstName')?.invalid"
+                            class="text-danger">
+                            Name is required
+                        </div>
+                    </div>
+                </div>
+  <div class="col-md-3 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">Contact Number *</label>
+                        <div class="phone-group">
+                            <mat-form-field appearance="outline" class="code-field">
+                                <mat-label>Code</mat-label>
+                                <mat-select formControlName="code">
+                                    <mat-option *ngFor="let c of countryCodes" [value]="c.dial_code">
+                                        {{ c.name }} ({{ c.dial_code }})
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                            <mat-form-field class="phone-field">
+                                <mat-label>Enter mobile number</mat-label>
+                                <input type="text" matInput formControlName="phone" />
+                            </mat-form-field>
+                        </div>
+                        <div *ngIf="studentForm.get('phone')?.touched && studentForm.get('phone')?.invalid"
+                            class="text-danger">
+                            Contact Number is required
+                        </div>
+                    </div>
+                </div>
+               <div class="col-md-3 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">Designation</label>
+                        <mat-form-field>
+                            <mat-label>Enter designation</mat-label>
+                            <input matInput formControlName="designation" />
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">User Location</label>
+                        <mat-form-field>
+                            <mat-label>Enter user location</mat-label>
+                            <input matInput formControlName="user_location" />
+                        </mat-form-field>
+                    </div>
+                </div>
+              
+
+                <div class="col-md-3 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">Company Name</label>
+                        <mat-form-field>
+                            <mat-label>Enter company name</mat-label>
+                            <input matInput formControlName="company_name" />
+                        </mat-form-field>
+                    </div>
+                </div>
+
+             
+
+                <!-- Last Name -->
+                <!-- <div class="col-md-3 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">Last Name *</label>
+                        <mat-form-field>
+                            <mat-label>Enter last name</mat-label>
+                            <input matInput formControlName="lastName" />
+                        </mat-form-field>
+                        <div *ngIf="studentForm.get('lastName')?.touched && studentForm.get('lastName')?.invalid"
+                            class="text-danger">
+                            Last Name is required
+                        </div>
+                    </div>
+                </div> -->
+
+                <!-- Contact Number -->
+              
+
+                <!-- Whatsapp Number -->
+                <div class="col-md-3 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">Whatsapp Number *</label>
+                        <mat-form-field>
+                            <mat-label>Enter whatsapp number</mat-label>
+                            <input type="number" matInput formControlName="whatsappNumber" />
+                        </mat-form-field>
+                        <div *ngIf="studentForm.get('whatsappNumber')?.touched && studentForm.get('whatsappNumber')?.invalid"
+                            class="text-danger">
+                            Whatsapp Number is required
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="col-md-3 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">Email *</label>
+                        <mat-form-field>
+                            <mat-label>Enter email</mat-label>
+                            <input matInput formControlName="email" />
+                        </mat-form-field>
+                        <!-- <div *ngIf="studentForm.get('email')?.touched && studentForm.get('email')?.errors?.['required']"
+                            class="text-danger">
+                            Email is required
+                        </div>
+                        <div *ngIf="studentForm.get('email')?.touched && studentForm.get('email')?.errors?.['email']"
+                            class="text-danger">
+                            Enter a valid email
+                        </div> -->
+                    </div>
+                </div>
+  <div class="col-md-3 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">Lead Value</label>
+                        <mat-form-field>
+                            <mat-label>Enter lead value</mat-label>
+                            <input type="number" matInput formControlName="lead_value" />
+                        </mat-form-field>
+                    </div>
+                </div>
+                <!-- Products -->
+                <div class="col-md-3 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">Products</label>
+                        <mat-form-field>
+                            <mat-label>Select Product name</mat-label>
+                            <mat-select formControlName="courses" multiple>
+                                <mat-option *ngFor="let course of courses" [value]="course.id">
+                                    {{ course.service_name }}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <!-- Address (no validation message) -->
+                <div class="col-md-3 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">Address</label>
+                        <mat-form-field>
+                            <mat-label>Enter address</mat-label>
+                            <input matInput formControlName="address" />
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">Institute Type</label>
+                        <mat-form-field>
+                            <mat-label>Select institute type</mat-label>
+                            <mat-select formControlName="institute_type">
+                                <mat-option *ngFor="let type of instituteTypeOptions" [value]="type.value">
+                                    {{ type.label }}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">Customer Type</label>
+                        <mat-form-field>
+                            <mat-label>Select customer type</mat-label>
+                            <mat-select formControlName="customer_type">
+                                <mat-option *ngFor="let type of customerTypeOptions" [value]="type.value">
+                                    {{ type.label }}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <!-- <div class="col-md-3 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">Campaign</label>
+                        <mat-form-field>
+                            <mat-label>Select campaign</mat-label>
+                            <mat-select formControlName="campaign_id">
+                                <mat-option *ngFor="let campaign of campaigns" [value]="campaign.id">
+                                    {{ campaign.campaign_name }}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                </div> -->
+                <div class="col-md-3 col-sm-6" *ngIf="user_type == 'ADMIN'">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">Assigned to</label>
+                        <mat-form-field>
+                            <mat-label>Select</mat-label>
+                            <mat-select formControlName="contact_owner" multiple>
+                                <mat-option *ngFor="let user of users" [value]="user.id">
+                                    {{ user.name }}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                </div>
+
+                <!-- Org Name -->
+                <!-- <div class="col-md-3 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">Org Name *</label>
+                        <mat-form-field>
+                            <mat-label>Enter organization name</mat-label>
+                            <input matInput formControlName="orgName" />
+                        </mat-form-field>
+                        <div *ngIf="studentForm.get('orgName')?.touched && studentForm.get('orgName')?.invalid"
+                            class="text-danger">
+                            Organization Name is required
+                        </div>
+                    </div> -->
+                <!-- </div> -->
+
+                <!-- Job Title (no validation message) -->
+                <!-- <div class="col-md-3 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">Job Title</label>
+                        <mat-form-field>
+                            <mat-label>Enter job title</mat-label>
+                            <input matInput formControlName="jobTitle" />
+                        </mat-form-field>
+                    </div>
+                </div> -->
+
+
+                <!-- Visa Status (no validation message) -->
+                <!-- <div class="col-md-3 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">Visa Status</label>
+                        <mat-form-field>
+                            <mat-label>Select visa status</mat-label>
+                            <mat-select formControlName="visaStatus">
+                                <mat-option value="employment">Employment</mat-option>
+                                <mat-option value="visit">Visit</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                </div> -->
+
+                <!-- Status -->
+                <div class="col-md-3 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">Customer Is *</label>
+                        <mat-form-field>
+                            <mat-label>Select</mat-label>
+                            <mat-select formControlName="otherStatus">
+                                <mat-option *ngFor="let option of customerKindOptions" [value]="option.value">
+                                    {{ option.label }}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                        <div *ngIf="studentForm.get('otherStatus')?.touched && studentForm.get('otherStatus')?.invalid"
+                            class="text-danger">
+                            Status is required
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-sm-12">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">Remarks</label>
+                        <mat-form-field>
+                            <mat-label>Enter remarks</mat-label>
+                            <textarea matInput formControlName="remarks" rows="4"></textarea>
+                        </mat-form-field>
+                    </div>
+                </div>
+
+                <!-- Emirates -->
+                <!-- <div class="col-md-3 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">Emirates *</label>
+                        <mat-form-field>
+                            <mat-label>Select emirate</mat-label>
+                            <mat-select formControlName="emirates">
+                                <mat-option value="abudhabi">Abu Dhabi</mat-option>
+                                <mat-option value="dubai">Dubai</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                        <div *ngIf="studentForm.get('emirates')?.touched && studentForm.get('emirates')?.invalid"
+                            class="text-danger">
+                            Emirates is required
+                        </div>
+                    </div>
+                </div> -->
+
+                <!-- <div class="row">
+
+                    <div class="col-md-3 col-sm-12">
+                        <div class="mb-25">
+                            <label class="main-label d-block lh-1 text-black">ID Proof (Front) *</label>
+                            <input type="file" (change)="onFileSelected($event, 'idProof')" />
+
+
+                            <button *ngIf="idProof" class="btn btn-sm btn-danger mt-2"
+                                (click)="removeFile('idProof')">Delete</button>
+                    
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-12">
+                        <div class="mb-25">
+                            <label class="main-label d-block lh-1 text-black">ID Proof (Back) *</label>
+                            <input type="file" (change)="onFileSelected($event, 'certificate')" />
+
+
+                            <button *ngIf="certificate" class="btn btn-sm btn-danger mt-2"
+                                (click)="removeFile('certificate')">Delete</button>
+                      
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-12">
+                        <div class="mb-25">
+                            <label class="main-label d-block lh-1 text-black">Customer Image *</label>
+                            <input type="file" (change)="onFileSelected($event, 'studentImage')" />
+
+                            <button *ngIf="studentImage" class="btn btn-sm btn-danger mt-2"
+                                (click)="removeFile('studentImage')">Delete</button>
+                        
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+
+            <div class="btn-box">
+
+                <button mat-button type="submit">
+                    <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-1" role="status"
+                        aria-hidden="true"></span>
+                    {{ editMode ? 'Edit Customer' : 'Create Customer' }}
+                </button>
+            </div>
+        </form>
+    </mat-card-content>
+</mat-card>

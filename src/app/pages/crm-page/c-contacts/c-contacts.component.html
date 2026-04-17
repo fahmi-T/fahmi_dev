@@ -1,0 +1,396 @@
+<!-- Breadcrumb -->
+<div class="breadcrumb-card mb-25 d-md-flex align-items-center justify-content-between">
+    <h5 class="mb-0">
+        Contacts List
+    </h5>
+    <ol class="breadcrumb list-unstyled mt-0 mb-0 pl-0">
+        <li class="breadcrumb-item position-relative">
+            <a routerLink="/crm" class="d-inline-block position-relative">
+                <i class="ri-home-8-line"></i>
+                Dashboard
+            </a>
+        </li>
+        <li class="breadcrumb-item position-relative">
+            CRM
+        </li>
+        <li class="breadcrumb-item position-relative">
+            Contacts List
+        </li>
+    </ol>
+</div>
+
+
+<!-- Contacts -->
+<mat-card class="daxa-card contacts-list-card mb-25 border-radius bg-white border-none d-block"
+    [class.rtl-enabled]="themeService.isRTLEnabled()">
+    <mat-card-header>
+        <mat-card-title class="d-flex align-items-center justify-content-between flex-wrap gap-2 w-100">
+            <div class="d-flex align-items-center flex-wrap flex-md-nowrap gap-2">
+                <!-- <form class="search-box position-relative">
+                    <i class="material-symbols-outlined">
+                        search
+                    </i>
+                    <input type="text" class="input-search d-block w-100 border-none outline-0"
+                        placeholder="Search contact..." (keyup)="applyFilter($event)" #input>
+                </form> -->
+                <mat-form-field appearance="outline" class="m-0"  style="width: 220px; min-width: 220px;">
+                    <mat-label>Search contact</mat-label>
+                    <input matInput [ngModelOptions]="{standalone: true}" [(ngModel)]="searchField" (keyup)="applyFilter()">
+
+                    <button *ngIf="searchField" mat-icon-button matSuffix (click)="clearSearch()">
+                        <mat-icon>close</mat-icon>
+                    </button>
+                </mat-form-field>
+         <mat-form-field appearance="outline" class="small-form-field m-0" style="width: 220px; min-width: 220px;">
+                    <mat-label>User Location</mat-label>
+                    <input matInput [ngModelOptions]="{standalone: true}" [(ngModel)]="searchLocationField"
+                        (keyup)="applyLocationFilter()">
+
+                    <button *ngIf="searchLocationField" mat-icon-button matSuffix (click)="clearSearchLocation()">
+                        <mat-icon>close</mat-icon>
+                    </button>
+                </mat-form-field>
+                <!-- <mat-form-field appearance="outline" class="small-form-field m-0" style="width: 220px; min-width: 220px;">
+                    <mat-label>Status</mat-label>
+                    <mat-select [ngModelOptions]="{standalone: true}" [(ngModel)]="selectedStatus"
+                        (selectionChange)="filterStatus($event)">
+                        <mat-option *ngFor="let option of statusOptions" [value]="option.value">
+                            {{ option.label }}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field> -->
+
+                <mat-form-field *ngIf="user_type == 'ADMIN'" appearance="outline" class="small-form-field m-0" style="width: 220px; min-width: 220px;">
+                    <mat-label>Assign to</mat-label>
+                    <mat-select [ngModelOptions]="{standalone: true}" [(ngModel)]="selectedContactOwner"
+                        (selectionChange)="filterUser($event)">
+                        <mat-option value="">All</mat-option>
+                        <mat-option *ngFor="let s of users" [value]="s.id">
+                            {{ s.name || s.user_name }}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+       
+
+                <mat-form-field appearance="outline" class="small-form-field m-0" style="width: 220px; min-width: 220px;">
+                    <mat-label>Institute Type</mat-label>
+                    <mat-select [ngModelOptions]="{standalone: true}" [(ngModel)]="selectedInstituteType"
+                        (selectionChange)="filterInstituteType($event)">
+                        <mat-option value="">All</mat-option>
+                        <mat-option *ngFor="let option of instituteTypeOptions" [value]="option.value">
+                            {{ option.label }}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+
+            <!-- <mat-form-field appearance="fill" class="small-form-field m-0">
+    <mat-label>Priority</mat-label>
+    <mat-select>
+      <mat-option value="">All</mat-option>
+      <mat-option value="High">High</mat-option>
+      <mat-option value="Medium">Medium</mat-option>
+      <mat-option value="Low">Low</mat-option>
+    </mat-select>
+  </mat-form-field> -->
+
+            <!-- *****************************working course filter********************** -->
+
+            <!-- <mat-form-field appearance="fill" class="small-form-field m-0">
+                <mat-label>Product</mat-label>
+                <mat-select (selectionChange)="filterCourse($event)">
+                    <mat-form-field appearance="outline" class="w-80">
+
+                        <input [ngModelOptions]="{standalone: true}" matInput [(ngModel)]="searchFieldCourse"
+                            (keyup)="searchCourse()" placeholder="search course...">
+
+                    
+                        <button *ngIf="searchFieldCourse" mat-icon-button matSuffix (click)="clearSearchCourse()">
+                            <mat-icon>close</mat-icon>
+                        </button>
+                    </mat-form-field>
+                    <mat-option value="">All</mat-option>
+                    <mat-option *ngFor="let s of courses" [value]="s.id">
+                        {{ s.service_name }}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field> -->
+
+            <!-- <div *ngIf="user_type == 'ADMIN'">
+
+                <mat-form-field appearance="fill" class="small-form-field m-0">
+                    <mat-label>User</mat-label>
+                    <mat-select (selectionChange)="filterUser($event)">
+                        <mat-form-field appearance="outline" class="w-80">
+
+                            <input [ngModelOptions]="{standalone: true}" matInput [(ngModel)]="searchFieldUser"
+                                (keyup)="searchUser()" placeholder="search user...">
+
+                   
+                            <button *ngIf="searchFieldUser" mat-icon-button matSuffix (click)="clearSearchUser()">
+                                <mat-icon>close</mat-icon>
+                            </button>
+                        </mat-form-field>
+                        <mat-option value="">All</mat-option>
+                        <mat-option *ngFor="let s of users" [value]="s.id">
+                            {{ s.name }}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div> -->
+
+            <a mat-button class="add-new-btn m-0" routerLink="/crm-page/create-contact">
+                + Add Contact
+            </a>
+        </mat-card-title>
+
+    </mat-card-header>
+
+
+
+
+
+    <mat-card-content>
+        <div class="contacts-list-table">
+            <div class="table-responsive">
+                <table mat-table [dataSource]="dataSource">
+
+                    <!-- Serial Column -->
+                    <ng-container matColumnDef="sr">
+                        <th mat-header-cell *matHeaderCellDef>
+                            #
+                        </th>
+                        <td mat-cell *matCellDef="let element; let i = index">
+                            {{ getSerialNumber(i) }}
+                        </td>
+                    </ng-container>
+
+                    <!-- Checkbox Column -->
+                    <!-- <ng-container matColumnDef="select">
+                        <th mat-header-cell *matHeaderCellDef>
+                            <mat-checkbox (change)="$event ? toggleAllRows() : null"
+                                [checked]="selection.hasValue() && isAllSelected()"
+                                [indeterminate]="selection.hasValue() && !isAllSelected()"
+                                [aria-label]="checkboxLabel()">
+                            </mat-checkbox>
+                        </th>
+                        <td mat-cell *matCellDef="let row">
+                            <mat-checkbox (click)="$event.stopPropagation()"
+                                (change)="$event ? selection.toggle(row) : null" [checked]="selection.isSelected(row)"
+                                [aria-label]="checkboxLabel(row)">
+                            </mat-checkbox>
+                        </td>
+                    </ng-container> -->
+
+                    <!-- School Name Column -->
+                    <!-- <ng-container matColumnDef="contactID">
+                        <th mat-header-cell *matHeaderCellDef>
+                            School Name
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{element.contactID?.school_name}}
+                        </td>
+                    </ng-container> -->
+
+                    <!-- Customer Column -->
+                    <ng-container matColumnDef="name">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Name
+                        </th>
+                        <td mat-cell *matCellDef="let element" class="text-black">
+                            <div class="info d-flex align-items-center">
+
+                                <span class="d-block fw-medium">
+                                    {{element.name}}
+                                </span>
+                            </div>
+                        </td>
+                    </ng-container>
+
+                    <!-- Email Column -->
+                    <ng-container matColumnDef="email">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Email
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{element.email}}
+                        </td>
+                    </ng-container>
+
+                    <!-- Phone Column -->
+                    <ng-container matColumnDef="phone">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Phone
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{element.phone}}
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="location">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Location
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{element.location || 'N/A'}}
+                        </td>
+                    </ng-container>
+
+                    <!-- Last Contacted Column -->
+                    <ng-container matColumnDef="courses">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Product
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{ element.courses_display || 'N/A' }}
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="owner">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Assigned to
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{element.owner || 'N/A'}}
+                        </td>
+                    </ng-container>
+
+                    <!-- Company Column -->
+                    <ng-container matColumnDef="lead_source">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Lead Source
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{element.lead_source}}
+                        </td>
+                    </ng-container>
+
+
+
+                    <!-- Status Column -->
+                    <ng-container matColumnDef="status">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Status
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                            <span class="daxa-badge active d-inline-block" *ngIf="element.status">
+                                Active
+                            </span>
+                            <span class="daxa-badge deactive d-inline-block" *ngIf="!element.status">
+                                Inactive
+                            </span>
+                        </td>
+                    </ng-container>
+
+
+                    <!-- Status Column -->
+                    <ng-container matColumnDef="lead_status">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Lead Status
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                            <span class="daxa-badge new d-inline-block" *ngIf="element.lead_status === 'NEW'">
+                                New
+                            </span>
+                            <span class="daxa-badge new d-inline-block" *ngIf="element.lead_status === 'NOT_CREATED'">
+                                NOT CREATED
+                            </span>
+                            <span class="daxa-badge in-progress d-inline-block"
+                                *ngIf="element.lead_status === 'IN_PROGRESS'">
+                                In Progress
+                            </span>
+                            <span class="daxa-badge won d-inline-block" *ngIf="element.lead_status === 'WON'">
+                                Won
+                            </span>
+                            <span class="daxa-badge lost d-inline-block" *ngIf="element.lead_status === 'LOST'">
+                                Lost
+                            </span>
+                            <!-- <span class="daxa-badge other d-inline-block" *ngIf="element.lead_status === 'OTHER'">
+                                Other
+                            </span> -->
+                        </td>
+
+                    </ng-container>
+
+                    <!-- Action Column -->
+                    <ng-container matColumnDef="action">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Action
+                        </th>
+                        <!-- action: {
+            view: 'visibility',
+            edit: 'edit',
+            redirect: 'open_in_browser',
+            delete: 'delete'
+        } -->
+
+                        <td mat-cell *matCellDef="let element">
+                            <div class="action-info">
+                                <a mat-button [routerLink]="'/crm-page/create-contact'"
+                                    [queryParams]="{ contact_id: element.id }" matTooltip="Edit Contact"
+                                    matTooltipPosition="above">
+                                    <i class="material-symbols-outlined">
+                                        edit
+                                    </i>
+                                </a>
+
+
+
+                                <a mat-button [routerLink]="'/crm-page/create-lead'"
+                                    [queryParams]="{ contact_id: element.id }" matTooltip="Create Lead"
+                                    matTooltipPosition="above">
+                                    <i class="material-symbols-outlined">
+                                        open_in_browser
+                                    </i>
+                                </a>
+                                <button type="button" mat-button matTooltip="Delete" matTooltipPosition="above" (click)="openConfirmDialog(element.id)">
+                                    <i class="material-symbols-outlined">
+                                        delete
+                                    </i>
+                                </button>
+                            </div>
+                        </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+                    <!-- Row shown when there is no matching data. -->
+                    <tr class="mat-row" *matNoDataRow>
+                        <td class="mat-cell" colspan="4">No data matching the filter </td>
+                    </tr>
+
+                </table>
+            </div>
+            <!-- <mat-paginator [pageSizeOptions]="[10, 20, 30]" showFirstLastButtons></mat-paginator> -->
+            <mat-paginator [length]="totalRecords" [pageSize]="20" showFirstLastButtons>
+            </mat-paginator>
+
+
+
+            <!-- <mat-paginator
+  [length]="totalRecords"
+  [pageSize]="10"
+  [pageSizeOptions]="[10, 20, 30]"
+  showFirstLastButtons>
+</mat-paginator> -->
+
+        </div>
+    </mat-card-content>
+</mat-card>
+
+
+<ng-template #confirmDialog let-data>
+    <h1 mat-dialog-title class="confirm-title">Delete Contact</h1>
+    <div mat-dialog-content class="confirm-content">
+        <p>Are you sure 
+            you want to delete this contact?
+        </p>
+    </div>
+    <div mat-dialog-actions class="confirm-actions">
+        <button mat-flat-button color="warn" class="confirm-btn" (click)="dialogRef.close(false)">No</button>
+        <button mat-flat-button color="primary" class="confirm-btn" 
+            cdkFocusInitial (click)="deleteContact()">Yes</button>
+    </div>
+</ng-template>

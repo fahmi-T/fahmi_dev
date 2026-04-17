@@ -1,0 +1,376 @@
+<!-- Breadcrumb -->
+<div class="breadcrumb-card mb-25 d-md-flex align-items-center justify-content-between">
+    <h5 class="mb-0">
+        Customers
+    </h5>
+    <ol class="breadcrumb list-unstyled mt-0 mb-0 pl-0">
+        <li class="breadcrumb-item position-relative">
+            <a routerLink="/crm" class="d-inline-block position-relative">
+                <i class="ri-home-8-line"></i>
+                Dashboard
+            </a>
+        </li>
+        <li class="breadcrumb-item position-relative">
+            CRM
+        </li>
+        <li class="breadcrumb-item position-relative">
+            Customer
+        </li>
+    </ol>
+</div>
+
+<!-- Contacts -->
+<mat-card class="daxa-card contacts-list-card mb-25 border-radius bg-white border-none d-block"
+    [class.rtl-enabled]="themeService.isRTLEnabled()">
+    <mat-card-header>
+        <mat-card-title class="d-flex align-items-center justify-content-between flex-wrap gap-2 w-100">
+            <div class="d-flex align-items-center flex-wrap flex-md-nowrap gap-2">
+                <mat-form-field appearance="outline" class="m-0" style="width: 220px; min-width: 220px;">
+                    <mat-label>Search Customer</mat-label>
+                    <input matInput [ngModelOptions]="{standalone: true}" [(ngModel)]="searchField" (keyup)="applyFilter()">
+
+                    <button *ngIf="searchField" mat-icon-button matSuffix (click)="clearSearch()">
+                        <mat-icon>close</mat-icon>
+                    </button>
+                </mat-form-field>
+
+                 <mat-form-field appearance="outline" class="small-form-field m-0" style="width: 220px; min-width: 220px;">
+                    <mat-label>User Location</mat-label>
+                    <input matInput [ngModelOptions]="{standalone: true}" [(ngModel)]="searchLocationField"
+                        (keyup)="applyLocationFilter()">
+
+                    <button *ngIf="searchLocationField" mat-icon-button matSuffix (click)="clearSearchLocation()">
+                        <mat-icon>close</mat-icon>
+                    </button>
+                </mat-form-field>
+
+                <!-- <mat-form-field appearance="outline" class="small-form-field m-0" style="width: 220px; min-width: 220px;">
+                    <mat-label>Status</mat-label>
+                    <mat-select [ngModelOptions]="{standalone: true}" [(ngModel)]="selectedStatus"
+                        (selectionChange)="filterStatus($event)">
+                        <mat-option *ngFor="let option of statusOptions" [value]="option.value">
+                            {{ option.label }}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field> -->
+
+                <mat-form-field *ngIf="isAdmin" appearance="outline" class="small-form-field m-0" style="width: 220px; min-width: 220px;">
+                    <mat-label>Assign to</mat-label>
+                    <mat-select [ngModelOptions]="{standalone: true}" [(ngModel)]="selectedContactOwner"
+                        (selectionChange)="filterContactOwner($event)">
+                        <mat-option value="">All</mat-option>
+                        <mat-option *ngFor="let s of users" [value]="s.id">
+                            {{ s.name || s.user_name }}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+               
+
+                <mat-form-field appearance="outline" class="small-form-field m-0" style="width: 220px; min-width: 220px;">
+                    <mat-label>Institute Type</mat-label>
+                    <mat-select [ngModelOptions]="{standalone: true}" [(ngModel)]="selectedInstituteType"
+                        (selectionChange)="filterInstituteType($event)">
+                        <mat-option value="">All</mat-option>
+                        <mat-option *ngFor="let option of instituteTypeOptions" [value]="option.value">
+                            {{ option.label }}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="small-form-field m-0" style="width: 220px; min-width: 220px;">
+                    <mat-label>Customer Type</mat-label>
+                    <mat-select [ngModelOptions]="{standalone: true}" [(ngModel)]="selectedCustomerType"
+                        (selectionChange)="filterCustomerType($event)">
+                        <mat-option *ngFor="let option of customerTypeOptions" [value]="option.value">
+                            {{ option.label }}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+
+            <!-- <button class="me-25" type="button" mat-button matTooltip="Copy Link" matTooltipPosition="above"
+                class="link-share-btn" (click)="toggleClass()">
+                <i class="material-symbols-outlined">
+                    link
+                </i>
+            </button> -->
+
+
+            <a mat-button class="add-new-btn m-0" [routerLink]="'/edit-student'">
+                + Add Customer
+            </a>
+        </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+        <div class="contacts-list-table">
+            <div class="table-responsive">
+                <table mat-table [dataSource]="dataSource">
+
+                    <!-- Serial Column -->
+                    <ng-container matColumnDef="sr">
+                        <th mat-header-cell *matHeaderCellDef>
+                            #
+                        </th>
+                        <td mat-cell *matCellDef="let element; let i = index">
+                            {{ getSerialNumber(i) }}
+                        </td>
+                    </ng-container>
+
+                    <!-- Checkbox Column -->
+                    <!-- <ng-container matColumnDef="select">
+                        <th mat-header-cell *matHeaderCellDef>
+                            <mat-checkbox (change)="$event ? toggleAllRows() : null"
+                                [checked]="selection.hasValue() && isAllSelected()"
+                                [indeterminate]="selection.hasValue() && !isAllSelected()"
+                                [aria-label]="checkboxLabel()">
+                            </mat-checkbox>
+                        </th>
+                        <td mat-cell *matCellDef="let row">
+                            <mat-checkbox (click)="$event.stopPropagation()"
+                                (change)="$event ? selection.toggle(row) : null" [checked]="selection.isSelected(row)"
+                                [aria-label]="checkboxLabel(row)">
+                            </mat-checkbox>
+                        </td>
+                    </ng-container> -->
+
+                    <!-- Contact ID Column -->
+                    <!-- <ng-container matColumnDef="studentID">
+                        <th mat-header-cell *matHeaderCellDef>
+                            School Name
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{element.studentID}}
+                        </td>
+                    </ng-container> -->
+
+                    <!-- Customer Column -->
+                    <ng-container matColumnDef="name">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Customer
+                        </th>
+                        <td mat-cell *matCellDef="let element" class="text-black">
+                            <div class="info d-flex align-items-center" routerLink="/profile"
+                                [queryParams]="{ student_id: element.id }" style="cursor: pointer;">
+
+                                <span class="d-block fw-medium">
+                                    {{element.name}}
+                                </span>
+                            </div>
+                        </td>
+                    </ng-container>
+
+                    <!-- Email Column -->
+                    <ng-container matColumnDef="email">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Email
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{element.email}}
+                        </td>
+                    </ng-container>
+
+                    <!-- Phone Column -->
+                    <ng-container matColumnDef="phone">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Phone
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{element.phone}}
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="location">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Location
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{element.location || 'N/A'}}
+                        </td>
+                    </ng-container>
+
+
+                    <!-- Company Column -->
+                    <ng-container matColumnDef="courses">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Product
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{element.courses_display || 'N/A'}}
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="contact_owner">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Assigned to
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{element.contact_owner || 'N/A'}}
+                        </td>
+                    </ng-container>
+
+                    <!-- Status Column -->
+                    <ng-container matColumnDef="status">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Status
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                            <span class="daxa-badge new d-inline-block" *ngIf="element.status === 'NEW'">
+                                New
+                            </span>
+                            <span class="daxa-badge in-progress d-inline-block"
+                                *ngIf="element.status === 'IN_PROGRESS'">
+                                In Progress
+                            </span>
+                            <span class="daxa-badge won d-inline-block" *ngIf="element.status === 'WON'">
+                                Won
+                            </span>
+                            <span class="daxa-badge lost d-inline-block" *ngIf="element.status === 'LOST'">
+                                Lost
+                            </span>
+                            <span class="daxa-badge other d-inline-block" *ngIf="element.status === 'OTHER'">
+                                Other
+                            </span>
+                        </td> <!-- <td mat-cell *matCellDef="let element">
+                            <span class="daxa-badge active d-inline-block" *ngIf="element.status.active">
+                                {{element.status.active}}
+                            </span>
+                            <span class="daxa-badge deactive d-inline-block" *ngIf="element.status.deactive">
+                                {{element.status.deactive}}
+                            </span>
+                        </td> -->
+                    </ng-container>
+
+                    <!-- Action Column -->
+                    <ng-container matColumnDef="action">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Action
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                            <div class="action-info">
+
+                                <a routerLink="/profile" [queryParams]="{ student_id: element.id }" mat-button
+                                    matTooltip="View Customer" matTooltipPosition="above">
+                                    <i class="material-symbols-outlined">
+                                        visibility </i>
+                                </a>
+                                <a mat-button [routerLink]="'/edit-student'" [queryParams]="{ student_id: element.id }"
+                                    matTooltip="Edit Lead" matTooltipPosition="above">
+                                    <i class="material-symbols-outlined">
+                                        edit
+                                    </i>
+                                </a>
+                                 <button type="button" mat-button matTooltip="Delete" matTooltipPosition="above" (click)="openConfirmDialog(element.id)">
+                                    <i class="material-symbols-outlined">
+                                        delete
+                                    </i>
+                                </button>
+
+
+                                <!-- <button type="button" mat-button matTooltip="Copy Link" matTooltipPosition="above"
+                                    class="link-share-btn" (click)="toggleClass()">
+                                    <i class="material-symbols-outlined">
+                                        link
+                                    </i>
+                                </button>
+                                <button type="button" mat-button matTooltip="Delete Customer" matTooltipPosition="above">
+                                    <i class="material-symbols-outlined">
+                                        delete
+                                    </i>
+                                </button> -->
+                            </div>
+                        </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+                    <!-- Row shown when there is no matching data. -->
+                    <tr class="mat-row" *matNoDataRow>
+                        <td class="mat-cell" colspan="4">No data matching the filter </td>
+                    </tr>
+
+                </table>
+            </div>
+            <mat-paginator [length]="totalRecords" [pageSize]="20" showFirstLastButtons>
+            </mat-paginator>
+        </div>
+    </mat-card-content>
+</mat-card>
+
+
+<!-- Popup -->
+<div class="link-share-popup" [class.active]="classApplied" [class.rtl-enabled]="themeService.isRTLEnabled()">
+    <div class="popup-dialog">
+        <mat-card class="daxa-card mb-25 border-radius bg-white border-none d-block">
+            <mat-card-header>
+                <mat-card-title>
+                    <h5 class="mb-0">
+                        Copy Link
+                    </h5>
+                </mat-card-title>
+                <mat-card-subtitle>
+                    <button mat-button (click)="toggleClass()">
+                        <i class="ri-close-fill"></i>
+                    </button>
+                </mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content>
+                <div class="row">
+                    <div class="col-md-12 col-sm-12">
+                        <div class="mb-25">
+                            <div class="d-block">
+                                <span>Do you want to send the student details form </span>
+                                <!-- <div class="copy-link-container">
+                                    <mat-form-field appearance="outline" class="copy-link-input">
+                                      <input matInput [value]="link" readonly #linkInput />
+                                    </mat-form-field>
+                                  
+                                    <button mat-raised-button color="primary" (click)="copyToClipboard(linkInput)">
+                                      <mat-icon>content_copy</mat-icon> Copy Link
+                                    </button>
+                                </div> -->
+                                <mat-form-field appearance="outline" class="copy-link-field mt-25">
+                                    <input matInput [value]="link" readonly #linkInput />
+
+                                    <button mat-icon-button matSuffix (click)="copyToClipboard(linkInput)"
+                                        aria-label="Copy link">
+                                        <mat-icon>content_copy</mat-icon>
+                                    </button>
+                                </mat-form-field>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="btn-box">
+
+                    <button mat-button (click)="genarateLink()">
+                        Generate Link
+                    </button>
+
+                    <button mat-button color="primary" (click)="toggleClass()">
+                        Cancel
+                    </button>
+                    <!-- <button mat-button>
+                        Send
+                    </button> -->
+                </div>
+            </mat-card-content>
+        </mat-card>
+    </div>
+</div>
+
+<ng-template #confirmDialog let-data>
+    <h1 mat-dialog-title class="confirm-title">Delete Customer</h1>
+    <div mat-dialog-content class="confirm-content">
+        <p>Are you sure 
+            you want to delete this Customer?
+        </p>
+    </div>
+    <div mat-dialog-actions class="confirm-actions">
+        <button mat-flat-button color="warn" class="confirm-btn" (click)="dialogRef.close(false)">No</button>
+        <button mat-flat-button color="primary" class="confirm-btn" 
+            cdkFocusInitial (click)="deleteContact()">Yes</button>
+    </div>
+</ng-template>

@@ -1,0 +1,12 @@
+.mat-mdc-card {
+    &.daxa-card {
+        &.campaigns-card {
+            .mat-mdc-card-content {
+                .main-label {
+                    margin-bottom: 13px;
+                    font-size: 15px;
+                }
+            }
+        }
+    }
+}

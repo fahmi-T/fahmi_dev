@@ -1,0 +1,462 @@
+import { NgFor, NgIf } from '@angular/common';
+import { Component, TemplateRef, ViewChild } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { RouterLink } from '@angular/router';
+import { SelectionModel } from '@angular/cdk/collections';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { CustomizerSettingsService } from '../../../customizer-settings/customizer-settings.service';
+import { ContactService } from '../../../services/contact.service';
+import { ToastrService } from 'ngx-toastr';
+import { HttpParams } from '@angular/common/http';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
+import { MatInputModule } from '@angular/material/input';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatIcon } from '@angular/material/icon';
+import { FormsModule } from '@angular/forms';
+import { UsersService } from '../../../services/users.service';
+import { CourseService } from '../../../services/course.service';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import {
+    ACTIVE_INACTIVE_FILTER_OPTIONS,
+    INSTITUTE_TYPE_OPTIONS,
+} from '../../../shared/crm-field-options';
+
+@Component({
+    selector: 'app-c-contacts',
+    imports: [
+        MatCardModule,
+        MatMenuModule,
+        MatButtonModule,
+        RouterLink,
+        MatTableModule,
+        MatPaginatorModule,
+        NgIf,
+        MatCheckboxModule,
+        MatTooltipModule,
+        MatFormFieldModule,
+        MatSelectModule,
+
+        MatDatepickerModule,
+        MatNativeDateModule,
+        MatInputModule,
+        MatSelectModule,
+
+        MatCardModule,
+        MatMenuModule,
+        MatButtonModule,
+        MatTableModule,
+        MatPaginatorModule,
+        NgIf,
+        MatTooltipModule,
+        MatProgressBarModule,
+        MatIcon,
+        FormsModule, // ✅ needed for [(ngModel)]
+        NgFor,
+    ],
+    templateUrl: './c-contacts.component.html',
+    styleUrl: './c-contacts.component.scss',
+})
+export class CContactsComponent {
+    ELEMENT_DATA: PeriodicElement[] = [];
+    readonly statusOptions = ACTIVE_INACTIVE_FILTER_OPTIONS;
+    readonly instituteTypeOptions = INSTITUTE_TYPE_OPTIONS;
+
+    page: number = 1;
+    pageSize: number = 20;
+    totalRecords: number = 0;
+    contacts: any;
+    searchField: string = ''; // Initialize the property
+    searchLocationField: string = '';
+    selectedStatus: string = '';
+    selectedContactOwner: string = '';
+    selectedInstituteType: string = '';
+    searchFieldUser: string = '';
+    users: any;
+    user_type: any;
+    searchFieldCourse: string = '';
+    courses: any;
+
+    displayedColumns: string[] = [
+        // 'select',
+        // 'contactID',
+        'sr',
+        'name',
+        'email',
+        'phone',
+        'location',
+        'courses',
+        'owner',
+        'lead_source',
+        'action',
+    ];
+
+    dataSource = new MatTableDataSource<PeriodicElement>(this.ELEMENT_DATA);
+    selection = new SelectionModel<PeriodicElement>(true, []);
+
+    @ViewChild(MatPaginator) paginator!: MatPaginator;
+
+    @ViewChild('confirmDialog') confirmDialog!: TemplateRef<any>;
+    dialogRef!: MatDialogRef<any>;
+    selectedId: any;
+
+    constructor(
+        public themeService: CustomizerSettingsService,
+        private contactService: ContactService,
+        private toastr: ToastrService,
+        private usersService: UsersService,
+        private courseService: CourseService,
+        private dialog: MatDialog
+    ) {}
+
+    ngOnInit(): void {
+        this.user_type =
+            typeof localStorage !== 'undefined'
+                ? localStorage.getItem('user_type')
+                : null;
+        this.getContactList();
+        this.getUserList();
+        this.getCourseList();
+    }
+
+    ngAfterViewInit() {
+        // listen to paginator changes
+        console.log('**********page changed**********');
+        this.paginator.page.subscribe((event) => {
+            this.page = event.pageIndex + 1; // MatPaginator is 0-based, API is 1-based
+            this.pageSize = event.pageSize;
+            this.getContactList();
+        });
+    }
+    /** Whether the number of selected elements matches the total number of rows. */
+    isAllSelected() {
+        const numSelected = this.selection.selected.length;
+        const numRows = this.dataSource.data.length;
+        return numSelected === numRows;
+    }
+
+    /** Selects all rows if they are not all selected; otherwise clear selection. */
+    toggleAllRows() {
+        if (this.isAllSelected()) {
+            this.selection.clear();
+            return;
+        }
+        this.selection.select(...this.dataSource.data);
+    }
+    filterUser(event: any) {
+        this.selectedContactOwner = event.value ?? '';
+        this.resetToFirstPage();
+        this.getContactList();
+    }
+    clearSearchUser() {
+        this.searchFieldUser = ''; // Clear the input by setting the property to an empty string
+        this.getUserList();
+    }
+    searchUser() {
+        console.log('user search keyword', this.searchFieldUser);
+        this.getUserList(this.searchFieldUser);
+    }
+    filterCreatedDate(event: any) {
+        // this.createdDateFilter = event.value;
+        this.applyAllFilters();
+    }
+
+    filterDueDate(event: any) {
+        // this.dueDateFilter = event.value;
+        this.applyAllFilters();
+    }
+
+    filterPriority(event: any) {
+        // this.priorityFilter = event.value;
+        this.applyAllFilters();
+    }
+
+    applyAllFilters() {
+        this.dataSource.filter = '' + Math.random(); // Trigger table refresh
+    }
+
+    filterStatus(event: any) {
+        this.selectedStatus = event.value ?? '';
+        this.resetToFirstPage();
+        this.getContactList();
+    }
+
+    applyLocationFilter() {
+        this.resetToFirstPage();
+        this.getContactList();
+    }
+
+    clearSearchLocation() {
+        this.searchLocationField = '';
+        this.resetToFirstPage();
+        this.getContactList();
+    }
+
+    filterInstituteType(event: any) {
+        this.selectedInstituteType = event.value ?? '';
+        this.resetToFirstPage();
+        this.getContactList();
+    }
+
+    filterCourse(event: any) {
+        console.log('***event***', event.value);
+
+        let params = new HttpParams();
+
+        params = params.set('schoolId', event.value);
+        this.getCourseList(params);
+    }
+    searchCourse() {
+        console.log('course search keyword', this.searchFieldCourse);
+        this.getCourseList(this.searchFieldCourse);
+    }
+    clearSearchCourse() {
+        this.searchFieldCourse = ''; // Clear the input by setting the property to an empty string
+        this.getCourseList();
+    }
+
+    private getCourseList(search?: any): void {
+        let params = new HttpParams().set('status', true);
+
+        if (search) {
+            params = params.set('search', search);
+        }
+
+        this.courseService.getCourse(this.page, params).subscribe({
+            next: (response) => {
+                if (response && response.success) {
+                    this.courses = response.data?.services || [];
+                } else {
+                    // this.toastr.error('Failed to load users', 'Failed');
+                    console.error('Failed to load courses:', response?.message);
+                }
+            },
+            error: (error) => {
+                console.error('API error:', error);
+            },
+        });
+    }
+
+    resetFilters() {
+        // this.createdDateFilter = null;
+        // this.dueDateFilter = null;
+        // this.priorityFilter = '';
+        // this.statusFilter = '';
+        this.applyAllFilters();
+    }
+
+    // applyFilter(event: Event) {
+    //     const filterValue = (event.target as HTMLInputElement).value;
+    //     console.log('filterValue => ???? ',filterValue.trim().toLowerCase())
+    //     this.dataSource.filter = filterValue.trim().toLowerCase();
+    // }
+
+    /** The label for the checkbox on the passed row */
+    checkboxLabel(row?: PeriodicElement): string {
+        if (!row) {
+            return `${this.isAllSelected() ? 'deselect' : 'select'} all`;
+        }
+        return `${this.selection.isSelected(row) ? 'deselect' : 'select'} row ${
+            row.name + 1
+        }`;
+    }
+
+    applyFilter() {
+        this.resetToFirstPage();
+        this.getContactList();
+    }
+
+    clearSearch() {
+        this.searchField = ''; // Clear the input by setting the property to an empty string
+        this.resetToFirstPage();
+        this.getContactList();
+    }
+
+    getSerialNumber(index: number): number {
+        return (this.page - 1) * this.pageSize + index + 1;
+    }
+    private getUserList(search?: any): void {
+        let params = new HttpParams().set('user_type', 'USER');
+
+        if (search) {
+            params = params.set('search', search);
+        }
+
+        this.usersService.getUsers(this.page, params).subscribe({
+            next: (response) => {
+                if (response && response.success) {
+                    this.users = response.data?.users || [];
+                } else {
+                    // this.toastr.error('Failed to load users', 'Failed');
+                    console.error('Failed to load users:', response?.message);
+                }
+            },
+            error: (error) => {
+                console.error('API error:', error);
+            },
+        });
+    }
+
+    private getContactList(params?: any): void {
+        const requestParams = this.buildContactParams(params);
+        this.contactService.getContact(this.page, requestParams).subscribe({
+            next: (response) => {
+                if (response && response.success) {
+                    const contacts = response.data?.contacts || [];
+                    this.totalRecords = response.data?.total || contacts.length;
+
+                    this.ELEMENT_DATA = contacts.map((u: any) => {
+                        const coursesValue = Array.isArray(u?.courses)
+                            ? u.courses.map((c: any) => c?.service_name || c)
+                            : u?.courses?.service_name || u?.courses || '';
+
+                        const coursesDisplay = Array.isArray(coursesValue)
+                            ? coursesValue.join(', ')
+                            : coursesValue || 'N/A';
+
+                        const ownerValue = Array.isArray(u?.contact_owner)
+                            ? u.contact_owner.map(
+                                  (owner: any) =>
+                                      owner?.name ||
+                                      owner?.user_name ||
+                                      owner,
+                              )
+                            : u?.contact_owner?.name ||
+                              u?.contact_owner?.user_name ||
+                              u?.contact_owner ||
+                              [];
+
+                        const ownerDisplay = Array.isArray(ownerValue)
+                            ? ownerValue.filter(Boolean).join(', ')
+                            : ownerValue || 'N/A';
+
+                        return {
+                        id: u.id,
+                        contactID: u.school || 'N/A',
+                        owner: ownerDisplay,
+
+                        name: u.contact_name || 'N/A',
+                        email: u.email || 'N/A',
+                        location: u.user_location || 'N/A',
+                        lead_source: u.lead_source || 'N/A',
+                        lead_status: u.lead_status || 'OTHER',
+                        phone: u.phone
+                            ? u.code === 'OTHER'
+                                ? u.phone
+                                : `${u.code} ${u.phone}`
+                            : '-',
+                        courses: coursesValue,
+                        courses_display: coursesDisplay,
+
+                        status: u.status,
+                        action: '', // we will handle icons directly in template
+                        };
+                    });
+
+                    this.dataSource.data = this.ELEMENT_DATA;
+                } else {
+                    // this.toastr.error('Failed to load Contact', 'Failed');
+                    console.error('Failed to load contact:', response?.message);
+                }
+            },
+            error: (error) => {
+                console.error('API error:', error);
+            },
+        });
+    }
+
+    private buildContactParams(baseParams?: HttpParams): HttpParams {
+        let params = baseParams ?? new HttpParams();
+
+        if (this.searchField?.trim()) {
+            params = params.set('search', this.searchField.trim());
+        }
+
+        if (this.selectedStatus !== '') {
+            params = params.set('status', this.selectedStatus);
+        }
+
+        if (this.selectedContactOwner !== '') {
+            params = params.set('contact_owner', this.selectedContactOwner);
+        }
+
+        if (this.searchLocationField?.trim()) {
+            params = params.set('search_location', this.searchLocationField.trim());
+        }
+
+        if (this.selectedInstituteType !== '') {
+            params = params.set('institute_type', this.selectedInstituteType);
+        }
+
+        return params;
+    }
+
+    private resetToFirstPage(): void {
+        this.page = 1;
+        if (this.paginator) {
+            this.paginator.firstPage();
+        }
+    }
+
+
+    openConfirmDialog(id: any) {
+        this.selectedId = id;
+        this.dialogRef = this.dialog.open(this.confirmDialog);
+    }
+
+    deleteContact() {
+        this.contactService.deleteContact(this.selectedId).subscribe({
+            next: (response) => {
+                if (response && response.success) {
+                    this.selectedId = null;
+                    this.dialogRef.close();
+                    this.getContactList();
+
+                    if (this.dialogRef) {
+                        this.dialogRef.close();
+                    }
+                    this.toastr.success(
+                       response.message || 'Deleted successfully',
+                        'Success'
+                    );
+                } else {
+                    this.toastr.error(
+                        response?.message || 'Failed to delete contact',
+                        'Error'
+                    );
+                }
+            },
+            error: (error) => {
+                console.error('Error Delete contact:', error);
+                this.toastr.error(
+                    error?.error?.message || 'Error Delete contact',
+                    'Error'
+                );
+            },
+        });
+    }
+}
+
+export interface PeriodicElement {
+    id: any;
+    contactID: string;
+    name: any;
+    email: string;
+    location: string;
+
+    phone: string;
+    courses: any;
+    courses_display: string;
+    owner: any;
+    lead_source: string;
+    status: any;
+    lead_status: any;
+    action: any;
+}
