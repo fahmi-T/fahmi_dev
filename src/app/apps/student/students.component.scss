@@ -447,6 +447,8 @@
   flex: 1 1 auto;
   max-width: calc(100% - 160px);
   min-width: 0;
+  column-gap: 14px !important;
+  row-gap: 14px !important;
 }
 
 .toolbar-action {
@@ -457,6 +459,7 @@
 .clear-filters-btn {
   height: 38px;
   min-width: 76px;
+  margin-left: 4px;
   padding: 0 16px;
   border-radius: 6px;
   color: #555;

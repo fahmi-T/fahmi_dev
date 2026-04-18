@@ -301,6 +301,12 @@
   flex: 1 1 auto;
   max-width: calc(100% - 240px);
   min-width: 0;
+  align-items: flex-start !important;
+  gap: 0 !important;
+}
+
+.list-filters > .mat-mdc-form-field {
+  margin: 0 18px 16px 0 !important;
 }
 
 .toolbar-action {
@@ -311,6 +317,7 @@
 .clear-filters-btn {
   height: 38px;
   min-width: 76px;
+  margin: 8px 18px 16px 0;
   padding: 0 16px;
   border-radius: 6px;
   color: #555;
