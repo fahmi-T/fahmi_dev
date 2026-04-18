@@ -1,4 +1,4 @@
-import { NgFor, NgIf } from '@angular/common';
+import { formatDate, NgFor, NgIf } from '@angular/common';
 import { Component, TemplateRef, ViewChild } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -21,6 +21,8 @@ import { environment } from '../../../environments/environment';
 import { HttpParams } from '@angular/common/http';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MatSelectModule } from '@angular/material/select';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
 import {
     CUSTOMER_TYPE_OPTIONS,
     INSTITUTE_TYPE_OPTIONS,
@@ -45,6 +47,8 @@ import { UsersService } from '../../services/users.service';
         ReactiveFormsModule,
         MatInputModule,
         MatSelectModule,
+        MatDatepickerModule,
+        MatNativeDateModule,
         NgFor,
         FormsModule, // ✅ needed for [(ngModel)]
     ],
@@ -64,6 +68,8 @@ export class StudentsComponent {
     selectedContactOwner: string = '';
     selectedInstituteType: string = '';
     selectedCustomerType: string = '';
+    fromDateFilter: Date | null = null;
+    toDateFilter: Date | null = null;
 
     page: number = 1;
     pageSize: number = 20;
@@ -85,6 +91,7 @@ export class StudentsComponent {
         'email',
         'phone',
         'location',
+        'createdDate',
         'courses',
         'contact_owner',
         'action',
@@ -204,6 +211,36 @@ export class StudentsComponent {
         this.getStudentList();
     }
 
+    filterDateRange() {
+        this.resetToFirstPage();
+        this.getStudentList();
+    }
+
+    clearFromDate() {
+        this.fromDateFilter = null;
+        this.resetToFirstPage();
+        this.getStudentList();
+    }
+
+    clearToDate() {
+        this.toDateFilter = null;
+        this.resetToFirstPage();
+        this.getStudentList();
+    }
+
+    clearAllFilters() {
+        this.searchField = '';
+        this.searchLocationField = '';
+        this.selectedStatus = '';
+        this.selectedContactOwner = '';
+        this.selectedInstituteType = '';
+        this.selectedCustomerType = '';
+        this.fromDateFilter = null;
+        this.toDateFilter = null;
+        this.resetToFirstPage();
+        this.getStudentList();
+    }
+
     clearSearch() {
         this.searchField = ''; // Clear the input by setting the property to an empty string
         this.resetToFirstPage();
@@ -314,7 +351,19 @@ export class StudentsComponent {
             params = params.set('customer_type', this.selectedCustomerType);
         }
 
+        if (this.fromDateFilter) {
+            params = params.set('from_date', this.formatDateParam(this.fromDateFilter));
+        }
+
+        if (this.toDateFilter) {
+            params = params.set('to_date', this.formatDateParam(this.toDateFilter));
+        }
+
         return params;
+    }
+
+    private formatDateParam(date: Date): string {
+        return formatDate(date, 'yyyy-MM-dd', 'en-US');
     }
 
     private getUserList(): void {

@@ -150,6 +150,30 @@
                 </mat-select>
             </mat-form-field>
 
+            <mat-form-field appearance="outline">
+                <mat-label>From Date</mat-label>
+                <input matInput [matDatepicker]="incentiveFromPicker" [(ngModel)]="incentiveFromDate"
+                    (dateChange)="onIncentiveDateChange()" />
+                <button *ngIf="incentiveFromDate" matSuffix mat-icon-button type="button"
+                    aria-label="Clear from date" (click)="clearIncentiveFromDate()">
+                    <i class="ri-close-line"></i>
+                </button>
+                <mat-datepicker-toggle matSuffix [for]="incentiveFromPicker"></mat-datepicker-toggle>
+                <mat-datepicker #incentiveFromPicker></mat-datepicker>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+                <mat-label>To Date</mat-label>
+                <input matInput [matDatepicker]="incentiveToPicker" [(ngModel)]="incentiveToDate"
+                    (dateChange)="onIncentiveDateChange()" />
+                <button *ngIf="incentiveToDate" matSuffix mat-icon-button type="button"
+                    aria-label="Clear to date" (click)="clearIncentiveToDate()">
+                    <i class="ri-close-line"></i>
+                </button>
+                <mat-datepicker-toggle matSuffix [for]="incentiveToPicker"></mat-datepicker-toggle>
+                <mat-datepicker #incentiveToPicker></mat-datepicker>
+            </mat-form-field>
+
             <div class="d-flex align-items-center">
                 <button mat-button type="button" (click)="clearIncentiveFilters()">
                     Clear

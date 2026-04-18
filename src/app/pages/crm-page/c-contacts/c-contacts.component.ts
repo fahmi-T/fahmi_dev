@@ -1,4 +1,4 @@
-import { NgFor, NgIf } from '@angular/common';
+import { formatDate, NgFor, NgIf } from '@angular/common';
 import { Component, TemplateRef, ViewChild } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -23,7 +23,7 @@ import { MatIcon } from '@angular/material/icon';
 import { FormsModule } from '@angular/forms';
 import { UsersService } from '../../../services/users.service';
 import { CourseService } from '../../../services/course.service';
-import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import {
     ACTIVE_INACTIVE_FILTER_OPTIONS,
     INSTITUTE_TYPE_OPTIONS,
@@ -59,6 +59,7 @@ import {
         MatProgressBarModule,
         MatIcon,
         FormsModule, // ✅ needed for [(ngModel)]
+        MatDialogModule,
         NgFor,
     ],
     templateUrl: './c-contacts.component.html',
@@ -83,9 +84,13 @@ export class CContactsComponent {
     user_type: any;
     searchFieldCourse: string = '';
     courses: any;
+    fromDateFilter: Date | null = null;
+    toDateFilter: Date | null = null;
+    selectedAssignUsers: any[] = [];
+    isAssignSubmitting = false;
 
     displayedColumns: string[] = [
-        // 'select',
+        'select',
         // 'contactID',
         'sr',
         'name',
@@ -94,6 +99,7 @@ export class CContactsComponent {
         'location',
         'courses',
         'owner',
+        'created_date',
         'lead_source',
         'action',
     ];
@@ -104,7 +110,9 @@ export class CContactsComponent {
     @ViewChild(MatPaginator) paginator!: MatPaginator;
 
     @ViewChild('confirmDialog') confirmDialog!: TemplateRef<any>;
+    @ViewChild('assignDialog') assignDialog!: TemplateRef<any>;
     dialogRef!: MatDialogRef<any>;
+    assignDialogRef!: MatDialogRef<any>;
     selectedId: any;
 
     constructor(
@@ -205,6 +213,35 @@ export class CContactsComponent {
         this.getContactList();
     }
 
+    filterDateRange() {
+        this.resetToFirstPage();
+        this.getContactList();
+    }
+
+    clearFromDate() {
+        this.fromDateFilter = null;
+        this.resetToFirstPage();
+        this.getContactList();
+    }
+
+    clearToDate() {
+        this.toDateFilter = null;
+        this.resetToFirstPage();
+        this.getContactList();
+    }
+
+    clearAllFilters() {
+        this.searchField = '';
+        this.searchLocationField = '';
+        this.selectedStatus = '';
+        this.selectedContactOwner = '';
+        this.selectedInstituteType = '';
+        this.fromDateFilter = null;
+        this.toDateFilter = null;
+        this.resetToFirstPage();
+        this.getContactList();
+    }
+
     filterCourse(event: any) {
         console.log('***event***', event.value);
 
@@ -264,7 +301,7 @@ export class CContactsComponent {
             return `${this.isAllSelected() ? 'deselect' : 'select'} all`;
         }
         return `${this.selection.isSelected(row) ? 'deselect' : 'select'} row ${
-            row.name + 1
+            row.name
         }`;
     }
 
@@ -347,6 +384,7 @@ export class CContactsComponent {
                         location: u.user_location || 'N/A',
                         lead_source: u.lead_source || 'N/A',
                         lead_status: u.lead_status || 'OTHER',
+                        created_date: u.created_date || 'N/A',
                         phone: u.phone
                             ? u.code === 'OTHER'
                                 ? u.phone
@@ -361,6 +399,7 @@ export class CContactsComponent {
                     });
 
                     this.dataSource.data = this.ELEMENT_DATA;
+                    this.selection.clear();
                 } else {
                     // this.toastr.error('Failed to load Contact', 'Failed');
                     console.error('Failed to load contact:', response?.message);
@@ -395,7 +434,19 @@ export class CContactsComponent {
             params = params.set('institute_type', this.selectedInstituteType);
         }
 
+        if (this.fromDateFilter) {
+            params = params.set('from_date', this.formatDateParam(this.fromDateFilter));
+        }
+
+        if (this.toDateFilter) {
+            params = params.set('to_date', this.formatDateParam(this.toDateFilter));
+        }
+
         return params;
+    }
+
+    private formatDateParam(date: Date): string {
+        return formatDate(date, 'yyyy-MM-dd', 'en-US');
     }
 
     private resetToFirstPage(): void {
@@ -409,6 +460,64 @@ export class CContactsComponent {
     openConfirmDialog(id: any) {
         this.selectedId = id;
         this.dialogRef = this.dialog.open(this.confirmDialog);
+    }
+
+    openAssignDialog() {
+        if (!this.selection.hasValue()) {
+            return;
+        }
+
+        this.selectedAssignUsers = [];
+        this.assignDialogRef = this.dialog.open(this.assignDialog, {
+            width: '420px',
+        });
+    }
+
+    submitAssignTo() {
+        if (!this.selection.hasValue() || !this.selectedAssignUsers.length) {
+            this.toastr.error('Please select at least one user', 'Error');
+            return;
+        }
+
+        this.isAssignSubmitting = true;
+        const payload = {
+            contact_ids: this.selection.selected.map((contact) =>
+                String(contact.id)
+            ),
+            contact_owner: this.selectedAssignUsers.map((userId) =>
+                String(userId)
+            ),
+        };
+
+        this.contactService.updateContactOwner(payload).subscribe({
+            next: (response) => {
+                this.isAssignSubmitting = false;
+
+                if (response && response.success) {
+                    this.assignDialogRef.close();
+                    this.selectedAssignUsers = [];
+                    this.selection.clear();
+                    this.getContactList();
+                    this.toastr.success(
+                        response.message || 'Contacts assigned successfully',
+                        'Success'
+                    );
+                } else {
+                    this.toastr.error(
+                        response?.message || 'Failed to assign contacts',
+                        'Error'
+                    );
+                }
+            },
+            error: (error) => {
+                this.isAssignSubmitting = false;
+                console.error('Error assigning contacts:', error);
+                this.toastr.error(
+                    error?.error?.message || 'Error assigning contacts',
+                    'Error'
+                );
+            },
+        });
     }
 
     deleteContact() {
@@ -455,6 +564,7 @@ export interface PeriodicElement {
     courses: any;
     courses_display: string;
     owner: any;
+    created_date: string;
     lead_source: string;
     status: any;
     lead_status: any;

@@ -21,8 +21,9 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 export class LeadSourceSelectComponent implements ControlValueAccessor {
     @Input() label = 'Lead Source';
     @Input() placeholder = 'Select lead source';
+    @Input() defaultValue = 'social_media';
 
-    value: string = '';
+    value: string = this.defaultValue;
     disabled = false;
 
     leadSources = [
@@ -39,11 +40,14 @@ export class LeadSourceSelectComponent implements ControlValueAccessor {
     onTouched: () => void = () => {};
 
     writeValue(value: string | null): void {
-        this.value = value ?? '';
+        this.value = value || this.defaultValue;
     }
 
     registerOnChange(fn: (value: string) => void): void {
         this.onChange = fn;
+        if (this.value) {
+            queueMicrotask(() => this.onChange(this.value));
+        }
     }
 
     registerOnTouched(fn: () => void): void {

@@ -51,8 +51,8 @@
 <mat-card class="daxa-card leads-card border-radius bg-white border-none d-block"
     [class.rtl-enabled]="themeService.isRTLEnabled()">
     <mat-card-header>
-        <mat-card-title class="d-flex align-items-center justify-content-between flex-wrap gap-2 w-100">
-            <div class="d-flex align-items-center flex-wrap flex-md-nowrap gap-2">
+        <mat-card-title class="list-toolbar d-flex align-items-start justify-content-between flex-wrap gap-2 w-100">
+            <div class="list-filters d-flex align-items-center flex-wrap gap-2">
                 <!-- <form class="search-box position-relative">
                     <i class="material-symbols-outlined">
                         search
@@ -111,9 +111,35 @@
                         </mat-option>
                     </mat-select>
                 </mat-form-field>
+
+                <mat-form-field appearance="outline" class="small-form-field m-0" style="width: 180px; min-width: 180px;">
+                    <mat-label>From Date</mat-label>
+                    <input matInput [matDatepicker]="fromPicker" [ngModelOptions]="{standalone: true}"
+                        [(ngModel)]="fromDateFilter" (dateChange)="filterDateRange()">
+                    <button *ngIf="fromDateFilter" mat-icon-button matSuffix type="button" (click)="clearFromDate()">
+                        <mat-icon>close</mat-icon>
+                    </button>
+                    <mat-datepicker-toggle matSuffix [for]="fromPicker"></mat-datepicker-toggle>
+                    <mat-datepicker #fromPicker></mat-datepicker>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="small-form-field m-0" style="width: 180px; min-width: 180px;">
+                    <mat-label>To Date</mat-label>
+                    <input matInput [matDatepicker]="toPicker" [ngModelOptions]="{standalone: true}"
+                        [(ngModel)]="toDateFilter" (dateChange)="filterDateRange()">
+                    <button *ngIf="toDateFilter" mat-icon-button matSuffix type="button" (click)="clearToDate()">
+                        <mat-icon>close</mat-icon>
+                    </button>
+                    <mat-datepicker-toggle matSuffix [for]="toPicker"></mat-datepicker-toggle>
+                    <mat-datepicker #toPicker></mat-datepicker>
+                </mat-form-field>
+
+                <button mat-flat-button type="button" class="clear-filters-btn" (click)="clearAllFilters()">
+                    Clear
+                </button>
             </div>
 
-            <a mat-button class="add-new-btn" routerLink="/crm-page/create-lead">
+            <a mat-flat-button color="primary" class="primary-action-btn toolbar-action" routerLink="/crm-page/create-lead">
                 + Add New Lead
             </a>
         </mat-card-title>

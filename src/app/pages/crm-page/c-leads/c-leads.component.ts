@@ -7,7 +7,7 @@ import { MatCardModule } from '@angular/material/card';
 import { LeadConversionComponent } from './lead-conversion/lead-conversion.component';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatCheckboxModule } from '@angular/material/checkbox';
-import { NgFor, NgIf } from '@angular/common';
+import { formatDate, NgFor, NgIf } from '@angular/common';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
@@ -24,6 +24,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MatSelectModule } from '@angular/material/select';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
 import {
     INSTITUTE_TYPE_OPTIONS,
     LEAD_STATUS_FILTER_OPTIONS,
@@ -52,6 +54,8 @@ import { UsersService } from '../../../services/users.service';
         MatFormFieldModule,
         MatInputModule,
         MatSelectModule,
+        MatDatepickerModule,
+        MatNativeDateModule,
         NgFor,
     ],
     templateUrl: './c-leads.component.html',
@@ -71,6 +75,8 @@ export class CLeadsComponent {
     selectedStatus: string = '';
     selectedAssignTo: string = '';
     selectedInstituteType: string = '';
+    fromDateFilter: Date | null = null;
+    toDateFilter: Date | null = null;
     users: any;
     user_type: any;
 
@@ -156,6 +162,35 @@ export class CLeadsComponent {
 
     filterInstituteType(event: any) {
         this.selectedInstituteType = event.value ?? '';
+        this.resetToFirstPage();
+        this.getLeadsList();
+    }
+
+    filterDateRange() {
+        this.resetToFirstPage();
+        this.getLeadsList();
+    }
+
+    clearFromDate() {
+        this.fromDateFilter = null;
+        this.resetToFirstPage();
+        this.getLeadsList();
+    }
+
+    clearToDate() {
+        this.toDateFilter = null;
+        this.resetToFirstPage();
+        this.getLeadsList();
+    }
+
+    clearAllFilters() {
+        this.searchField = '';
+        this.searchLocationField = '';
+        this.selectedStatus = '';
+        this.selectedAssignTo = '';
+        this.selectedInstituteType = '';
+        this.fromDateFilter = null;
+        this.toDateFilter = null;
         this.resetToFirstPage();
         this.getLeadsList();
     }
@@ -283,7 +318,19 @@ export class CLeadsComponent {
             params = params.set('institute_type', this.selectedInstituteType);
         }
 
+        if (this.fromDateFilter) {
+            params = params.set('from_date', this.formatDateParam(this.fromDateFilter));
+        }
+
+        if (this.toDateFilter) {
+            params = params.set('to_date', this.formatDateParam(this.toDateFilter));
+        }
+
         return params;
+    }
+
+    private formatDateParam(date: Date): string {
+        return formatDate(date, 'yyyy-MM-dd', 'en-US');
     }
 
     private getUserList(): void {

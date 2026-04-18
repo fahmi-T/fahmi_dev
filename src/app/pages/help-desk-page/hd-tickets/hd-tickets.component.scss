@@ -218,6 +218,16 @@
       font-size: 12px;
     }
   }
+
+.primary-action-btn {
+  min-width: 92px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: none;
+}
   
   // Responsive adjustments
   @media (max-width: 1200px) {
@@ -240,7 +250,8 @@
   
       .small-form-field,
       button,
-      a.add-new-btn {
+      a.add-new-btn,
+      a.primary-action-btn {
         width: 100%;
         margin-right: 6px;
         margin-bottom: 8px;

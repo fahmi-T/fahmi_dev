@@ -21,6 +21,14 @@ export class ContactService {
         return this.http.patch<any>(apiUrl, formData);
     }
 
+    updateContactOwner(payload: {
+        contact_ids: any[];
+        contact_owner: any[];
+    }): Observable<any> {
+        const apiUrl = `${this.apiUrl}/admin/contacts/update-contact-owner`;
+        return this.http.patch<any>(apiUrl, payload);
+    }
+
     getContact(page: number, params?: HttpParams): Observable<any> {
         const url = `${this.apiUrl}/admin/contacts/list/${page}`;
         return this.http.get<any>(url, { params });

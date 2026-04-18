@@ -120,7 +120,7 @@ export class CCreateContactComponent {
         this.contactForm = this.fb.group({
             // contact_id: ['', Validators.required],
             // school_name: [''],
-            contact_name: ['', Validators.required],
+            contact_name: [''],
             title: [''],
             company_name: [''],
             designation: [''],

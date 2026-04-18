@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, formatDate } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -8,6 +8,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
+import { MatButtonModule } from '@angular/material/button';
 import { CampaignService } from '../../services/campaign.service';
 import { HttpParams } from '@angular/common/http';
 import { LeadSourceSelectComponent } from '../../shared/lead-source-select/lead-source-select.component';
@@ -27,6 +28,7 @@ import { UsersService } from '../../services/users.service';
         MatSelectModule,
         MatDatepickerModule,
         MatNativeDateModule,
+        MatButtonModule,
         LeadSourceSelectComponent,
     ],
     templateUrl: './reports.component.html',
@@ -93,6 +95,8 @@ export class ReportsComponent implements OnInit {
     incentiveRows: any[] = [];
     incentiveSearch = '';
     incentiveUserId = '';
+    incentiveFromDate: Date | null = null;
+    incentiveToDate: Date | null = null;
     users: any[] = [];
 
     constructor(
@@ -135,6 +139,12 @@ export class ReportsComponent implements OnInit {
         const params = this.incentiveService.buildListParams({
             search: this.incentiveSearch,
             user_id: this.incentiveUserId,
+            from_date: this.incentiveFromDate
+                ? this.formatDateParam(this.incentiveFromDate)
+                : '',
+            to_date: this.incentiveToDate
+                ? this.formatDateParam(this.incentiveToDate)
+                : '',
         });
 
         this.incentiveService.getIncentiveList(1, params).subscribe({
@@ -196,9 +206,29 @@ export class ReportsComponent implements OnInit {
         this.getIncentives();
     }
 
+    onIncentiveDateChange(): void {
+        this.getIncentives();
+    }
+
+    clearIncentiveFromDate(): void {
+        this.incentiveFromDate = null;
+        this.getIncentives();
+    }
+
+    clearIncentiveToDate(): void {
+        this.incentiveToDate = null;
+        this.getIncentives();
+    }
+
     clearIncentiveFilters(): void {
         this.incentiveSearch = '';
         this.incentiveUserId = '';
+        this.incentiveFromDate = null;
+        this.incentiveToDate = null;
         this.getIncentives();
+    }
+
+    private formatDateParam(date: Date): string {
+        return formatDate(date, 'yyyy-MM-dd', 'en-US');
     }
 }
