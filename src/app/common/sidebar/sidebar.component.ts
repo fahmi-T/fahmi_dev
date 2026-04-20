@@ -28,6 +28,14 @@ export class SidebarComponent {
     user_type: any;
     users: any;
 
+    get currentUserType(): string {
+        return (this.users?.user_type || this.user_type || '').toString().toUpperCase();
+    }
+
+    get isTeamLead(): boolean {
+        return this.currentUserType === 'TEAM_LEAD';
+    }
+
     // isToggled
     isToggled = false;
 
