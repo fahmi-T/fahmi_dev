@@ -184,7 +184,7 @@ export class ReportsComponent implements OnInit {
     }
 
     getUsers(): void {
-        this.usersService.getUsers(1).subscribe({
+        this.usersService.getActiveUsers(1).subscribe({
             next: (response) => {
                 if (response?.success) {
                     this.users = response.data?.users || [];

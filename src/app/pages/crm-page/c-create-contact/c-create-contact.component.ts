@@ -318,7 +318,7 @@ export class CCreateContactComponent {
 
         params = params.set('user_type', 'USER');
 
-        this.usersService.getUsers(this.page, params).subscribe({
+        this.usersService.getActiveUsers(this.page, params).subscribe({
             next: (response) => {
                 if (response && response.success) {
                     this.users = response.data?.users || [];

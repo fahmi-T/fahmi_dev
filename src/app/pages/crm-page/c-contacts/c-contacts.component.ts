@@ -326,7 +326,7 @@ export class CContactsComponent {
             params = params.set('search', search);
         }
 
-        this.usersService.getUsers(this.page, params).subscribe({
+        this.usersService.getActiveUsers(this.page, params).subscribe({
             next: (response) => {
                 if (response && response.success) {
                     this.users = response.data?.users || [];
@@ -384,7 +384,9 @@ export class CContactsComponent {
                         location: u.user_location || 'N/A',
                         lead_source: u.lead_source || 'N/A',
                         lead_status: u.lead_status || 'OTHER',
-                        created_date: u.created_date || 'N/A',
+                        created_date: this.formatDisplayDate(
+                            u.created_date || u.createdAt
+                        ),
                         phone: u.phone
                             ? u.code === 'OTHER'
                                 ? u.phone
@@ -447,6 +449,18 @@ export class CContactsComponent {
 
     private formatDateParam(date: Date): string {
         return formatDate(date, 'yyyy-MM-dd', 'en-US');
+    }
+
+    private formatDisplayDate(dateValue: string | Date | null | undefined): string {
+        if (!dateValue) {
+            return 'N/A';
+        }
+
+        try {
+            return formatDate(dateValue, 'dd MMM yyyy', 'en-US');
+        } catch {
+            return String(dateValue);
+        }
     }
 
     private resetToFirstPage(): void {

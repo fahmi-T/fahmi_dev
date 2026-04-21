@@ -168,7 +168,7 @@
             </div> -->
 
             <div class="contacts-action-buttons toolbar-action d-flex align-items-center flex-wrap">
-                <button *ngIf="user_type == 'ADMIN' && selection.hasValue()" mat-flat-button color="primary"
+                <button *ngIf=selection.hasValue() mat-flat-button color="primary"
                     type="button" class="bulk-assign-btn m-0"
                     (click)="openAssignDialog()">
                     Assign to

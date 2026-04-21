@@ -169,7 +169,7 @@ export class CCreateLeadComponent {
                         courses: Array.isArray(contact?.courses)
                             ? contact.courses.map((c: any) => c?.id ?? c)
                             : contact?.courses?.id || [],
-                        status: contact?.status,
+                        // status: contact?.status,
                         lead_source: contact?.lead_source,
                         assign_to: Array.isArray(contact?.contact_owner)
                             ? contact.contact_owner.map(
@@ -359,7 +359,7 @@ export class CCreateLeadComponent {
 
         params = params.set('user_type', 'USER');
 
-        this.usersService.getUsers(this.page, params).subscribe({
+        this.usersService.getActiveUsers(this.page, params).subscribe({
             next: (response) => {
                 if (response && response.success) {
                     this.users = response.data?.users || [];

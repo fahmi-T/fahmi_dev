@@ -26,6 +26,11 @@ export class UsersService {
         return this.http.get<any>(url, { params });
     }
 
+    getActiveUsers(page: number, params?: HttpParams): Observable<any> {
+        const mergedParams = (params ?? new HttpParams()).set('status', true);
+        return this.getUsers(page, mergedParams);
+    }
+
     getUserById(id: any): Observable<any> {
         return this.http.get<any>(`${this.apiUrl}/admin/admin-view/${id}`);
     }
