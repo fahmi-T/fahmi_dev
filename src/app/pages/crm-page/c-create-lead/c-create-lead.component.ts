@@ -31,6 +31,7 @@ import {
     LEAD_STATUS_OPTIONS,
     INSTITUTE_TYPE_OPTIONS,
     TITLE_OPTIONS,
+    PRODUCT_OPTIONS,
 } from '../../../shared/crm-field-options';
 
 @Component({
@@ -72,6 +73,7 @@ export class CCreateLeadComponent {
     users: any;
     courses: any;
     campaigns: any;
+    productOptions = PRODUCT_OPTIONS;
     titleOptions = TITLE_OPTIONS;
     instituteTypeOptions = INSTITUTE_TYPE_OPTIONS;
     leadStatusOptions = LEAD_STATUS_OPTIONS;
@@ -97,7 +99,6 @@ export class CCreateLeadComponent {
     ngOnInit(): void {
         this.user_type = localStorage.getItem('user_type');
         this.getUserList();
-        this.getCourseList();
         this.getCampaignList();
         // ✅ Get ID from query params
         this.route.queryParams.subscribe((params) => {
@@ -136,6 +137,7 @@ export class CCreateLeadComponent {
             lead_value: [''],
             email: [''],
             phone: ['', Validators.required],
+            productCategory: [''],
             courses: [[]],
             status: [''],
             lead_source: [''],
@@ -169,6 +171,9 @@ export class CCreateLeadComponent {
                         courses: Array.isArray(contact?.courses)
                             ? contact.courses.map((c: any) => c?.id ?? c)
                             : contact?.courses?.id || [],
+                        productCategory: this.getProductCategoryFromCourses(
+                            contact?.courses
+                        ),
                         // status: contact?.status,
                         lead_source: contact?.lead_source,
                         assign_to: Array.isArray(contact?.contact_owner)
@@ -187,6 +192,8 @@ export class CCreateLeadComponent {
                         // campaign_id: contact?.campaign?.id || contact?.campaign_id || null,
 
                     });
+
+                    this.loadVariantsForSelectedProduct(true);
                 } else {
                     console.log('Lead not found.');
                     // this.toastr.error('Lead not found.', 'Error');
@@ -218,6 +225,9 @@ export class CCreateLeadComponent {
                         courses: Array.isArray(leads?.courses)
                             ? leads.courses.map((c: any) => c?.id ?? c)
                             : leads?.courses?.id || [],
+                        productCategory: this.getProductCategoryFromCourses(
+                            leads?.courses
+                        ),
                         status: leads?.status,
                         lead_source: leads?.lead_source,
                         created_date: leads?.created_date,
@@ -236,6 +246,8 @@ export class CCreateLeadComponent {
                                 ? [leads.assign_to]
                                 : [],
                     });
+
+                    this.loadVariantsForSelectedProduct(true);
                 } else {
                     this.toastr.error(
                         response?.message || 'Lead not found.',
@@ -269,6 +281,9 @@ export class CCreateLeadComponent {
         const formValue = this.leadForm.getRawValue();
         Object.keys(formValue).forEach((key) => {
             const value = (formValue as any)[key];
+            if (key === 'productCategory') {
+                return;
+            }
             if (
                 (key === 'courses' || key === 'assign_to') &&
                 Array.isArray(value)
@@ -374,22 +389,43 @@ export class CCreateLeadComponent {
         });
     }
 
-    private getCourseList(): void {
-        // let params = new HttpParams();
+    onProductChange(product: string): void {
+        this.leadForm.patchValue({ productCategory: product });
+        this.loadVariantsForSelectedProduct();
+    }
 
-        // params = params.set('user_type', 'USER');
+    private loadVariantsForSelectedProduct(
+        preserveSelection: boolean = false
+    ): void {
+        const selectedProduct = this.leadForm.get('productCategory')?.value;
 
-        this.courseService.getCourse(this.page).subscribe({
+        if (!selectedProduct) {
+            this.courses = [];
+            if (!preserveSelection) {
+                this.leadForm.patchValue({ courses: [] });
+            }
+            return;
+        }
+
+        let params = new HttpParams();
+        params = params.set('category', selectedProduct);
+
+        this.courseService.getCourse(this.page, params).subscribe({
             next: (response) => {
                 if (response && response.success) {
                     this.courses = response.data?.services || [];
+                    if (!preserveSelection) {
+                        this.leadForm.patchValue({ courses: [] });
+                    }
                 } else {
                     // this.toastr.error('Failed to load users', 'Failed');
                     console.error('Failed to load courses:', response?.message);
+                    this.courses = [];
                 }
             },
             error: (error) => {
                 console.error('API error:', error);
+                this.courses = [];
             },
         });
     }
@@ -410,5 +446,13 @@ export class CCreateLeadComponent {
     }
     onCancel(): void {
         this.router.navigate(['/crm-page/leads']);
+    }
+
+    private getProductCategoryFromCourses(courses: any): string {
+        if (Array.isArray(courses) && courses.length > 0) {
+            return courses[0]?.category || '';
+        }
+
+        return courses?.category || '';
     }
 }

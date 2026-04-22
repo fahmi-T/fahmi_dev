@@ -35,9 +35,9 @@ import { RevenueGrowthComponent } from '../../crm-page/c-leads/revenue-growth/re
         FreeCoursesComponent,
         TopRatedCoursesComponent,
         // BestSellerCoursesComponent,
-         RouterLink,
+        RouterLink,
         MatCardModule,
-       
+
         MatTabsModule,
         MatIconModule,
         MatTooltipModule,
@@ -58,14 +58,16 @@ export class LCoursesComponent {
     leads: any;
 
     displayedColumns: string[] = [
-        'service_name',
-        'description',
-        'price',
         'product_code',
+        'service_name',
+        'category',
+        'price',
+
         'tax',
+        'description',
+
         'spec',
         // 'end_date',
-        'category',
         'status',
         'action',
     ];
@@ -113,7 +115,7 @@ export class LCoursesComponent {
     constructor(
         public themeService: CustomizerSettingsService,
         private courseService: CourseService,
-        private toastr: ToastrService
+        private toastr: ToastrService,
     ) {}
 
     ngOnInit(): void {
@@ -127,7 +129,7 @@ export class LCoursesComponent {
                     const leads = response.data?.services || [];
 
                     this.ELEMENT_DATA = leads.map((u: any) => ({
-                        id:u.id,
+                        id: u.id,
                         service_name: u.service_name || 'N/A',
 
                         description: u.description || 'N/A',

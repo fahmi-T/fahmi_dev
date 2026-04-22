@@ -24,6 +24,7 @@ import { UsersService } from '../../../services/users.service';
 import { ToastrService } from 'ngx-toastr';
 import { HttpParams } from '@angular/common/http';
 import { CourseService } from '../../../services/course.service';
+import { PRODUCT_OPTIONS } from '../../../shared/crm-field-options';
 
 @Component({
     selector: 'app-l-create-course',
@@ -116,14 +117,7 @@ export class LCreateCourseComponent {
 
     // Tags Select
     tags = new FormControl('');
-    tagsList: string[] = [
-        'Mobile',
-        'Web',
-        'Data Science',
-        'AI',
-        'Machine Learning',
-   
-    ];
+    productOptions = PRODUCT_OPTIONS;
 
     initializeCourseForm() {
         this.courseForm = this.fb.group({
@@ -136,7 +130,7 @@ export class LCreateCourseComponent {
             // start_date: ['', Validators.required],
             // end_date: ['', Validators.required],
             category: [''],
-            status: ['', Validators.required],
+            status: [true, Validators.required],
             duration: [''],
             // instructor: ['', Validators.required],
         });

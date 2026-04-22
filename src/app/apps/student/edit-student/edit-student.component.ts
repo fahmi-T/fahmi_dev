@@ -32,6 +32,7 @@ import {
     CUSTOMER_TYPE_OPTIONS,
     INSTITUTE_TYPE_OPTIONS,
     TITLE_OPTIONS,
+    PRODUCT_OPTIONS,
 } from '../../../shared/crm-field-options';
 
 @Component({
@@ -98,6 +99,7 @@ export class EditStudentComponent implements OnInit {
     users: any;
     page: number = 1;
     user_type: any;
+    productOptions = PRODUCT_OPTIONS;
     titleOptions = TITLE_OPTIONS;
     instituteTypeOptions = INSTITUTE_TYPE_OPTIONS;
     customerTypeOptions = CUSTOMER_TYPE_OPTIONS;
@@ -119,7 +121,6 @@ export class EditStudentComponent implements OnInit {
 
     ngOnInit(): void {
         this.user_type = localStorage.getItem('user_type');
-        this.getCourseList();
         this.getCampaignList();
         this.getUserList();
 
@@ -165,6 +166,7 @@ export class EditStudentComponent implements OnInit {
             whatsappNumber: ['', Validators.required],
             email: [''],
             address: [''],
+            productCategory: [''],
             courses: [[]],
             otherStatus: ['', Validators.required],
             code: [''],
@@ -200,6 +202,9 @@ export class EditStudentComponent implements OnInit {
                         courses: Array.isArray(student?.courses)
                             ? student.courses.map((c: any) => c?.id ?? c)
                             : student?.courses?.id || [],
+                        productCategory: this.getProductCategoryFromCourses(
+                            student?.courses
+                        ),
                         otherStatus: student.otherStatus || '',
                         code: student?.code || '',
                         user_location: student?.user_location || '',
@@ -220,6 +225,7 @@ export class EditStudentComponent implements OnInit {
 
                     // Set editor content
                     this.editorContent = student.notes || '';
+                    this.loadVariantsForSelectedProduct(true);
                     this.isLoading = false;
                 } else {
                     // this.toastr.error('Failed to load student data', 'Error');
@@ -255,6 +261,9 @@ export class EditStudentComponent implements OnInit {
                         courses: Array.isArray(lead?.courses)
                             ? lead.courses.map((c: any) => c?.id ?? c)
                             : lead?.courses?.id || [],
+                        productCategory: this.getProductCategoryFromCourses(
+                            lead?.courses
+                        ),
                         code: lead?.code || '',
                         user_location: lead?.user_location || '',
                         institute_type: lead?.institute_type || '',
@@ -275,6 +284,7 @@ export class EditStudentComponent implements OnInit {
                                   : [],
                     });
 
+                    this.loadVariantsForSelectedProduct(true);
                     this.isLoading = false;
                 } else {
                     this.isLoading = false;
@@ -296,6 +306,9 @@ export class EditStudentComponent implements OnInit {
             const formValue = this.studentForm.getRawValue();
             Object.keys(formValue).forEach((key) => {
                 const value = (formValue as any)[key];
+                if (key === 'productCategory') {
+                    return;
+                }
                 if (
                     (key === 'courses' || key === 'contact_owner') &&
                     Array.isArray(value)
@@ -436,22 +449,43 @@ export class EditStudentComponent implements OnInit {
         });
     }
 
-    private getCourseList(): void {
-        // let params = new HttpParams();
+    onProductChange(product: string): void {
+        this.studentForm.patchValue({ productCategory: product });
+        this.loadVariantsForSelectedProduct();
+    }
 
-        // params = params.set('user_type', 'USER');
+    private loadVariantsForSelectedProduct(
+        preserveSelection: boolean = false
+    ): void {
+        const selectedProduct = this.studentForm.get('productCategory')?.value;
 
-        this.courseService.getCourse(this.page).subscribe({
+        if (!selectedProduct) {
+            this.courses = [];
+            if (!preserveSelection) {
+                this.studentForm.patchValue({ courses: [] });
+            }
+            return;
+        }
+
+        let params = new HttpParams();
+        params = params.set('category', selectedProduct);
+
+        this.courseService.getCourse(this.page, params).subscribe({
             next: (response) => {
                 if (response && response.success) {
                     this.courses = response.data?.services || [];
+                    if (!preserveSelection) {
+                        this.studentForm.patchValue({ courses: [] });
+                    }
                 } else {
                     // this.toastr.error('Failed to load users', 'Failed');
                     console.error('Failed to load courses:', response?.message);
+                    this.courses = [];
                 }
             },
             error: (error) => {
                 console.error('API error:', error);
+                this.courses = [];
             },
         });
     }
@@ -496,5 +530,13 @@ export class EditStudentComponent implements OnInit {
             responseOrError?.error?.message ||
             fallbackMessage
         );
+    }
+
+    private getProductCategoryFromCourses(courses: any): string {
+        if (Array.isArray(courses) && courses.length > 0) {
+            return courses[0]?.category || '';
+        }
+
+        return courses?.category || '';
     }
 }

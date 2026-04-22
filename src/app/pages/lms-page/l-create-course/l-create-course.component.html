@@ -1,7 +1,7 @@
 <!-- Breadcrumb -->
 <div class="breadcrumb-card mb-25 d-md-flex align-items-center justify-content-between">
     <h5 class="mb-0">
-        {{ editMode ? 'Edit Product' : 'Create Product' }}
+        {{ editMode ? 'Edit Variant' : 'Create Variant' }}
     </h5>
     <ol class="breadcrumb list-unstyled mt-0 mb-0 pl-0">
         <li class="breadcrumb-item position-relative">
@@ -14,10 +14,10 @@
             LMS
         </li>
         <li class="breadcrumb-item position-relative">
-            Products
+            Variants
         </li>
         <li class="breadcrumb-item position-relative">
-            {{ editMode ? 'Edit Product' : 'Create Product' }}
+            {{ editMode ? 'Edit Variant' : 'Create Variant' }}
         </li>
     </ol>
 </div>
@@ -31,7 +31,7 @@
                     <mat-card-title>
                         <h5 class="mb-0">
                             
-                                        {{ editMode ? 'Edit Product' : 'Add Product' }}
+                                        {{ editMode ? 'Edit Variant' : 'Add Variant' }}
 
                         </h5>
                     </mat-card-title>
@@ -42,15 +42,15 @@
                          <div class="col-sm-3">
                             <div class="mb-25">
                                 <label class="main-label d-block lh-1 text-black">
-                                    Product Category
+                                    Product
                                 </label>
                                 <mat-form-field>
                                     <mat-label>
                                         Select
                                     </mat-label>
                                     <mat-select formControlName="category">
-                                        @for (tag of tagsList; track tag) {
-                                        <mat-option [value]="tag">{{tag}}</mat-option>
+                                        @for (product of productOptions; track product.value) {
+                                        <mat-option [value]="product.value">{{product.label}}</mat-option>
                                         }
                                     </mat-select>
                                 </mat-form-field>
@@ -60,11 +60,11 @@
                         <div class="col-sm-3">
                             <div class="mb-25">
                                 <label class="main-label d-block lh-1 text-black">
-                                    Product Code
+                                        Variant Code
                                 </label>
                                 <mat-form-field>
                                     <mat-label>
-                                        Enter product code
+                                        Enter variant code
                                     </mat-label>
                                     <input matInput formControlName="product_code">
                                 </mat-form-field>
@@ -74,11 +74,11 @@
                         <div class="col-sm-3">
                             <div class="mb-25">
                                 <label class="main-label d-block lh-1 text-black">
-                                    Product Title
+                                    Variant Title
                                 </label>
                                 <mat-form-field>
                                     <mat-label>
-                                        Product title
+                                        Variant title
                                     </mat-label>
                                     <input matInput formControlName="service_name">
                                 </mat-form-field>
@@ -102,7 +102,7 @@
                         <div class="col-sm-3">
                             <div class="mb-25">
                                 <label class="main-label d-block lh-1 text-black">
-                                    Product Price
+                                    Variant Price
                                 </label>
                                 <mat-form-field>
                                     <mat-label>
@@ -157,7 +157,7 @@
                        <div class="col-sm-12">
   <div class="mb-25">
     <mat-form-field appearance="outline" class="w-100">
-      <mat-label>Product Description</mat-label>
+      <mat-label>Variant Description</mat-label>
       <textarea
         matInput
         id="description"
@@ -184,7 +184,7 @@
                                 <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-1" role="status"
                                     aria-hidden="true"></span>
 
-                                {{ editMode ? 'Edit Product' : 'Create Product' }}
+                                {{ editMode ? 'Edit Variant' : 'Create Variant' }}
 
                             </button>
 

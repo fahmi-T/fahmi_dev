@@ -108,3 +108,8 @@ export const TASK_INTEREST_LEVEL_OPTIONS = [
     { value: 'medium', label: 'Medium' },
     { value: 'low', label: 'Low' },
 ];
+
+export const PRODUCT_OPTIONS = [
+    { value: 'INTERACTIVE_PANEL', label: 'Interactive panel' },
+    { value: 'SIGNAGE_BOARD', label: 'Signage board' },
+];

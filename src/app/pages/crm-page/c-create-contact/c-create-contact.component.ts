@@ -31,6 +31,7 @@ import {
     ACTIVE_INACTIVE_OPTIONS,
     INSTITUTE_TYPE_OPTIONS,
     TITLE_OPTIONS,
+    PRODUCT_OPTIONS,
 } from '../../../shared/crm-field-options';
 
 @Component({
@@ -66,6 +67,7 @@ export class CCreateContactComponent {
     user_type: any;
     users: any;
     school: any;
+    productOptions = PRODUCT_OPTIONS;
     titleOptions = TITLE_OPTIONS;
     instituteTypeOptions = INSTITUTE_TYPE_OPTIONS;
     activeInactiveOptions = ACTIVE_INACTIVE_OPTIONS;
@@ -96,7 +98,6 @@ export class CCreateContactComponent {
 
         console.log('user_type', localStorage.getItem('user_type'));
 
-        this.getCourseList();
         this.getUserList();
         this.getCampaignList();
         // this.getSchoolList();
@@ -126,6 +127,7 @@ export class CCreateContactComponent {
             designation: [''],
             email: [''],
             phone: ['', Validators.required],
+            productCategory: [''],
             courses: [[]],
             status: [''],
             lead_source: [''],
@@ -158,6 +160,9 @@ export class CCreateContactComponent {
         const formValue = this.contactForm.getRawValue();
         Object.keys(formValue).forEach((key) => {
             const value = (formValue as any)[key];
+            if (key === 'productCategory') {
+                return;
+            }
             if (
                 (key === 'courses' || key === 'contact_owner') &&
                 Array.isArray(value)
@@ -263,6 +268,9 @@ export class CCreateContactComponent {
                         courses: Array.isArray(contact?.courses)
                             ? contact.courses.map((c: any) => c?.id ?? c)
                             : contact?.courses?.id || [],
+                        productCategory: this.getProductCategoryFromCourses(
+                            contact?.courses
+                        ),
                         status: contact.status,
                         lead_source: contact.lead_source,
                         contact_owner: Array.isArray(contact?.contact_owner)
@@ -280,6 +288,8 @@ export class CCreateContactComponent {
                         // campaign_id: contact?.campaign?.id || contact?.campaign_id || null,
 
                     });
+
+                    this.loadVariantsForSelectedProduct(true);
                 } else {
                     console.error('❌ Contact not found.:');
 
@@ -293,22 +303,43 @@ export class CCreateContactComponent {
         });
     }
 
-    private getCourseList(): void {
-        // let params = new HttpParams();
+    onProductChange(product: string): void {
+        this.contactForm.patchValue({ productCategory: product });
+        this.loadVariantsForSelectedProduct();
+    }
 
-        // params = params.set('user_type', 'USER');
+    private loadVariantsForSelectedProduct(
+        preserveSelection: boolean = false
+    ): void {
+        const selectedProduct = this.contactForm.get('productCategory')?.value;
 
-        this.courseService.getCourse(this.page).subscribe({
+        if (!selectedProduct) {
+            this.courses = [];
+            if (!preserveSelection) {
+                this.contactForm.patchValue({ courses: [] });
+            }
+            return;
+        }
+
+        let params = new HttpParams();
+        params = params.set('category', selectedProduct);
+
+        this.courseService.getCourse(this.page, params).subscribe({
             next: (response) => {
                 if (response && response.success) {
                     this.courses = response.data?.services || [];
+                    if (!preserveSelection) {
+                        this.contactForm.patchValue({ courses: [] });
+                    }
                 } else {
                     // this.toastr.error('Failed to load users', 'Failed');
                     console.error('Failed to load courses:', response?.message);
+                    this.courses = [];
                 }
             },
             error: (error) => {
                 console.error('API error:', error);
+                this.courses = [];
             },
         });
     }
@@ -369,5 +400,13 @@ export class CCreateContactComponent {
                 console.error('API error:', error);
             },
         });
+    }
+
+    private getProductCategoryFromCourses(courses: any): string {
+        if (Array.isArray(courses) && courses.length > 0) {
+            return courses[0]?.category || '';
+        }
+
+        return courses?.category || '';
     }
 }
