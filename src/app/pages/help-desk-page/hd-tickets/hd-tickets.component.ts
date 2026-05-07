@@ -1,5 +1,5 @@
 import { formatDate, NgFor, NgIf } from '@angular/common';
-import { Component, ViewChild, OnInit } from '@angular/core';
+import { Component, ViewChild, OnInit, TemplateRef } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatMenuModule } from '@angular/material/menu';
@@ -27,6 +27,7 @@ import {
     TASK_STATUS_FILTER_OPTIONS,
 } from '../../../shared/crm-field-options';
 import { ToastrService } from 'ngx-toastr';
+import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 
 @Component({
     selector: 'app-hd-tickets',
@@ -53,6 +54,7 @@ import { ToastrService } from 'ngx-toastr';
             FormsModule,
         ReactiveFormsModule,
                 MatIconModule,
+        MatDialogModule,
 
     ],
     
@@ -76,6 +78,10 @@ export class HdTicketsComponent implements OnInit {
     isLoading = false;
 
     @ViewChild(MatPaginator) paginator!: MatPaginator;
+
+    @ViewChild('confirmDialog') confirmDialog!: TemplateRef<any>;
+    dialogRef!: MatDialogRef<any>;
+    selectedId: any;
 
     createdDateFilter: Date | null = null;
     dueDateFilter: Date | null = null;
@@ -102,7 +108,8 @@ export class HdTicketsComponent implements OnInit {
         public themeService: CustomizerSettingsService,
         private taskService: TaskService,
         private router: Router,
-        private toastr: ToastrService
+        private toastr: ToastrService,
+        private dialog: MatDialog
     ) {}
 
     ngOnInit(): void {
@@ -273,19 +280,21 @@ export class HdTicketsComponent implements OnInit {
             return;
         }
 
-        const confirmed = confirm('Are you sure you want to delete this task?');
-        if (!confirmed) {
-            return;
-        }
+        this.selectedId = taskId;
+        this.dialogRef = this.dialog.open(this.confirmDialog);
+    }
 
-        this.taskService.deleteTask(taskId).subscribe({
+    deleteConfirmedTask(): void {
+        this.taskService.deleteTask(this.selectedId).subscribe({
             next: (response) => {
                 if (response && response.success) {
+                    this.selectedId = null;
+                    this.dialogRef.close();
+                    this.loadTasks();
                     this.toastr.success(
                         response.message || 'Task deleted successfully',
                         'Success'
                     );
-                    this.loadTasks();
                 } else {
                     this.toastr.error(
                         response?.message || 'Failed to delete task',

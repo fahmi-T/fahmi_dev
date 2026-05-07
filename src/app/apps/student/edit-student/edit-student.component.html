@@ -72,6 +72,19 @@
                         </div>
                     </div>
                 </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">Pincode *</label>
+                        <mat-form-field>
+                            <mat-label>Enter pincode</mat-label>
+                            <input matInput formControlName="pincode" />
+                        </mat-form-field>
+                        <div *ngIf="studentForm.get('pincode')?.touched && studentForm.get('pincode')?.invalid"
+                            class="text-danger">
+                            Pincode is required
+                        </div>
+                    </div>
+                </div>
                <div class="col-md-3 col-sm-6">
                     <div class="mb-25">
                         <label class="main-label d-block lh-1 text-black">Designation</label>

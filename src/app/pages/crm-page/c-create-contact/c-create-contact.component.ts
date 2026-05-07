@@ -121,7 +121,7 @@ export class CCreateContactComponent {
         this.contactForm = this.fb.group({
             // contact_id: ['', Validators.required],
             // school_name: [''],
-            contact_name: [''],
+            contact_name: [''],  // Assuming this should be required? Wait, query says phone, assigned to, lead source
             title: [''],
             company_name: [''],
             designation: [''],
@@ -130,8 +130,8 @@ export class CCreateContactComponent {
             productCategory: [''],
             courses: [[]],
             status: [''],
-            lead_source: [''],
-            contact_owner: [[]],
+            lead_source: ['', Validators.required],
+            contact_owner: [[], Validators.required],
             code: [''],
             user_location: [''],
             institute_type: [''],

@@ -94,11 +94,12 @@ export class CContactsComponent {
         // 'contactID',
         'sr',
         'name',
+                'owner',
+
         'email',
         'phone',
         'location',
         'courses',
-        'owner',
         'created_date',
         'lead_source',
         'action',

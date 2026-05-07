@@ -302,3 +302,15 @@
         </div>
     </mat-card-content>
 </mat-card>
+
+<ng-template #confirmDialog let-data>
+    <h1 mat-dialog-title class="confirm-title">Delete Task</h1>
+    <div mat-dialog-content class="confirm-content">
+        <p>Are you sure you want to delete this Task?</p>
+    </div>
+    <div mat-dialog-actions class="confirm-actions">
+        <button mat-flat-button color="warn" class="confirm-btn" (click)="dialogRef.close(false)">No</button>
+        <button mat-flat-button color="primary" class="confirm-btn" 
+            cdkFocusInitial (click)="deleteConfirmedTask()">Yes</button>
+    </div>
+</ng-template>
