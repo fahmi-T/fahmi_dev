@@ -137,11 +137,11 @@
                 <div class="col-md-4 col-sm-6">
                     <div class="mb-25">
                         <label class="main-label d-block lh-1 text-black">
-                            Institute Type
+                        Client is
                         </label>
                         <mat-form-field>
                             <mat-label>
-                                Select institute type
+                                Select 
                             </mat-label>
                             <mat-select formControlName="institute_type">
                                 <mat-option *ngFor="let type of instituteTypeOptions" [value]="type.value">
@@ -270,6 +270,26 @@
                             </mat-select>
                         </mat-form-field>
 
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6" *ngIf="isLeadLost()">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">
+                            Lost Reason
+                        </label>
+                        <mat-form-field>
+                            <mat-label>
+                                Select lost reason
+                            </mat-label>
+                            <mat-select formControlName="lost_reason">
+                                <mat-option *ngFor="let option of leadLostReasonOptions" [value]="option.value">
+                                    {{ option.label }}
+                                </mat-option>
+                            </mat-select>
+                            <mat-error *ngIf="leadForm.get('lost_reason')?.hasError('required')">
+                                Lost reason is required
+                            </mat-error>
+                        </mat-form-field>
                     </div>
                 </div>
                 <!-- <div class="col-md-4 col-sm-6">

@@ -278,11 +278,12 @@
                                     </i>
                                 </a>
 
-                                <!-- <button type="button" mat-button  matTooltip="Delete Task" matTooltipPosition="above">
+                                <button *ngIf="user_type == 'ADMIN'" type="button" mat-button matTooltip="Delete Task"
+                                    matTooltipPosition="above" (click)="deleteTask(element.id)">
                                     <i class="material-symbols-outlined">
                                         {{element.action.delete}}
                                     </i>
-                                </button> -->
+                                </button>
                             </div>
                         </td>
                     </ng-container>

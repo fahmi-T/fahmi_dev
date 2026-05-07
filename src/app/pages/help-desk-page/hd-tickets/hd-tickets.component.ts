@@ -26,6 +26,7 @@ import {
     TASK_PRIORITY_FILTER_OPTIONS,
     TASK_STATUS_FILTER_OPTIONS,
 } from '../../../shared/crm-field-options';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
     selector: 'app-hd-tickets',
@@ -94,15 +95,21 @@ export class HdTicketsComponent implements OnInit {
     filterPriorityValue: any;
     taskStatusFilterOptions = TASK_STATUS_FILTER_OPTIONS;
     taskPriorityFilterOptions = TASK_PRIORITY_FILTER_OPTIONS;
+    user_type: string | null = null;
 
 
     constructor(
         public themeService: CustomizerSettingsService,
         private taskService: TaskService,
-        private router: Router
+        private router: Router,
+        private toastr: ToastrService
     ) {}
 
     ngOnInit(): void {
+        this.user_type =
+            typeof localStorage !== 'undefined'
+                ? localStorage.getItem('user_type')
+                : null;
         this.loadTasks();
     }
 
@@ -259,6 +266,41 @@ export class HdTicketsComponent implements OnInit {
         console.log('Editing task:', taskId);
         // Navigate to task edit page
         this.router.navigate(['/task/edit-ticket', taskId]);
+    }
+
+    deleteTask(taskId: any): void {
+        if (this.user_type !== 'ADMIN') {
+            return;
+        }
+
+        const confirmed = confirm('Are you sure you want to delete this task?');
+        if (!confirmed) {
+            return;
+        }
+
+        this.taskService.deleteTask(taskId).subscribe({
+            next: (response) => {
+                if (response && response.success) {
+                    this.toastr.success(
+                        response.message || 'Task deleted successfully',
+                        'Success'
+                    );
+                    this.loadTasks();
+                } else {
+                    this.toastr.error(
+                        response?.message || 'Failed to delete task',
+                        'Error'
+                    );
+                }
+            },
+            error: (error) => {
+                console.error('Error deleting task:', error);
+                this.toastr.error(
+                    error?.error?.message || 'Error deleting task',
+                    'Error'
+                );
+            },
+        });
     }
     
     clearSearch() {

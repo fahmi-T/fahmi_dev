@@ -24,14 +24,21 @@ export const USER_LOCATION_OPTIONS = [
 
 export const INSTITUTE_TYPE_OPTIONS = [
     { value: 'school', label: 'School' },
-    { value: 'college', label: 'College' },
-    { value: 'institute', label: 'Institute' },
     { value: 'madrasa', label: 'Madrasa' },
+    { value: 'college', label: 'College' },
+    { value: 'tuition_centre', label: 'Tuition centre' },
+    { value: 'coaching_centre', label: 'Coaching centre' },
+    { value: 'personal_home', label: 'Personal/home' },
+    { value: 'business_company', label: 'Business/company' },
+    { value: 'others', label: 'Others' },
 ];
 
 export const CUSTOMER_TYPE_OPTIONS = [
-    { value: 'wholesale', label: 'Wholesale' },
-    { value: 'retail', label: 'Retail' },
+    { value: 'buyer', label: 'Buyer' },
+    { value: 'integrator', label: 'Integrator' },
+    { value: 'dealer', label: 'Dealer' },
+    { value: 'distributor', label: 'Distributor' },
+    { value: 'freelancer', label: 'Freelancer' },
 ];
 
 export const CUSTOMER_KIND_OPTIONS = [
@@ -53,6 +60,7 @@ export const ACTIVE_INACTIVE_FILTER_OPTIONS = [
 export const LEAD_STATUS_OPTIONS = [
     { value: LeadStatus.NEW, label: 'New' },
     { value: LeadStatus.WON, label: 'Won' },
+    { value: LeadStatus.ON_HOLD, label: 'On Hold' },
     { value: LeadStatus.IN_PROGRESS, label: 'In Progress' },
     { value: LeadStatus.LOST, label: 'Lost' },
 ];
@@ -60,6 +68,15 @@ export const LEAD_STATUS_OPTIONS = [
 export const LEAD_STATUS_FILTER_OPTIONS = [
     { value: '', label: 'All' },
     ...LEAD_STATUS_OPTIONS,
+];
+
+export const LEAD_LOST_REASON_OPTIONS = [
+    { value: 'high_price', label: 'High price' },
+    { value: 'not_interested', label: 'Not interested' },
+    { value: 'bought_another_brand', label: 'Bought another brand' },
+    { value: 'spec_not_met', label: 'Spec not met' },
+    { value: 'wrong_enquiry', label: 'Wrong enquiry' },
+    { value: 'no_response', label: 'No response' },
 ];
 
 export const TASK_PRIORITY_OPTIONS = [

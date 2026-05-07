@@ -205,7 +205,7 @@ export class SplineAreaChartService {
         },
         yaxis: {
           labels: {
-            formatter: (val: number) => `AED ${val}`,
+            formatter: (val: number) => `INR ${val}`,
             style: {
               colors: '#919aa3',
               fontSize: '14px'
@@ -214,7 +214,7 @@ export class SplineAreaChartService {
         },
         tooltip: {
           y: {
-            formatter: (val: number) => `AED ${val}`
+            formatter: (val: number) => `INR ${val}`
           }
         },
         legend: {

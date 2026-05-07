@@ -2,6 +2,7 @@ export enum LeadStatus {
   NEW = "NEW",
   WON = "WON",
   IN_PROGRESS = "IN_PROGRESS",
+  ON_HOLD = "ON_HOLD",
   LOST = "LOST", 
    OTHER = "OTHER",
 

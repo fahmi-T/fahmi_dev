@@ -21,7 +21,7 @@ import { ToastrService } from 'ngx-toastr';
 import { CommonModule, NgIf } from '@angular/common';
 import { ContactService } from '../../../services/contact.service';
 import { LeadsService } from '../../../services/lead.service';
-import { CountryCode } from '../../../services/enums';
+import { CountryCode, LeadStatus } from '../../../services/enums';
 import { UsersService } from '../../../services/users.service';
 import { HttpParams } from '@angular/common/http';
 import { CourseService } from '../../../services/course.service';
@@ -29,6 +29,7 @@ import { CampaignService } from '../../../services/campaign.service';
 import { LeadSourceSelectComponent } from '../../../shared/lead-source-select/lead-source-select.component';
 import {
     LEAD_STATUS_OPTIONS,
+    LEAD_LOST_REASON_OPTIONS,
     INSTITUTE_TYPE_OPTIONS,
     TITLE_OPTIONS,
     PRODUCT_OPTIONS,
@@ -77,6 +78,7 @@ export class CCreateLeadComponent {
     titleOptions = TITLE_OPTIONS;
     instituteTypeOptions = INSTITUTE_TYPE_OPTIONS;
     leadStatusOptions = LEAD_STATUS_OPTIONS;
+    leadLostReasonOptions = LEAD_LOST_REASON_OPTIONS;
 
         countryCodes = Object.entries(CountryCode).map(([key, value]) => ({
     name: key.replace(/_/g, ' '), // e.g. UNITED_STATES → "UNITED STATES"
@@ -100,6 +102,8 @@ export class CCreateLeadComponent {
         this.user_type = localStorage.getItem('user_type');
         this.getUserList();
         this.getCampaignList();
+        this.initializeleadForm();
+        this.watchLeadStatus();
         // ✅ Get ID from query params
         this.route.queryParams.subscribe((params) => {
             this.contactId = params['contact_id'] || null;
@@ -120,7 +124,6 @@ export class CCreateLeadComponent {
             }
         });
 
-        this.initializeleadForm();
     }
 
     onFileSelect(event: any) {
@@ -140,6 +143,7 @@ export class CCreateLeadComponent {
             productCategory: [''],
             courses: [[]],
             status: [''],
+            lost_reason: [''],
             lead_source: [''],
             created_date: [''],
             assign_to: [[]],
@@ -229,6 +233,7 @@ export class CCreateLeadComponent {
                             leads?.courses
                         ),
                         status: leads?.status,
+                        lost_reason: leads?.lost_reason || leads?.lostReason || leads?.loss_reason || '',
                         lead_source: leads?.lead_source,
                         created_date: leads?.created_date,
                         code: leads.code || '',
@@ -279,6 +284,9 @@ export class CCreateLeadComponent {
 
         const formData = new FormData();
         const formValue = this.leadForm.getRawValue();
+        if (formValue.status !== LeadStatus.LOST) {
+            formValue.lost_reason = '';
+        }
         Object.keys(formValue).forEach((key) => {
             const value = (formValue as any)[key];
             if (key === 'productCategory') {
@@ -392,6 +400,25 @@ export class CCreateLeadComponent {
     onProductChange(product: string): void {
         this.leadForm.patchValue({ productCategory: product });
         this.loadVariantsForSelectedProduct();
+    }
+
+    isLeadLost(): boolean {
+        return this.leadForm?.get('status')?.value === LeadStatus.LOST;
+    }
+
+    private watchLeadStatus(): void {
+        this.leadForm.get('status')?.valueChanges.subscribe((status) => {
+            const lostReason = this.leadForm.get('lost_reason');
+
+            if (status === LeadStatus.LOST) {
+                lostReason?.setValidators([Validators.required]);
+            } else {
+                lostReason?.clearValidators();
+                lostReason?.setValue('');
+            }
+
+            lostReason?.updateValueAndValidity();
+        });
     }
 
     private loadVariantsForSelectedProduct(

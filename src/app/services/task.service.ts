@@ -31,6 +31,11 @@ export class TaskService {
         return this.http.get<any>(url, { params });
     }
 
+    deleteTask(task_id: any): Observable<any> {
+        const apiUrl = `${this.apiUrl}/admin/task/delete/${task_id}`;
+        return this.http.delete<any>(apiUrl);
+    }
+
     createExpence(formData: any): Observable<any> {
         const apiUrl = `${this.apiUrl}/admin/expence/create`;
         return this.http.post<any>(apiUrl, formData);

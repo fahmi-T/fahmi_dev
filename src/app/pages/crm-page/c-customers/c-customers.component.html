@@ -199,7 +199,7 @@
                                         edit
                                     </i>
                                 </a>
-                                <button type="button" mat-button matTooltip="Delete" matTooltipPosition="above"
+                                <button *ngIf="user_type == 'ADMIN'" type="button" mat-button matTooltip="Delete" matTooltipPosition="above"
                                     (click)="openConfirmDialog(element.id)">
                                     <i class="material-symbols-outlined">
                                         delete
