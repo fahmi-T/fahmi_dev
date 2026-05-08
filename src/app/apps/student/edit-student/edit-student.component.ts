@@ -120,11 +120,14 @@ export class EditStudentComponent implements OnInit {
     ) {}
 
     ngOnInit(): void {
-        this.user_type = localStorage.getItem('user_type');
-        this.getCampaignList();
-        this.getUserList();
+        this.initializeForm();
 
-        if (isPlatformBrowser(this.platformId)) {
+        const isBrowser = isPlatformBrowser(this.platformId);
+
+        if (isBrowser) {
+            this.user_type = localStorage.getItem('user_type');
+            this.getCampaignList();
+            this.getUserList();
             this.editor = new Editor();
         }
 
@@ -138,14 +141,16 @@ export class EditStudentComponent implements OnInit {
 
             if (this.studentId) {
                 this.editMode = true;
-                this.loadStudentData();
+                if (isBrowser) {
+                    this.loadStudentData();
+                }
             }
             if (!this.studentId && this.leadId) {
-                this.loadLeadData();
+                if (isBrowser) {
+                    this.loadLeadData();
+                }
             }
         });
-
-        this.initializeForm();
     }
 
     ngOnDestroy(): void {

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Inject, PLATFORM_ID } from '@angular/core';
 import {
     FormBuilder,
     FormGroup,
@@ -19,7 +19,7 @@ import { FileUploadModule } from '@iplab/ngx-file-upload';
 import { CustomizerSettingsService } from '../../../customizer-settings/customizer-settings.service';
 import { ContactService } from '../../../services/contact.service';
 import { ToastrService } from 'ngx-toastr';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { CourseService } from '../../../services/course.service';
 import { UsersService } from '../../../services/users.service';
 import { HttpParams } from '@angular/common/http';
@@ -90,16 +90,22 @@ export class CCreateContactComponent {
         private usersService: UsersService,
         private router: Router,
         private schoolService: SchoolService,
-        private campaignService: CampaignService
+        private campaignService: CampaignService,
+        @Inject(PLATFORM_ID) private platformId: object
     ) {}
 
     ngOnInit(): void {
-        this.user_type = localStorage.getItem('user_type');
+        this.initializeContactForm();
 
-        console.log('user_type', localStorage.getItem('user_type'));
+        const isBrowser = isPlatformBrowser(this.platformId);
 
-        this.getUserList();
-        this.getCampaignList();
+        if (isBrowser) {
+            this.user_type = localStorage.getItem('user_type');
+            console.log('user_type', this.user_type);
+
+            this.getUserList();
+            this.getCampaignList();
+        }
         // this.getSchoolList();
 
         // ✅ Get ID from query params
@@ -110,11 +116,11 @@ export class CCreateContactComponent {
             // If we have an ID, it’s an edit — fetch contact details
             if (this.contactId) {
                 this.editMode = true;
-                this.loadContactDetails(this.contactId);
+                if (isBrowser) {
+                    this.loadContactDetails(this.contactId);
+                }
             }
         });
-
-        this.initializeContactForm();
     }
 
     initializeContactForm() {

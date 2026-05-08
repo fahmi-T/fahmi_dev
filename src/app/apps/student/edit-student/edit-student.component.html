@@ -49,6 +49,19 @@
                         </div>
                     </div>
                 </div>
+                 <div class="col-md-3 col-sm-6" *ngIf="user_type == 'ADMIN'">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">Assigned to</label>
+                        <mat-form-field>
+                            <mat-label>Select</mat-label>
+                            <mat-select formControlName="contact_owner" multiple>
+                                <mat-option *ngFor="let user of users" [value]="user.id">
+                                    {{ user.name }}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                </div>
   <div class="col-md-3 col-sm-6">
                     <div class="mb-25">
                         <label class="main-label d-block lh-1 text-black">Contact Number *</label>
@@ -257,19 +270,7 @@
                         </mat-form-field>
                     </div>
                 </div> -->
-                <div class="col-md-3 col-sm-6" *ngIf="user_type == 'ADMIN'">
-                    <div class="mb-25">
-                        <label class="main-label d-block lh-1 text-black">Assigned to</label>
-                        <mat-form-field>
-                            <mat-label>Select</mat-label>
-                            <mat-select formControlName="contact_owner" multiple>
-                                <mat-option *ngFor="let user of users" [value]="user.id">
-                                    {{ user.name }}
-                                </mat-option>
-                            </mat-select>
-                        </mat-form-field>
-                    </div>
-                </div>
+               
 
                 <!-- Org Name -->
                 <!-- <div class="col-md-3 col-sm-6">

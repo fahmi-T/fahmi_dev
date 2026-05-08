@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Inject, PLATFORM_ID } from '@angular/core';
 import {
     FormBuilder,
     FormGroup,
@@ -18,7 +18,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FileUploadModule } from '@iplab/ngx-file-upload';
 import { CustomizerSettingsService } from '../../../customizer-settings/customizer-settings.service';
 import { ToastrService } from 'ngx-toastr';
-import { CommonModule, NgIf } from '@angular/common';
+import { CommonModule, isPlatformBrowser, NgIf } from '@angular/common';
 import { ContactService } from '../../../services/contact.service';
 import { LeadsService } from '../../../services/lead.service';
 import { CountryCode, LeadStatus } from '../../../services/enums';
@@ -95,15 +95,21 @@ export class CCreateLeadComponent {
         private toastr: ToastrService,
         private courseService: CourseService,
         private router: Router,
-        private campaignService: CampaignService
+        private campaignService: CampaignService,
+        @Inject(PLATFORM_ID) private platformId: object
     ) {}
 
     ngOnInit(): void {
-        this.user_type = localStorage.getItem('user_type');
-        this.getUserList();
-        this.getCampaignList();
         this.initializeleadForm();
         this.watchLeadStatus();
+
+        const isBrowser = isPlatformBrowser(this.platformId);
+
+        if (isBrowser) {
+            this.user_type = localStorage.getItem('user_type');
+            this.getUserList();
+            this.getCampaignList();
+        }
         // ✅ Get ID from query params
         this.route.queryParams.subscribe((params) => {
             this.contactId = params['contact_id'] || null;
@@ -115,12 +121,16 @@ export class CCreateLeadComponent {
             // If we have an ID, it’s an edit — fetch contact details
             if (this.contactId) {
                 this.leadFromContactMode = true;
-                this.loadContactDetails(this.contactId);
+                if (isBrowser) {
+                    this.loadContactDetails(this.contactId);
+                }
             }
 
             if (this.leadId) {
                 this.editMode = true;
-                this.loadLeadDetails(this.leadId);
+                if (isBrowser) {
+                    this.loadLeadDetails(this.leadId);
+                }
             }
         });
 
