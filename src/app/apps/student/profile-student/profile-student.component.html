@@ -187,9 +187,23 @@
                                 <div class="mb-25">
                                     <label class="main-label d-block lh-1 text-black mb-15">Product</label>
                                     <mat-form-field>
-                                        <mat-label>Select service</mat-label>
+                                        <mat-label>Select product</mat-label>
+                                        <mat-select formControlName="productCategory" (selectionChange)="onProductChange(i)">
+                                            <mat-option *ngFor="let product of productOptions" [value]="product.value">
+                                                {{ product.label }}
+                                            </mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+                            </div>
+
+                            <div class="col-md-2">
+                                <div class="mb-25">
+                                    <label class="main-label d-block lh-1 text-black mb-15">Variant</label>
+                                    <mat-form-field>
+                                        <mat-label>Select variant</mat-label>
                                         <mat-select formControlName="service_id" (selectionChange)="onServiceChange(i)">
-                                            <mat-option *ngFor="let course of courses" [value]="course.id">
+                                            <mat-option *ngFor="let course of variantOptionsByItemIndex[i] || []" [value]="course.id">
                                                 {{ course.service_name }} ({{ course.price }})
                                             </mat-option>
                                         </mat-select>

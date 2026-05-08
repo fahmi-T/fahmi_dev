@@ -101,6 +101,7 @@ export class CContactsComponent {
         'location',
         'courses',
         'created_date',
+        'status',
         'lead_source',
         'action',
     ];
@@ -396,7 +397,7 @@ export class CContactsComponent {
                         courses: coursesValue,
                         courses_display: coursesDisplay,
 
-                        status: u.status,
+                        status: this.normalizeContactStatus(u.status),
                         action: '', // we will handle icons directly in template
                         };
                     });
@@ -462,6 +463,14 @@ export class CContactsComponent {
         } catch {
             return String(dateValue);
         }
+    }
+
+    private normalizeContactStatus(status: any): boolean {
+        if (typeof status === 'string') {
+            return status.toLowerCase() === 'true' || status.toLowerCase() === 'active';
+        }
+
+        return !!status;
     }
 
     private resetToFirstPage(): void {

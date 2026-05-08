@@ -125,7 +125,33 @@
                         </mat-form-field>
                     </div>
                 </div>
-            
+               <div class="col-md-4 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">
+                            Company Name
+                        </label>
+                        <mat-form-field>
+                            <mat-label>
+                                Enter company name
+                            </mat-label>
+                            <input matInput formControlName="company_name">
+                        </mat-form-field>
+                    </div>
+                </div>
+                
+               <div class="col-md-4 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">
+                            Designation
+                        </label>
+                        <mat-form-field>
+                            <mat-label>
+                                Enter designation
+                            </mat-label>
+                            <input matInput formControlName="designation">
+                        </mat-form-field>
+                    </div>
+                </div>
                 <div class="col-md-4 col-sm-6">
                     <div class="mb-25">
                         <label class="main-label d-block lh-1 text-black">
@@ -157,67 +183,13 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-4 col-sm-6">
-                    <div class="mb-25">
-                        <label class="main-label d-block lh-1 text-black">
-                            Company Name
-                        </label>
-                        <mat-form-field>
-                            <mat-label>
-                                Enter company name
-                            </mat-label>
-                            <input matInput formControlName="company_name">
-                        </mat-form-field>
-                    </div>
-                </div>
-                
-               <div class="col-md-4 col-sm-6">
-                    <div class="mb-25">
-                        <label class="main-label d-block lh-1 text-black">
-                            Designation
-                        </label>
-                        <mat-form-field>
-                            <mat-label>
-                                Enter designation
-                            </mat-label>
-                            <input matInput formControlName="designation">
-                        </mat-form-field>
-                    </div>
-                </div>
-                <div class="col-md-4 col-sm-6">
-                    <div class="mb-25">
-                        <label class="main-label d-block lh-1 text-black">
-                        Client is
-                        </label>
-                        <mat-form-field>
-                            <mat-label>
-                                Select 
-                            </mat-label>
-                            <mat-select formControlName="institute_type">
-                                <mat-option *ngFor="let type of instituteTypeOptions" [value]="type.value">
-                                    {{ type.label }}
-                                </mat-option>
-                            </mat-select>
-                        </mat-form-field>
-                    </div>
-                </div>
+             
+               
 
               
               
 
-              <div class="col-md-4 col-sm-6">
-                    <div class="mb-25">
-                        <label class="main-label d-block lh-1 text-black">
-                            Lead Value
-                        </label>
-                        <mat-form-field>
-                            <mat-label>
-                                Enter lead value
-                            </mat-label>
-                            <input type="number" matInput formControlName="lead_value">
-                        </mat-form-field>
-                    </div>
-                </div>
+            
                 <!-- <div class="col-md-4 col-sm-6">
                     <div class="mb-25">
                         <label class="main-label d-block lh-1 text-black">
@@ -273,6 +245,19 @@
                         </mat-form-field>
                     </div>
                 </div>
+                  <div class="col-md-4 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">
+                            Lead Value
+                        </label>
+                        <mat-form-field>
+                            <mat-label>
+                                Enter lead value
+                            </mat-label>
+                            <input type="number" matInput formControlName="lead_value">
+                        </mat-form-field>
+                    </div>
+                </div>
                 <!-- <div class="col-md-4 col-sm-6">
                     <div class="mb-25">
                         <label class="main-label d-block lh-1 text-black">
@@ -286,7 +271,23 @@
                         </mat-form-field>
                     </div>
                 </div> -->
-
+ <div class="col-md-4 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">
+                        Client is
+                        </label>
+                        <mat-form-field>
+                            <mat-label>
+                                Select 
+                            </mat-label>
+                            <mat-select formControlName="institute_type">
+                                <mat-option *ngFor="let type of instituteTypeOptions" [value]="type.value">
+                                    {{ type.label }}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                </div>
                 <div class="col-md-4 col-sm-6">
                     <div class="mb-25">
                         <app-lead-source-select formControlName="lead_source"></app-lead-source-select>

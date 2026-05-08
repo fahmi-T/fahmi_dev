@@ -39,6 +39,7 @@ import {
 import { FileUploadModule } from '@iplab/ngx-file-upload';
 import { NgxEditorModule, Editor, Toolbar } from 'ngx-editor';
 import { ToastrService } from 'ngx-toastr';
+import { HttpParams } from '@angular/common/http';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import html2canvas from 'html2canvas';
@@ -50,6 +51,7 @@ import { InvoiceService } from '../../../services/invoice.service';
 import { IncentiveService } from '../../../services/incentive.service';
 import { RecentActivityComponent } from '../../../pages/profile-page/user-profile/recent-activity/recent-activity.component';
 import { AllProjectsComponent } from '../../../pages/profile-page/user-profile/all-projects/all-projects.component';
+import { PRODUCT_OPTIONS } from '../../../shared/crm-field-options';
 
 @Component({
     selector: 'app-profile02-student',
@@ -101,7 +103,8 @@ export class ProfileStudentComponent implements OnInit {
     student: any;
     user_type: any;
     users: any;
-    courses: any[] = [];
+    productOptions = PRODUCT_OPTIONS;
+    variantOptionsByItemIndex: any[][] = [];
     page: number = 1;
     pageSize: number = 20;
     totalRecords: number = 0;
@@ -145,7 +148,6 @@ export class ProfileStudentComponent implements OnInit {
 
     ngOnInit(): void {
         this.initializeForm();
-        this.getCourseList();
 
         if (isPlatformBrowser(this.platformId)) {
             this.editor = new Editor();
@@ -184,6 +186,7 @@ export class ProfileStudentComponent implements OnInit {
         this.invoiceForm = this.fb.group({
             items: this.fb.array([this.createInvoiceItemGroup()]),
         });
+        this.variantOptionsByItemIndex = [[]];
         this.incentiveForm = this.fb.group({
             total_amount: [0, [Validators.required, Validators.min(0)]],
             items: this.fb.array([]),
@@ -192,6 +195,7 @@ export class ProfileStudentComponent implements OnInit {
 
     private createInvoiceItemGroup(item?: any): FormGroup {
         return this.fb.group({
+            productCategory: [item?.productCategory || '', Validators.required],
             service_id: [item?.service_id || '', Validators.required],
             qty: [item?.qty || 1, [Validators.required, Validators.min(1)]],
             price: [item?.price || 0, [Validators.required, Validators.min(0)]],
@@ -203,6 +207,7 @@ export class ProfileStudentComponent implements OnInit {
 
     addInvoiceItem(): void {
         this.items.push(this.createInvoiceItemGroup());
+        this.variantOptionsByItemIndex.push([]);
     }
 
     removeInvoiceItem(index: number): void {
@@ -210,12 +215,17 @@ export class ProfileStudentComponent implements OnInit {
             return;
         }
         this.items.removeAt(index);
+        this.variantOptionsByItemIndex.splice(index, 1);
+    }
+
+    onProductChange(index: number): void {
+        this.loadVariantsForInvoiceItem(index);
     }
 
     onServiceChange(index: number): void {
         const itemGroup = this.items.at(index) as FormGroup;
         const serviceId = itemGroup.get('service_id')?.value;
-        const selectedCourse = this.courses.find(
+        const selectedCourse = (this.variantOptionsByItemIndex[index] || []).find(
             (course: any) => String(course.id) === String(serviceId),
         );
 
@@ -427,6 +437,7 @@ export class ProfileStudentComponent implements OnInit {
             this.fb.array(
                 invoice.items.map((item) =>
                     this.createInvoiceItemGroup({
+                        productCategory: item.productCategory,
                         service_id: item.service_id,
                         qty: item.qty,
                         price: item.price,
@@ -437,6 +448,10 @@ export class ProfileStudentComponent implements OnInit {
                 ),
             ),
         );
+        this.variantOptionsByItemIndex = invoice.items.map(() => []);
+        invoice.items.forEach((_, index) => {
+            this.loadVariantsForInvoiceItem(index, true);
+        });
     }
 
     resetInvoiceForm(): void {
@@ -445,6 +460,7 @@ export class ProfileStudentComponent implements OnInit {
             'items',
             this.fb.array([this.createInvoiceItemGroup()]),
         );
+        this.variantOptionsByItemIndex = [[]];
     }
 
     getGrandTotal(): number {
@@ -456,17 +472,58 @@ export class ProfileStudentComponent implements OnInit {
             );
     }
 
-    private getCourseList(): void {
-        this.courseService.getCourse(this.page).subscribe({
+    private loadVariantsForInvoiceItem(
+        index: number,
+        preserveSelection: boolean = false,
+    ): void {
+        const itemGroup = this.items.at(index) as FormGroup;
+        const selectedProduct = itemGroup.get('productCategory')?.value;
+
+        if (!selectedProduct) {
+            this.variantOptionsByItemIndex[index] = [];
+            if (!preserveSelection) {
+                itemGroup.patchValue(
+                    {
+                        service_id: '',
+                        price: 0,
+                        tax: 0,
+                        tax_rate: 0,
+                        total: 0,
+                    },
+                    { emitEvent: false },
+                );
+            }
+            return;
+        }
+
+        let params = new HttpParams();
+        params = params.set('category', selectedProduct);
+
+        this.courseService.getCourse(this.page, params).subscribe({
             next: (response) => {
                 if (response && response.success) {
-                    this.courses = response.data?.services || [];
+                    this.variantOptionsByItemIndex[index] =
+                        response.data?.services || [];
+                    if (!preserveSelection) {
+                        itemGroup.patchValue(
+                            {
+                                service_id: '',
+                                price: 0,
+                                tax: 0,
+                                tax_rate: 0,
+                                total: 0,
+                            },
+                            { emitEvent: false },
+                        );
+                    }
                 } else {
                     console.error('Failed to load courses:', response?.message);
+                    this.variantOptionsByItemIndex[index] = [];
                 }
             },
             error: (error) => {
                 console.error('API error:', error);
+                this.variantOptionsByItemIndex[index] = [];
             },
         });
     }
@@ -528,6 +585,10 @@ export class ProfileStudentComponent implements OnInit {
                                       service_id:
                                           item?.service?.id ||
                                           item?.service_id,
+                                      productCategory:
+                                          item?.service?.category ||
+                                          item?.category ||
+                                          '',
                                       service_name:
                                           item?.service?.service_name || 'N/A',
                                       qty: Number(item.qty || 0),
@@ -681,6 +742,7 @@ export class ProfileStudentComponent implements OnInit {
 interface InvoiceItemRow {
     id?: any;
     service_id: any;
+    productCategory?: string;
     service_name: string;
     qty: number;
     price: number;
