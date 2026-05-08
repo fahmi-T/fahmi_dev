@@ -321,7 +321,7 @@ export class CContactsComponent {
         return (this.page - 1) * this.pageSize + index + 1;
     }
     private getUserList(search?: any): void {
-        let params = new HttpParams().set('user_type', 'USER');
+        let params = new HttpParams();
 
         if (search) {
             params = params.set('search', search);

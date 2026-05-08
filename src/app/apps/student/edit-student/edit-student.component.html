@@ -72,6 +72,76 @@
                         </div>
                     </div>
                 </div>
+               <!-- Whatsapp Number -->
+                <div class="col-md-3 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">Whatsapp Number *</label>
+                        <mat-form-field>
+                            <mat-label>Enter whatsapp number</mat-label>
+                            <input type="number" matInput formControlName="whatsappNumber" />
+                        </mat-form-field>
+                        <div *ngIf="studentForm.get('whatsappNumber')?.touched && studentForm.get('whatsappNumber')?.invalid"
+                            class="text-danger">
+                            Whatsapp Number is required
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Email -->
+                <div class="col-md-3 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">Email *</label>
+                        <mat-form-field>
+                            <mat-label>Enter email</mat-label>
+                            <input matInput formControlName="email" />
+                        </mat-form-field>
+                        <!-- <div *ngIf="studentForm.get('email')?.touched && studentForm.get('email')?.errors?.['required']"
+                            class="text-danger">
+                            Email is required
+                        </div>
+                        <div *ngIf="studentForm.get('email')?.touched && studentForm.get('email')?.errors?.['email']"
+                            class="text-danger">
+                            Enter a valid email
+                        </div> -->
+                    </div>
+                </div>
+                  <div class="col-md-3 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">Company Name</label>
+                        <mat-form-field>
+                            <mat-label>Enter company name</mat-label>
+                            <input matInput formControlName="company_name" />
+                        </mat-form-field>
+                    </div>
+                </div>
+               <div class="col-md-3 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">Designation</label>
+                        <mat-form-field>
+                            <mat-label>Enter designation</mat-label>
+                            <input matInput formControlName="designation" />
+                        </mat-form-field>
+                    </div>
+                </div>
+                  <!-- Address (no validation message) -->
+                <div class="col-md-3 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">Address</label>
+                        <mat-form-field>
+                            <mat-label>Enter address</mat-label>
+                            <input matInput formControlName="address" />
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">User Location</label>
+                        <mat-form-field>
+                            <mat-label>Enter user location</mat-label>
+                            <input matInput formControlName="user_location" />
+                        </mat-form-field>
+                    </div>
+                </div>
                 <div class="col-md-3 col-sm-6">
                     <div class="mb-25">
                         <label class="main-label d-block lh-1 text-black">Pincode *</label>
@@ -85,35 +155,8 @@
                         </div>
                     </div>
                 </div>
-               <div class="col-md-3 col-sm-6">
-                    <div class="mb-25">
-                        <label class="main-label d-block lh-1 text-black">Designation</label>
-                        <mat-form-field>
-                            <mat-label>Enter designation</mat-label>
-                            <input matInput formControlName="designation" />
-                        </mat-form-field>
-                    </div>
-                </div>
-                <div class="col-md-3 col-sm-6">
-                    <div class="mb-25">
-                        <label class="main-label d-block lh-1 text-black">User Location</label>
-                        <mat-form-field>
-                            <mat-label>Enter user location</mat-label>
-                            <input matInput formControlName="user_location" />
-                        </mat-form-field>
-                    </div>
-                </div>
-              
 
-                <div class="col-md-3 col-sm-6">
-                    <div class="mb-25">
-                        <label class="main-label d-block lh-1 text-black">Company Name</label>
-                        <mat-form-field>
-                            <mat-label>Enter company name</mat-label>
-                            <input matInput formControlName="company_name" />
-                        </mat-form-field>
-                    </div>
-                </div>
+              
 
              
 
@@ -135,48 +178,9 @@
                 <!-- Contact Number -->
               
 
-                <!-- Whatsapp Number -->
-                <div class="col-md-3 col-sm-6">
-                    <div class="mb-25">
-                        <label class="main-label d-block lh-1 text-black">Whatsapp Number *</label>
-                        <mat-form-field>
-                            <mat-label>Enter whatsapp number</mat-label>
-                            <input type="number" matInput formControlName="whatsappNumber" />
-                        </mat-form-field>
-                        <div *ngIf="studentForm.get('whatsappNumber')?.touched && studentForm.get('whatsappNumber')?.invalid"
-                            class="text-danger">
-                            Whatsapp Number is required
-                        </div>
-                    </div>
-                </div>
+               
 
-                <!-- Email -->
-                <div class="col-md-3 col-sm-6">
-                    <div class="mb-25">
-                        <label class="main-label d-block lh-1 text-black">Email *</label>
-                        <mat-form-field>
-                            <mat-label>Enter email</mat-label>
-                            <input matInput formControlName="email" />
-                        </mat-form-field>
-                        <!-- <div *ngIf="studentForm.get('email')?.touched && studentForm.get('email')?.errors?.['required']"
-                            class="text-danger">
-                            Email is required
-                        </div>
-                        <div *ngIf="studentForm.get('email')?.touched && studentForm.get('email')?.errors?.['email']"
-                            class="text-danger">
-                            Enter a valid email
-                        </div> -->
-                    </div>
-                </div>
-  <div class="col-md-3 col-sm-6">
-                    <div class="mb-25">
-                        <label class="main-label d-block lh-1 text-black">Lead Value</label>
-                        <mat-form-field>
-                            <mat-label>Enter lead value</mat-label>
-                            <input type="number" matInput formControlName="lead_value" />
-                        </mat-form-field>
-                    </div>
-                </div>
+
                 <!-- Products -->
                 <div class="col-md-3 col-sm-6">
                     <div class="mb-25">
@@ -205,13 +209,12 @@
                         </mat-form-field>
                     </div>
                 </div>
-                <!-- Address (no validation message) -->
                 <div class="col-md-3 col-sm-6">
                     <div class="mb-25">
-                        <label class="main-label d-block lh-1 text-black">Address</label>
+                        <label class="main-label d-block lh-1 text-black">Lead Value</label>
                         <mat-form-field>
-                            <mat-label>Enter address</mat-label>
-                            <input matInput formControlName="address" />
+                            <mat-label>Enter lead value</mat-label>
+                            <input type="number" matInput formControlName="lead_value" />
                         </mat-form-field>
                     </div>
                 </div>
@@ -310,7 +313,7 @@
                 </div> -->
 
                 <!-- Status -->
-                <div class="col-md-3 col-sm-6">
+                <!-- <div class="col-md-3 col-sm-6">
                     <div class="mb-25">
                         <label class="main-label d-block lh-1 text-black">Customer Is *</label>
                         <mat-form-field>
@@ -326,7 +329,7 @@
                             Status is required
                         </div>
                     </div>
-                </div>
+                </div> -->
                 <div class="col-md-12 col-sm-12">
                     <div class="mb-25">
                         <label class="main-label d-block lh-1 text-black">Remarks</label>

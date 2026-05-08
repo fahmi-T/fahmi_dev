@@ -463,11 +463,7 @@ export class HdCreateTicketComponent {
     }
 
     private getUserList(): void {
-        let params = new HttpParams();
-
-        params = params.set('user_type', 'USER');
-
-        this.usersService.getActiveUsers(this.page, params).subscribe({
+        this.usersService.getActiveUsers(this.page).subscribe({
             next: (response) => {
                 if (response && response.success) {
                     this.users = response.data?.users || [];

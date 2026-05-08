@@ -22,7 +22,6 @@ import { NgxEditorModule, Editor, Toolbar } from 'ngx-editor';
 import { CustomizerSettingsService } from '../../../customizer-settings/customizer-settings.service';
 import { UsersService } from '../../../services/users.service';
 import { ToastrService } from 'ngx-toastr';
-import { HttpParams } from '@angular/common/http';
 import { CourseService } from '../../../services/course.service';
 import { PRODUCT_OPTIONS } from '../../../shared/crm-field-options';
 
@@ -137,11 +136,7 @@ export class LCreateCourseComponent {
     }
 
     private getUserList(): void {
-        let params = new HttpParams();
-
-        params = params.set('user_type', 'USER');
-
-        this.usersService.getUsers(this.page, params).subscribe({
+        this.usersService.getUsers(this.page).subscribe({
             next: (response) => {
                 if (response && response.success) {
                     this.users = response.data?.users || [];

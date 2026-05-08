@@ -169,7 +169,7 @@ export class EditStudentComponent implements OnInit {
             address: [''],
             productCategory: ['', Validators.required],
             courses: [[], Validators.required],
-            otherStatus: ['', Validators.required],
+            // otherStatus: ['', Validators.required],
             code: ['', Validators.required],
             user_location: ['', Validators.required],
             institute_type: ['', Validators.required],
@@ -207,7 +207,7 @@ export class EditStudentComponent implements OnInit {
                         productCategory: this.getProductCategoryFromCourses(
                             student?.courses
                         ),
-                        otherStatus: student.otherStatus || '',
+                        // otherStatus: student.otherStatus || '',
                         code: student?.code || '',
                         user_location: student?.user_location || '',
                         institute_type: student?.institute_type || '',
@@ -507,11 +507,7 @@ export class EditStudentComponent implements OnInit {
         });
     }
     private getUserList(): void {
-        let params = new HttpParams();
-
-        params = params.set('user_type', 'USER');
-
-        this.usersService.getActiveUsers(this.page, params).subscribe({
+        this.usersService.getActiveUsers(this.page).subscribe({
             next: (response) => {
                 if (response && response.success) {
                     this.users = response.data?.users || [];
