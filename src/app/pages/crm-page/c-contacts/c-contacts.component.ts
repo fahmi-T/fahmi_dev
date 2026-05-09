@@ -99,7 +99,6 @@ export class CContactsComponent {
         'email',
         'phone',
         'location',
-        'courses',
         'created_date',
         'status',
         'lead_source',
@@ -352,14 +351,6 @@ export class CContactsComponent {
                     this.totalRecords = response.data?.total || contacts.length;
 
                     this.ELEMENT_DATA = contacts.map((u: any) => {
-                        const coursesValue = Array.isArray(u?.courses)
-                            ? u.courses.map((c: any) => c?.service_name || c)
-                            : u?.courses?.service_name || u?.courses || '';
-
-                        const coursesDisplay = Array.isArray(coursesValue)
-                            ? coursesValue.join(', ')
-                            : coursesValue || 'N/A';
-
                         const ownerValue = Array.isArray(u?.contact_owner)
                             ? u.contact_owner.map(
                                   (owner: any) =>
@@ -394,8 +385,6 @@ export class CContactsComponent {
                                 ? u.phone
                                 : `${u.code} ${u.phone}`
                             : '-',
-                        courses: coursesValue,
-                        courses_display: coursesDisplay,
 
                         status: this.normalizeContactStatus(u.status),
                         action: '', // we will handle icons directly in template
@@ -585,8 +574,6 @@ export interface PeriodicElement {
     location: string;
 
     phone: string;
-    courses: any;
-    courses_display: string;
     owner: any;
     created_date: string;
     lead_source: string;

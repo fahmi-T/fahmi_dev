@@ -203,46 +203,58 @@
                         </mat-form-field>
                     </div>
                 </div> -->
-                <div class="col-md-4 col-sm-6">
+                <div class="col-md-12 col-sm-12">
                     <div class="mb-25">
-                        <label class="main-label d-block lh-1 text-black">
-                            Products
-                        </label>
-                        <mat-form-field>
-                            <mat-label>
-                                Select product
-                            </mat-label>
-                            <mat-select formControlName="productCategory"
-                                (selectionChange)="onProductChange($event.value)">
-                                <mat-option *ngFor="let product of productOptions" [value]="product.value">
-                                    {{ product.label }}
-                                </mat-option>
-                            </mat-select>
-                        </mat-form-field>
-                    </div>
-                </div>
-                <div class="col-md-4 col-sm-6">
-                    <div class="mb-25">
-                        <label class="main-label d-block lh-1 text-black">
-                            Variants
-                        </label>
-                        <mat-form-field>
-                            <mat-label>
-                                Select Variant name
-                            </mat-label>
-                            <!-- <mat-form-field> -->
-                            <!-- <mat-label>
-                                    Select
-                                </mat-label> -->
-                            <!-- <mat-select multiple formControlName="courses"> -->
+                        <div class="d-flex align-items-center justify-content-between mb-10">
+                            <label class="main-label d-block lh-1 text-black mb-0">
+                                Items
+                            </label>
+                            <button mat-button type="button" class="add-item-btn" (click)="openItemDialog()">
+                                Add Item
+                            </button>
+                        </div>
 
-                            <mat-select formControlName="courses" multiple>
-                                <mat-option *ngFor="let course of courses" [value]="course.id">
-                                    {{ course.service_name }}
-                                </mat-option>
-                            </mat-select>
-                            <!-- </mat-form-field> -->
-                        </mat-form-field>
+                        <div class="table-responsive lead-items-table-wrap" *ngIf="leadItems.length; else noLeadItems">
+                            <table class="table mb-0 lead-items-table">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Variant</th>
+                                        <th>Qty</th>
+                                        <th>Price</th>
+                                        <th>Tax</th>
+                                        <th>Total</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let item of leadItems; let itemIndex = index">
+                                        <td>{{ item.product_name || 'N/A' }}</td>
+                                        <td>{{ item.service_name || 'N/A' }}</td>
+                                        <td>{{ item.qty }}</td>
+                                        <td>{{ item.price }}</td>
+                                        <td>{{ item.tax }}</td>
+                                        <td>{{ item.total }}</td>
+                                        <td>
+                                            <button mat-button type="button" class="item-action-btn edit"
+                                                (click)="openItemDialog(itemIndex)">
+                                                Edit
+                                            </button>
+                                            <button mat-button type="button" class="item-action-btn remove"
+                                                (click)="removeLeadItem(itemIndex)">
+                                                Remove
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <ng-template #noLeadItems>
+                            <div class="empty-items-state">
+                                No items added
+                            </div>
+                        </ng-template>
                     </div>
                 </div>
                   <div class="col-md-4 col-sm-6">
@@ -417,3 +429,131 @@
         </form>
     </mat-card-content>
 </mat-card>
+
+<ng-template #itemDialog>
+    <h2 mat-dialog-title>
+        {{ editingItemIndex !== null ? 'Edit Item' : 'Add Item' }}
+    </h2>
+
+    <mat-dialog-content>
+        <form [formGroup]="itemForm">
+            <div formArrayName="items">
+                <div class="row align-items-end" *ngFor="let row of itemRows.controls; let rowIndex = index"
+                    [formGroupName]="rowIndex">
+                    <div class="col-md-3 col-sm-12">
+                        <div class="mb-25">
+                            <label class="main-label d-block lh-1 text-black">
+                                Product
+                            </label>
+                            <mat-form-field>
+                                <mat-label>Select product</mat-label>
+                                <mat-select formControlName="product_id"
+                                    (selectionChange)="onItemProductChange($event.value, rowIndex)">
+                                    <mat-option *ngFor="let product of masterProducts" [value]="product.id">
+                                        {{ product.name }}
+                                    </mat-option>
+                                </mat-select>
+                                <mat-error *ngIf="row.get('product_id')?.hasError('required')">
+                                    Product is required
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-12">
+                        <div class="mb-25">
+                            <label class="main-label d-block lh-1 text-black">
+                                Variant
+                            </label>
+                            <mat-form-field>
+                                <mat-label>Select variant</mat-label>
+                                <mat-select formControlName="service_id"
+                                    (selectionChange)="onItemServiceChange($event.value, rowIndex)">
+                                    <mat-option *ngFor="let service of itemServiceOptions[rowIndex] || []"
+                                        [value]="service.id">
+                                        {{ service.service_name }}
+                                    </mat-option>
+                                </mat-select>
+                                <mat-error *ngIf="row.get('service_id')?.hasError('required')">
+                                    Variant is required
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                    </div>
+
+                    <div class="col-md-1 col-sm-6">
+                        <div class="mb-25">
+                            <label class="main-label d-block lh-1 text-black">
+                                Qty
+                            </label>
+                            <mat-form-field>
+                                <mat-label>Qty</mat-label>
+                                <input type="number" matInput formControlName="qty"
+                                    (input)="recalculateItemTotal(rowIndex)">
+                            </mat-form-field>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2 col-sm-6">
+                        <div class="mb-25">
+                            <label class="main-label d-block lh-1 text-black">
+                                Price
+                            </label>
+                            <mat-form-field>
+                                <mat-label>Price</mat-label>
+                                <input type="number" matInput formControlName="price"
+                                    (input)="recalculateItemTotal(rowIndex)">
+                            </mat-form-field>
+                        </div>
+                    </div>
+
+                    <div class="col-md-1 col-sm-6">
+                        <div class="mb-25">
+                            <label class="main-label d-block lh-1 text-black">
+                                Tax
+                            </label>
+                            <mat-form-field>
+                                <mat-label>Tax</mat-label>
+                                <input type="number" matInput formControlName="tax"
+                                    (input)="recalculateItemTotal(rowIndex)">
+                            </mat-form-field>
+                        </div>
+                    </div>
+
+                    <div class="col-md-1 col-sm-6">
+                        <div class="mb-25">
+                            <label class="main-label d-block lh-1 text-black">
+                                Total
+                            </label>
+                            <mat-form-field>
+                                <mat-label>Total</mat-label>
+                                <input type="number" matInput formControlName="total">
+                            </mat-form-field>
+                        </div>
+                    </div>
+
+                    <div class="col-md-1 col-sm-12">
+                        <div class="mb-25">
+                            <button mat-button type="button" (click)="removeItemDialogRow(rowIndex)"
+                                [disabled]="itemRows.length <= 1">
+                                Remove
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end">
+        <button mat-button type="button" (click)="closeItemDialog()">
+            Cancel
+        </button>
+        <button mat-button type="button" (click)="addItemRow()">
+            Add Row
+        </button>
+        <button mat-button type="button" (click)="saveLeadItem()">
+            Save
+        </button>
+    </mat-dialog-actions>
+</ng-template>

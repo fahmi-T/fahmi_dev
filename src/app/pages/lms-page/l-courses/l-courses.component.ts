@@ -4,7 +4,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { RouterLink } from '@angular/router';
 import { MatTabsModule } from '@angular/material/tabs';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpParams } from '@angular/common/http';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -28,6 +28,7 @@ import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dial
         MatPaginatorModule,
         MatTableModule,
         CommonModule,
+        FormsModule,
         ReactiveFormsModule,
         MatFormFieldModule,
         MatInputModule,
@@ -50,11 +51,15 @@ export class LCoursesComponent {
     productId: any = null;
     isProductSubmitting = false;
     productDialogRef!: MatDialogRef<any>;
+    variantProductOptions: MasterProductElement[] = [];
+    variantProductId = '';
+    variantSearch = '';
+    variantStatus = '';
 
     displayedColumns: string[] = [
         'product_code',
         'service_name',
-        'category',
+        'product',
         'price',
 
         'tax',
@@ -127,6 +132,7 @@ export class LCoursesComponent {
     ngOnInit(): void {
         this.initializeProductForm();
         this.getMasterProductList();
+        this.getVariantProductOptions();
         this.getCourseList();
     }
 
@@ -166,6 +172,23 @@ export class LCoursesComponent {
             },
             error: (error) => {
                 console.error('Master product API error:', error);
+            },
+        });
+    }
+
+    private getVariantProductOptions(): void {
+        const params = new HttpParams().set('status', 'true');
+
+        this.courseService.getMasterProducts(1, params).subscribe({
+            next: (response) => {
+                if (response && response.success) {
+                    this.variantProductOptions = response.data?.master_products || [];
+                } else {
+                    console.error('Failed to load active master products:', response?.message);
+                }
+            },
+            error: (error) => {
+                console.error('Active master product API error:', error);
             },
         });
     }
@@ -244,8 +267,31 @@ export class LCoursesComponent {
         this.resetProductForm();
     }
 
+    onVariantFilterChange(): void {
+        this.getCourseList();
+    }
+
+    applyVariantSearch(event: Event): void {
+        this.variantSearch = (event.target as HTMLInputElement).value.trim();
+        this.getCourseList();
+    }
+
     private getCourseList(): void {
-        this.courseService.getCourse(this.page).subscribe({
+        let params = new HttpParams();
+
+        if (this.variantProductId) {
+            params = params.set('product_id', this.variantProductId);
+        }
+
+        if (this.variantSearch) {
+            params = params.set('search', this.variantSearch);
+        }
+
+        if (this.variantStatus !== '') {
+            params = params.set('status', this.variantStatus);
+        }
+
+        this.courseService.getCourse(this.page, params).subscribe({
             next: (response) => {
                 if (response && response.success) {
                     const leads = response.data?.services || [];
@@ -259,12 +305,9 @@ export class LCoursesComponent {
                         product_code: u.product_code || 'N/A',
                         tax: u.tax || 'N/A',
                         spec: u.spec || 'N/A',
-                        status: u.status || '-',
+                        status: u.status,
 
-                        duration: u.duration || 'N/A',
-
-                        // end_date: u.end_date || '-',
-                        category: u.category || 'N/A',
+                        product: u.master_product?.name || 'N/A',
 
                         action: '', // we will handle icons directly in template
                     }));
@@ -290,9 +333,7 @@ export interface PeriodicElement {
     product_code: any;
     tax: any;
     spec: any;
-    duration: any;
-    // end_date: Date;
-    category: string;
+    product: string;
     status: any;
     action?: any;
 }

@@ -19,6 +19,78 @@
                         min-width: 0;
                     }
                 }
+                .add-item-btn {
+                    color: var(--whiteColor);
+                    background-color: #16a34a;
+                    padding: 10px 22px;
+
+                    &:hover {
+                        background-color: #15803d;
+                    }
+                }
+                .student-items-table-wrap {
+                    border: 1px solid #e5e7eb;
+                    border-radius: 10px;
+                    overflow: hidden;
+                    background-color: #ffffff;
+                }
+                .student-items-table {
+                    border-collapse: separate;
+                    border-spacing: 0;
+
+                    thead {
+                        th {
+                            border: 0;
+                            color: #475569;
+                            font-size: 13px;
+                            font-weight: 600;
+                            padding: 14px 18px;
+                            background-color: #f8fafc;
+                            white-space: nowrap;
+                        }
+                    }
+                    tbody {
+                        tr {
+                            transition: background-color 0.2s ease;
+
+                            &:hover {
+                                background-color: #f9fafb;
+                            }
+                        }
+                        td {
+                            border-top: 1px solid #eef2f7;
+                            color: #1f2937;
+                            font-size: 14px;
+                            padding: 14px 18px;
+                            vertical-align: middle;
+                            white-space: nowrap;
+                        }
+                    }
+                    .item-action-btn {
+                        min-width: auto;
+                        min-height: auto;
+                        padding: 7px 14px;
+                        border-radius: 6px;
+                        line-height: 1.2;
+
+                        &.edit {
+                            color: #2563eb;
+                            background-color: #eff6ff;
+                        }
+                        &.remove {
+                            color: #dc2626;
+                            margin-left: 8px;
+                            background-color: #fef2f2;
+                        }
+                    }
+                }
+                .empty-items-state {
+                    border: 1px dashed #cbd5e1;
+                    border-radius: 10px;
+                    color: #64748b;
+                    padding: 18px;
+                    background-color: #f8fafc;
+                }
             }
         }
     }

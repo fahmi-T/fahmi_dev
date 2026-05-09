@@ -48,9 +48,9 @@
                                     <mat-label>
                                         Select
                                     </mat-label>
-                                    <mat-select formControlName="category">
-                                        @for (product of productOptions; track product.value) {
-                                        <mat-option [value]="product.value">{{product.label}}</mat-option>
+                                    <mat-select formControlName="master_id">
+                                        @for (product of masterProducts; track product.id) {
+                                        <mat-option [value]="product.id">{{product.name}}</mat-option>
                                         }
                                     </mat-select>
                                 </mat-form-field>
@@ -67,6 +67,20 @@
                                         Enter variant code
                                     </mat-label>
                                     <input matInput formControlName="product_code">
+                                </mat-form-field>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-3">
+                            <div class="mb-25">
+                                <label class="main-label d-block lh-1 text-black">
+                                    Note
+                                </label>
+                                <mat-form-field>
+                                    <mat-label>
+                                        Enter note
+                                    </mat-label>
+                                    <input matInput formControlName="note">
                                 </mat-form-field>
                             </div>
                         </div>

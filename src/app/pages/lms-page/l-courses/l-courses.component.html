@@ -97,7 +97,38 @@
             </mat-tab>
 
             <mat-tab label="Variants">
-                <div class="d-flex justify-content-end mb-25">
+                <div class="d-md-flex align-items-center justify-content-between mb-25">
+                    <div class="d-md-flex align-items-center gap-3">
+                        <form class="search-box position-relative mb-0">
+                            <i class="material-symbols-outlined">
+                                search
+                            </i>
+                            <input type="text" class="input-search d-block w-100 border-none outline-0"
+                                placeholder="Search variant..." (keyup)="applyVariantSearch($event)">
+                        </form>
+
+                        <mat-form-field class="mb-0">
+                            <mat-label>Product</mat-label>
+                            <mat-select [(ngModel)]="variantProductId" name="variantProductId"
+                                (selectionChange)="onVariantFilterChange()">
+                                <mat-option value="">All Products</mat-option>
+                                @for (product of variantProductOptions; track product.id) {
+                                <mat-option [value]="product.id">{{product.name}}</mat-option>
+                                }
+                            </mat-select>
+                        </mat-form-field>
+
+                        <mat-form-field class="mb-0">
+                            <mat-label>Status</mat-label>
+                            <mat-select [(ngModel)]="variantStatus" name="variantStatus"
+                                (selectionChange)="onVariantFilterChange()">
+                                <mat-option value="">All Status</mat-option>
+                                <mat-option value="true">Active</mat-option>
+                                <mat-option value="false">Inactive</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+
                     <a mat-button class="add-new-btn" routerLink="/lms-page/create-course">
                         + Add New Variant
                     </a>
@@ -117,9 +148,9 @@
                                 </td>
                             </ng-container>
 
-                            <ng-container matColumnDef="category">
+                            <ng-container matColumnDef="product">
                                 <th mat-header-cell *matHeaderCellDef>Product</th>
-                                <td mat-cell *matCellDef="let element">{{element.category}}</td>
+                                <td mat-cell *matCellDef="let element">{{element.product}}</td>
                             </ng-container>
 
                             <ng-container matColumnDef="description">

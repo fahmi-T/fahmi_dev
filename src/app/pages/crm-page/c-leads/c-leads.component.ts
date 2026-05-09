@@ -240,48 +240,47 @@ export class CLeadsComponent {
 
                     const leads = response.data?.leads || [];
 
-                    this.ELEMENT_DATA = leads.map((u: any) => ({
-                        id: u.id,
-                        // contact_id: u.unique_id || 'N/A',
+                    this.ELEMENT_DATA = leads.map((u: any) => {
+                        const interestedVariants =
+                            this.getInterestedVariants(u);
 
-                        customer_name: u.customer_name || 'N/A',
-                        email: u.email || 'N/A',
-                        location: u.user_location || 'N/A',
-                        phone: u.phone
-                            ? u.code === 'OTHER'
-                                ? u.phone
-                                : `${u.code} ${u.phone}`
-                            : '-',
-                        lead_source: u.lead_source || 'N/A',
+                        return {
+                            id: u.id,
+                            // contact_id: u.unique_id || 'N/A',
 
-                        courses: Array.isArray(u?.courses)
-                            ? u.courses.map((c: any) => c?.service_name || c)
-                            : u?.courses?.service_name || u?.courses || '',
-                        courses_display: Array.isArray(u?.courses)
-                            ? u.courses
-                                  .map((c: any) => c?.service_name || c)
-                                  .join(', ')
-                            : u?.courses?.service_name || u?.courses || 'N/A',
-                        created_date: u.created_date || 'N/A',
+                            customer_name: u.customer_name || 'N/A',
+                            email: u.email || 'N/A',
+                            location: u.user_location || 'N/A',
+                            phone: u.phone
+                                ? u.code === 'OTHER'
+                                    ? u.phone
+                                    : `${u.code} ${u.phone}`
+                                : '-',
+                            lead_source: u.lead_source || 'N/A',
 
-                        assign_to: Array.isArray(u?.assign_to)
-                            ? u.assign_to
-                                  .map(
-                                      (owner: any) =>
-                                          owner?.name ||
-                                          owner?.user_name ||
-                                          owner,
-                                  )
-                                  .filter(Boolean)
-                                  .join(', ')
-                            : u?.assign_to?.name ||
-                              u?.assign_to?.user_name ||
-                              u?.assign_to ||
-                              'N/A',
+                            courses: interestedVariants,
+                            courses_display: interestedVariants,
+                            created_date: u.created_date || 'N/A',
 
-                        status: u.status,
-                        action: '', // we will handle icons directly in template
-                    }));
+                            assign_to: Array.isArray(u?.assign_to)
+                                ? u.assign_to
+                                      .map(
+                                          (owner: any) =>
+                                              owner?.name ||
+                                              owner?.user_name ||
+                                              owner,
+                                      )
+                                      .filter(Boolean)
+                                      .join(', ')
+                                : u?.assign_to?.name ||
+                                  u?.assign_to?.user_name ||
+                                  u?.assign_to ||
+                                  'N/A',
+
+                            status: u.status,
+                            action: '', // we will handle icons directly in template
+                        };
+                    });
 
                     this.dataSource.data = this.ELEMENT_DATA;
                 } else {
@@ -293,6 +292,31 @@ export class CLeadsComponent {
                 console.error('API error:', error);
             },
         });
+    }
+
+    private getInterestedVariants(lead: any): string {
+        const itemVariants = Array.isArray(lead?.items)
+            ? lead.items
+                  .map(
+                      (item: any) =>
+                          item?.service?.service_name || item?.service_name,
+                  )
+                  .filter(Boolean)
+            : [];
+
+        if (itemVariants.length) {
+            return itemVariants.join(', ');
+        }
+
+        const courseVariants = Array.isArray(lead?.courses)
+            ? lead.courses
+                  .map((course: any) => course?.service_name || course)
+                  .filter(Boolean)
+            : lead?.courses?.service_name || lead?.courses
+              ? [lead?.courses?.service_name || lead?.courses]
+              : [];
+
+        return courseVariants.length ? courseVariants.join(', ') : 'N/A';
     }
 
     private buildLeadParams(baseParams?: HttpParams): HttpParams {

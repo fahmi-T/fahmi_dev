@@ -1,6 +1,14 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
 import {
+    Component,
+    Inject,
+    OnInit,
+    PLATFORM_ID,
+    TemplateRef,
+    ViewChild,
+} from '@angular/core';
+import {
+    FormArray,
     FormBuilder,
     FormGroup,
     FormsModule,
@@ -11,6 +19,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatMenuModule } from '@angular/material/menu';
@@ -32,8 +41,18 @@ import {
     CUSTOMER_TYPE_OPTIONS,
     INSTITUTE_TYPE_OPTIONS,
     TITLE_OPTIONS,
-    PRODUCT_OPTIONS,
 } from '../../../shared/crm-field-options';
+
+interface StudentItem {
+    product_id: string;
+    service_id: string;
+    qty: number;
+    price: number;
+    tax: number;
+    total: number;
+    product_name?: string;
+    service_name?: string;
+}
 
 @Component({
     selector: 'app-edit-student',
@@ -48,6 +67,7 @@ import {
         MatSelectModule,
         MatDatepickerModule,
         MatNativeDateModule,
+        MatDialogModule,
         ReactiveFormsModule,
         FileUploadModule,
         NgxEditorModule,
@@ -94,12 +114,17 @@ export class EditStudentComponent implements OnInit {
     studentId: number | null = null;
     leadId: number | null = null;
     editMode: boolean = false;
-    courses: any;
     campaigns: any;
     users: any;
     page: number = 1;
     user_type: any;
-    productOptions = PRODUCT_OPTIONS;
+    itemForm!: FormGroup;
+    masterProducts: any[] = [];
+    itemServiceOptions: any[][] = [];
+    studentItems: StudentItem[] = [];
+    editingItemIndex: number | null = null;
+    itemDialogRef?: MatDialogRef<any>;
+    @ViewChild('itemDialog') itemDialog!: TemplateRef<any>;
     titleOptions = TITLE_OPTIONS;
     instituteTypeOptions = INSTITUTE_TYPE_OPTIONS;
     customerTypeOptions = CUSTOMER_TYPE_OPTIONS;
@@ -117,10 +142,12 @@ export class EditStudentComponent implements OnInit {
         private leadsService: LeadsService,
         private campaignService: CampaignService,
         private usersService: UsersService,
+        private dialog: MatDialog,
     ) {}
 
     ngOnInit(): void {
         this.initializeForm();
+        this.initializeItemForm();
 
         const isBrowser = isPlatformBrowser(this.platformId);
 
@@ -128,6 +155,7 @@ export class EditStudentComponent implements OnInit {
             this.user_type = localStorage.getItem('user_type');
             this.getCampaignList();
             this.getUserList();
+            this.getMasterProducts();
             this.editor = new Editor();
         }
 
@@ -172,8 +200,6 @@ export class EditStudentComponent implements OnInit {
             whatsappNumber: ['', Validators.required],
             email: [''],
             address: [''],
-            productCategory: ['', Validators.required],
-            courses: [[], Validators.required],
             // otherStatus: ['', Validators.required],
             code: ['', Validators.required],
             user_location: ['', Validators.required],
@@ -182,6 +208,30 @@ export class EditStudentComponent implements OnInit {
             remarks: ['', Validators.required],
             // campaign_id: [''],
             contact_owner: [[], Validators.required],
+        });
+    }
+
+    private initializeItemForm(): void {
+        this.itemForm = this.formBuilder.group({
+            items: this.formBuilder.array([]),
+        });
+    }
+
+    get itemRows(): FormArray {
+        return this.itemForm.get('items') as FormArray;
+    }
+
+    createItemRow(item?: Partial<StudentItem>): FormGroup {
+        return this.formBuilder.group({
+            product_id: ['', Validators.required],
+            service_id: ['', Validators.required],
+            qty: [item?.qty ?? 1, [Validators.required, Validators.min(1)]],
+            price: [
+                item?.price ?? 0,
+                [Validators.required, Validators.min(0)],
+            ],
+            tax: [item?.tax ?? 0, [Validators.min(0)]],
+            total: [{ value: item?.total ?? 0, disabled: true }],
         });
     }
 
@@ -206,12 +256,6 @@ export class EditStudentComponent implements OnInit {
                         whatsappNumber: student.whatsappNumber || '',
                         email: student.email || '',
                         address: student.address || '',
-                        courses: Array.isArray(student?.courses)
-                            ? student.courses.map((c: any) => c?.id ?? c)
-                            : student?.courses?.id || [],
-                        productCategory: this.getProductCategoryFromCourses(
-                            student?.courses
-                        ),
                         // otherStatus: student.otherStatus || '',
                         code: student?.code || '',
                         user_location: student?.user_location || '',
@@ -232,7 +276,10 @@ export class EditStudentComponent implements OnInit {
 
                     // Set editor content
                     this.editorContent = student.notes || '';
-                    this.loadVariantsForSelectedProduct(true);
+                    this.studentItems = this.mapStudentItems(
+                        student?.items || student?.courses || []
+                    );
+                    this.updateLeadValueFromItems();
                     this.isLoading = false;
                 } else {
                     // this.toastr.error('Failed to load student data', 'Error');
@@ -266,12 +313,6 @@ export class EditStudentComponent implements OnInit {
                         pincode: lead?.pincode || '',
                         whatsappNumber: lead?.phone || '',
                         email: lead?.email || '',
-                        courses: Array.isArray(lead?.courses)
-                            ? lead.courses.map((c: any) => c?.id ?? c)
-                            : lead?.courses?.id || [],
-                        productCategory: this.getProductCategoryFromCourses(
-                            lead?.courses
-                        ),
                         code: lead?.code || '',
                         user_location: lead?.user_location || '',
                         institute_type: lead?.institute_type || '',
@@ -292,7 +333,10 @@ export class EditStudentComponent implements OnInit {
                                   : [],
                     });
 
-                    this.loadVariantsForSelectedProduct(true);
+                    this.studentItems = this.mapStudentItems(
+                        lead?.items || lead?.courses || []
+                    );
+                    this.updateLeadValueFromItems();
                     this.isLoading = false;
                 } else {
                     this.isLoading = false;
@@ -309,35 +353,12 @@ export class EditStudentComponent implements OnInit {
         if (this.studentForm.valid) {
             console.log('✅ Form Submitted:', this.studentForm.value);
 
-            const formData = new FormData();
-
-            const formValue = this.studentForm.getRawValue();
-            Object.keys(formValue).forEach((key) => {
-                const value = (formValue as any)[key];
-                if (key === 'productCategory') {
-                    return;
-                }
-                if (
-                    (key === 'courses' || key === 'contact_owner') &&
-                    Array.isArray(value)
-                ) {
-                    value.forEach((v: any) => formData.append(key, v));
-                    return;
-                }
-                formData.append(key, value);
-            });
-
-            if (this.studentImage)
-                formData.append('studentImage', this.studentImage);
-
-            if (this.idProof) formData.append('idProof', this.idProof);
-
-            if (this.certificate)
-                formData.append('certificate', this.certificate);
+            this.isSubmitting = true;
+            const payload = this.buildStudentPayload();
 
             if (this.editMode) {
                 this.studentService
-                    .updateStudent(formData, this.studentId)
+                    .updateStudent(payload, this.studentId)
                     .subscribe({
                         next: (response) => {
                             if (response && response.success) {
@@ -374,7 +395,7 @@ export class EditStudentComponent implements OnInit {
                         },
                     });
             } else {
-                this.studentService.createStudent(formData).subscribe({
+                this.studentService.createStudent(payload).subscribe({
                     next: (response) => {
                         if (response && response.success) {
                             this.router.navigate(['/student']);
@@ -457,45 +478,139 @@ export class EditStudentComponent implements OnInit {
         });
     }
 
-    onProductChange(product: string): void {
-        this.studentForm.patchValue({ productCategory: product });
-        this.loadVariantsForSelectedProduct();
+    openItemDialog(index: number | null = null): void {
+        this.editingItemIndex = index;
+        this.itemRows.clear();
+        this.itemServiceOptions = [];
+
+        if (index !== null) {
+            const item = this.studentItems[index];
+            const row = this.createItemRow(item);
+            row.patchValue({
+                product_id: item.product_id,
+                service_id: item.service_id,
+            });
+            this.itemRows.push(row);
+            this.itemServiceOptions.push([]);
+            this.loadServicesForProduct(item.product_id, 0, true);
+        } else {
+            this.addItemRow();
+        }
+
+        this.itemDialogRef = this.dialog.open(this.itemDialog, {
+            width: '1280px',
+            maxWidth: '98vw',
+        });
     }
 
-    private loadVariantsForSelectedProduct(
-        preserveSelection: boolean = false
-    ): void {
-        const selectedProduct = this.studentForm.get('productCategory')?.value;
+    closeItemDialog(): void {
+        this.itemDialogRef?.close();
+        this.editingItemIndex = null;
+    }
 
-        if (!selectedProduct) {
-            this.courses = [];
-            if (!preserveSelection) {
-                this.studentForm.patchValue({ courses: [] });
-            }
+    addItemRow(): void {
+        this.itemRows.push(this.createItemRow());
+        this.itemServiceOptions.push([]);
+    }
+
+    removeItemDialogRow(index: number): void {
+        if (this.itemRows.length <= 1) {
             return;
         }
 
-        let params = new HttpParams();
-        params = params.set('category', selectedProduct);
+        this.itemRows.removeAt(index);
+        this.itemServiceOptions.splice(index, 1);
+    }
 
-        this.courseService.getCourse(this.page, params).subscribe({
-            next: (response) => {
-                if (response && response.success) {
-                    this.courses = response.data?.services || [];
-                    if (!preserveSelection) {
-                        this.studentForm.patchValue({ courses: [] });
-                    }
-                } else {
-                    // this.toastr.error('Failed to load users', 'Failed');
-                    console.error('Failed to load courses:', response?.message);
-                    this.courses = [];
-                }
-            },
-            error: (error) => {
-                console.error('API error:', error);
-                this.courses = [];
-            },
+    onItemProductChange(productId: string, rowIndex: number): void {
+        const row = this.itemRows.at(rowIndex) as FormGroup;
+
+        row.patchValue({
+            service_id: '',
+            price: 0,
+            tax: 0,
+            total: 0,
         });
+        this.loadServicesForProduct(productId, rowIndex);
+    }
+
+    onItemServiceChange(serviceId: string, rowIndex: number): void {
+        const row = this.itemRows.at(rowIndex) as FormGroup;
+        const service = (this.itemServiceOptions[rowIndex] || []).find(
+            (item) => String(item.id) === String(serviceId)
+        );
+
+        if (!service) {
+            return;
+        }
+
+        row.patchValue({
+            price: this.parseNumber(service.price),
+            tax: this.parseNumber(service.tax),
+        });
+        this.recalculateItemTotal(rowIndex);
+    }
+
+    recalculateItemTotal(rowIndex: number): void {
+        const row = this.itemRows.at(rowIndex) as FormGroup;
+        const qty = this.parseNumber(row.get('qty')?.value);
+        const price = this.parseNumber(row.get('price')?.value);
+        const tax = this.parseNumber(row.get('tax')?.value);
+        const subtotal = qty * price;
+        const total = subtotal + (subtotal * tax) / 100;
+
+        row.patchValue({ total: Number(total.toFixed(2)) }, { emitEvent: false });
+    }
+
+    saveStudentItem(): void {
+        if (this.itemForm.invalid) {
+            this.itemForm.markAllAsTouched();
+            return;
+        }
+
+        this.itemRows.controls.forEach((_, index) =>
+            this.recalculateItemTotal(index)
+        );
+
+        const items = this.itemForm.getRawValue().items.map(
+            (value: any, index: number) => {
+                const product = this.masterProducts.find(
+                    (item) => String(item.id) === String(value.product_id)
+                );
+                const service = (this.itemServiceOptions[index] || []).find(
+                    (item) => String(item.id) === String(value.service_id)
+                );
+
+                return {
+                    product_id: String(value.product_id),
+                    service_id: String(value.service_id),
+                    qty: this.parseNumber(value.qty),
+                    price: this.parseNumber(value.price),
+                    tax: this.parseNumber(value.tax),
+                    total: this.parseNumber(value.total),
+                    product_name: product?.name || '',
+                    service_name: service?.service_name || '',
+                };
+            }
+        );
+
+        if (this.editingItemIndex !== null) {
+            const [firstItem, ...additionalItems] = items;
+            this.studentItems[this.editingItemIndex] = firstItem;
+            this.studentItems = [...this.studentItems, ...additionalItems];
+        } else {
+            this.studentItems = [...this.studentItems, ...items];
+        }
+
+        this.updateLeadValueFromItems();
+        this.closeItemDialog();
+    }
+
+    removeStudentItem(index: number): void {
+        this.studentItems = this.studentItems.filter(
+            (_, itemIndex) => itemIndex !== index
+        );
+        this.updateLeadValueFromItems();
     }
     private getCampaignList(): void {
         this.campaignService.getCampaignList(this.page).subscribe({
@@ -525,6 +640,124 @@ export class EditStudentComponent implements OnInit {
             },
         });
     }
+
+    private getMasterProducts(): void {
+        let params = new HttpParams();
+        params = params.set('status', 'true');
+
+        this.courseService.getMasterProducts(1, params).subscribe({
+            next: (response) => {
+                if (response && response.success) {
+                    this.masterProducts = response.data?.master_products || [];
+                } else {
+                    console.error('Failed to load products:', response?.message);
+                    this.masterProducts = [];
+                }
+            },
+            error: (error) => {
+                console.error('API error:', error);
+                this.masterProducts = [];
+            },
+        });
+    }
+
+    private loadServicesForProduct(
+        productId: string,
+        rowIndex: number,
+        preserveSelection: boolean = false
+    ): void {
+        if (!productId) {
+            this.itemServiceOptions[rowIndex] = [];
+            return;
+        }
+
+        let params = new HttpParams();
+        params = params.set('product_id', productId);
+        params = params.set('status', 'true');
+
+        this.courseService.getCourse(1, params).subscribe({
+            next: (response) => {
+                if (response && response.success) {
+                    this.itemServiceOptions[rowIndex] =
+                        response.data?.services || [];
+                    if (!preserveSelection) {
+                        const row = this.itemRows.at(rowIndex) as FormGroup;
+                        row.patchValue({ service_id: '' });
+                    }
+                } else {
+                    console.error('Failed to load services:', response?.message);
+                    this.itemServiceOptions[rowIndex] = [];
+                }
+            },
+            error: (error) => {
+                console.error('API error:', error);
+                this.itemServiceOptions[rowIndex] = [];
+            },
+        });
+    }
+
+    private buildStudentPayload(): any {
+        const formValue = this.studentForm.getRawValue();
+
+        return {
+            firstName: formValue.firstName || '',
+            title: formValue.title || '',
+            company_name: formValue.company_name || '',
+            designation: formValue.designation || '',
+            lead_value: this.parseNumber(formValue.lead_value),
+            phone: formValue.phone || '',
+            pincode: formValue.pincode || '',
+            whatsappNumber: formValue.whatsappNumber || '',
+            email: formValue.email || '',
+            address: formValue.address || '',
+            code: formValue.code || '',
+            user_location: formValue.user_location || '',
+            institute_type: formValue.institute_type || '',
+            customer_type: formValue.customer_type || '',
+            remarks: formValue.remarks || '',
+            contact_owner: Array.isArray(formValue.contact_owner)
+                ? formValue.contact_owner.map((id: any) => String(id))
+                : [],
+            items: this.studentItems.map((item) => ({
+                product_id: String(item.product_id),
+                service_id: String(item.service_id),
+                qty: this.parseNumber(item.qty),
+                price: this.parseNumber(item.price),
+                tax: this.parseNumber(item.tax),
+                total: this.parseNumber(item.total),
+            })),
+        };
+    }
+
+    private mapStudentItems(items: any[]): StudentItem[] {
+        return items.map((item) => ({
+            product_id: String(item?.product?.id || item?.product_id || item?.master_product?.id || ''),
+            service_id: String(item?.service?.id || item?.service_id || item?.id || ''),
+            qty: this.parseNumber(item?.qty || 1),
+            price: this.parseNumber(item?.price || item?.service?.price),
+            tax: this.parseNumber(item?.tax || item?.service?.tax),
+            total: this.parseNumber(item?.total || item?.price || item?.service?.price),
+            product_name: item?.product?.name || item?.master_product?.name || '',
+            service_name: item?.service?.service_name || item?.service_name || '',
+        }));
+    }
+
+    private updateLeadValueFromItems(): void {
+        const leadValue = this.studentItems.reduce(
+            (sum, item) => sum + this.parseNumber(item.total),
+            0
+        );
+        this.studentForm.patchValue(
+            { lead_value: leadValue },
+            { emitEvent: false }
+        );
+    }
+
+    private parseNumber(value: any): number {
+        const parsed = Number(value);
+        return Number.isFinite(parsed) ? parsed : 0;
+    }
+
     private getApiErrorMessage(
         responseOrError: any,
         fallbackMessage: string,
@@ -536,11 +769,4 @@ export class EditStudentComponent implements OnInit {
         );
     }
 
-    private getProductCategoryFromCourses(courses: any): string {
-        if (Array.isArray(courses) && courses.length > 0) {
-            return courses[0]?.category || '';
-        }
-
-        return courses?.category || '';
-    }
 }

@@ -2,12 +2,12 @@ import { Component, Inject, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser, NgIf } from '@angular/common';
 import {
     FormBuilder,
-    FormControl,
     FormGroup,
     FormsModule,
     ReactiveFormsModule,
     Validators,
 } from '@angular/forms';
+import { HttpParams } from '@angular/common/http';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatNativeDateModule } from '@angular/material/core';
@@ -20,10 +20,8 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FileUploadModule } from '@iplab/ngx-file-upload';
 import { NgxEditorModule, Editor, Toolbar } from 'ngx-editor';
 import { CustomizerSettingsService } from '../../../customizer-settings/customizer-settings.service';
-import { UsersService } from '../../../services/users.service';
 import { ToastrService } from 'ngx-toastr';
 import { CourseService } from '../../../services/course.service';
-import { PRODUCT_OPTIONS } from '../../../shared/crm-field-options';
 
 @Component({
     selector: 'app-l-create-course',
@@ -54,11 +52,11 @@ export class LCreateCourseComponent {
     courseId: string | null = null; // 👈 Store the ID here
     editMode: boolean = false;
     isSubmitting = false;
+    masterProducts: MasterProductOption[] = [];
 
     constructor(
         @Inject(PLATFORM_ID) private platformId: Object,
         public themeService: CustomizerSettingsService,
-        private usersService: UsersService,
         private toastr: ToastrService,
         private route: ActivatedRoute,
         private fb: FormBuilder,
@@ -85,7 +83,7 @@ export class LCreateCourseComponent {
             this.editor = new Editor();
         }
 
-        this.getUserList();
+        this.getMasterProducts();
 
         // ✅ Get ID from query params
         this.route.queryParams.subscribe((params) => {
@@ -111,13 +109,6 @@ export class LCreateCourseComponent {
     // File Uploader
     public multiple: boolean = false;
 
-    // Instructor Select
-    instructor = new FormControl('');
-
-    // Tags Select
-    tags = new FormControl('');
-    productOptions = PRODUCT_OPTIONS;
-
     initializeCourseForm() {
         this.courseForm = this.fb.group({
             service_name: ['', Validators.required],
@@ -126,27 +117,25 @@ export class LCreateCourseComponent {
             price: ['', Validators.required],
             tax: ['', Validators.required],
             spec: [''],
-            // start_date: ['', Validators.required],
-            // end_date: ['', Validators.required],
-            category: [''],
+            master_id: ['', Validators.required],
+            note: [''],
             status: [true, Validators.required],
-            duration: [''],
-            // instructor: ['', Validators.required],
         });
     }
 
-    private getUserList(): void {
-        this.usersService.getUsers(this.page).subscribe({
+    private getMasterProducts(): void {
+        const params = new HttpParams().set('status', 'true');
+
+        this.courseService.getMasterProducts(1, params).subscribe({
             next: (response) => {
                 if (response && response.success) {
-                    this.users = response.data?.users || [];
+                    this.masterProducts = response.data?.master_products || [];
                 } else {
-                    // this.toastr.error('Failed to load users', 'Failed');
-                    console.error('Failed to load users:', response?.message);
+                    console.error('Failed to load master products:', response?.message);
                 }
             },
             error: (error) => {
-                console.error('API error:', error);
+                console.error('Master product API error:', error);
             },
         });
     }
@@ -165,14 +154,9 @@ export class LCreateCourseComponent {
                         price: service?.price,
                         tax: service?.tax,
                         spec: service?.spec,
+                        master_id: service?.master_product?.id || '',
+                        note: service?.note,
                         status: service?.status,
-                        duration: service?.duration,
-
-                        // start_date: service.start_date,
-                        // end_date: service.end_date,
-                        category: service?.category,
-
-                        // assign_to: service.assign_to.id,
                     });
                 } else {
                     this.toastr.error(
@@ -203,13 +187,10 @@ export class LCreateCourseComponent {
         }
         this.isSubmitting = true;
 
-        const formData = new FormData();
-        Object.keys(this.courseForm.controls).forEach((key) => {
-            formData.append(key, this.courseForm.get(key)?.value);
-        });
+        const payload = this.buildServicePayload();
 
         if (this.editMode) {
-            this.courseService.updateCourse(formData, this.courseId).subscribe({
+            this.courseService.updateCourse(payload, this.courseId).subscribe({
                 next: (response) => {
                     if (response.success) {
                         this.isSubmitting = false;
@@ -240,7 +221,7 @@ export class LCreateCourseComponent {
                 },
             });
         } else {
-            this.courseService.createCourse(formData).subscribe({
+            this.courseService.createCourse(payload).subscribe({
                 next: (response) => {
                     if (response.success) {
                         this.router.navigate(['/lms-page']);
@@ -275,4 +256,25 @@ export class LCreateCourseComponent {
             });
         }
     }
+
+    private buildServicePayload() {
+        const value = this.courseForm.value;
+
+        return {
+            service_name: value.service_name || '',
+            description: value.description || '',
+            price: String(value.price ?? ''),
+            product_code: value.product_code || '',
+            tax: String(value.tax ?? ''),
+            spec: value.spec || '',
+            master_id: String(value.master_id ?? ''),
+            note: value.note || '',
+            status: value.status,
+        };
+    }
+}
+
+interface MasterProductOption {
+    id: string;
+    name: string;
 }
