@@ -1,51 +1,38 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, TemplateRef, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
-import { MatMenuModule } from '@angular/material/menu';
-import { AllCoursesComponent } from './all-courses/all-courses.component';
 import { RouterLink } from '@angular/router';
 import { MatTabsModule } from '@angular/material/tabs';
-import { PaidCoursesComponent } from './paid-courses/paid-courses.component';
-import { FreeCoursesComponent } from './free-courses/free-courses.component';
-import { TopRatedCoursesComponent } from './top-rated-courses/top-rated-courses.component';
-import { BestSellerCoursesComponent } from './best-seller-courses/best-seller-courses.component';
-import { CustomizerSettingsService } from '../../../customizer-settings/customizer-settings.service';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { HttpParams } from '@angular/common/http';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { ToastrService } from 'ngx-toastr';
 import { CourseService } from '../../../services/course.service';
-import { CLeadKanbanComponent } from '../../crm-page/c-lead-kanban/c-lead-kanban.component';
-import { NgIf } from '@angular/common';
-import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { MatIconModule } from '@angular/material/icon';
-import { RevenueGrowthComponent } from '../../crm-page/c-leads/revenue-growth/revenue-growth.component';
+import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 
 @Component({
     selector: 'app-l-courses',
     imports: [
         RouterLink,
         MatCardModule,
-        MatMenuModule,
         MatButtonModule,
         MatTabsModule,
-        AllCoursesComponent,
-        PaidCoursesComponent,
-        FreeCoursesComponent,
-        TopRatedCoursesComponent,
-        // BestSellerCoursesComponent,
-        RouterLink,
-        MatCardModule,
-
-        MatTabsModule,
-        MatIconModule,
         MatTooltipModule,
-        MatCheckboxModule,
-        NgIf,
         MatPaginatorModule,
         MatTableModule,
-        MatButtonModule,
+        CommonModule,
+        ReactiveFormsModule,
+        MatFormFieldModule,
+        MatInputModule,
+        MatSelectModule,
+        MatDialogModule,
         // CLeadKanbanComponent,
     ],
     templateUrl: './l-courses.component.html',
@@ -53,9 +40,16 @@ import { RevenueGrowthComponent } from '../../crm-page/c-leads/revenue-growth/re
 })
 export class LCoursesComponent {
     ELEMENT_DATA: PeriodicElement[] = [];
+    PRODUCT_DATA: MasterProductElement[] = [];
 
     page: number = 1;
+    productPage: number = 1;
     leads: any;
+    productForm!: FormGroup;
+    productEditMode = false;
+    productId: any = null;
+    isProductSubmitting = false;
+    productDialogRef!: MatDialogRef<any>;
 
     displayedColumns: string[] = [
         'product_code',
@@ -72,12 +66,23 @@ export class LCoursesComponent {
         'action',
     ];
     dataSource = new MatTableDataSource<PeriodicElement>(this.ELEMENT_DATA);
+    productDisplayedColumns: string[] = [
+        'name',
+        'description',
+        'status',
+        'createdAt',
+        'action',
+    ];
+    productDataSource = new MatTableDataSource<MasterProductElement>(this.PRODUCT_DATA);
     selection = new SelectionModel<PeriodicElement>(true, []);
 
-    @ViewChild(MatPaginator) paginator!: MatPaginator;
+    @ViewChild('variantPaginator') paginator!: MatPaginator;
+    @ViewChild('productPaginator') productPaginator!: MatPaginator;
+    @ViewChild('productDialog') productDialog!: TemplateRef<any>;
 
     ngAfterViewInit() {
         this.dataSource.paginator = this.paginator;
+        this.productDataSource.paginator = this.productPaginator;
     }
 
     /** Whether the number of selected elements matches the total number of rows. */
@@ -113,13 +118,130 @@ export class LCoursesComponent {
     }
 
     constructor(
-        public themeService: CustomizerSettingsService,
         private courseService: CourseService,
         private toastr: ToastrService,
+        private fb: FormBuilder,
+        private dialog: MatDialog,
     ) {}
 
     ngOnInit(): void {
+        this.initializeProductForm();
+        this.getMasterProductList();
         this.getCourseList();
+    }
+
+    initializeProductForm(): void {
+        this.productForm = this.fb.group({
+            name: ['', Validators.required],
+            description: [''],
+            status: [true, Validators.required],
+        });
+    }
+
+    applyProductFilter(event: Event): void {
+        const search = (event.target as HTMLInputElement).value.trim();
+        const params = search ? new HttpParams().set('search', search) : undefined;
+        this.getMasterProductList(params);
+    }
+
+    private getMasterProductList(params?: HttpParams): void {
+        this.courseService.getMasterProducts(this.productPage, params).subscribe({
+            next: (response) => {
+                if (response && response.success) {
+                    const products = response.data?.master_products || [];
+
+                    this.PRODUCT_DATA = products.map((product: any) => ({
+                        id: product.id,
+                        name: product.name || 'N/A',
+                        description: product.description || 'N/A',
+                        status: product.status,
+                        createdAt: product.createdAt,
+                        updatedAt: product.updatedAt,
+                    }));
+
+                    this.productDataSource.data = this.PRODUCT_DATA;
+                } else {
+                    console.error('Failed to load master products:', response?.message);
+                }
+            },
+            error: (error) => {
+                console.error('Master product API error:', error);
+            },
+        });
+    }
+
+    saveMasterProduct(): void {
+        if (this.productForm.invalid) {
+            this.productForm.markAllAsTouched();
+            return;
+        }
+
+        this.isProductSubmitting = true;
+        const payload = this.productForm.value;
+        const request$ = this.productEditMode
+            ? this.courseService.updateMasterProduct(payload, this.productId)
+            : this.courseService.createMasterProduct(payload);
+
+        request$.subscribe({
+            next: (response) => {
+                this.isProductSubmitting = false;
+
+                if (response?.success) {
+                    this.toastr.success(
+                        response.message ||
+                            `Product ${this.productEditMode ? 'updated' : 'created'} successfully`,
+                        'Success'
+                    );
+                    this.resetProductForm();
+                    this.productDialogRef?.close();
+                    this.getMasterProductList();
+                } else {
+                    this.toastr.error(response?.message || 'Failed to save product.', 'Error');
+                }
+            },
+            error: (error) => {
+                this.isProductSubmitting = false;
+                this.toastr.error(error?.error?.message || 'Something went wrong.', 'Error');
+                console.error('Master product save error:', error);
+            },
+        });
+    }
+
+    editMasterProduct(product: MasterProductElement): void {
+        this.productEditMode = true;
+        this.productId = product.id;
+        this.productForm.patchValue({
+            name: product.name,
+            description: product.description === 'N/A' ? '' : product.description,
+            status: product.status,
+        });
+        this.openProductDialog();
+    }
+
+    resetProductForm(): void {
+        this.productEditMode = false;
+        this.productId = null;
+        this.productForm.reset({
+            name: '',
+            description: '',
+            status: true,
+        });
+    }
+
+    openProductDialog(): void {
+        if (!this.productEditMode) {
+            this.resetProductForm();
+        }
+
+        this.productDialogRef = this.dialog.open(this.productDialog, {
+            width: '90vw',
+            maxWidth: '720px',
+        });
+    }
+
+    closeProductDialog(): void {
+        this.productDialogRef?.close();
+        this.resetProductForm();
     }
 
     private getCourseList(): void {
@@ -172,5 +294,15 @@ export interface PeriodicElement {
     // end_date: Date;
     category: string;
     status: any;
+    action?: any;
+}
+
+export interface MasterProductElement {
+    id?: any;
+    name: string;
+    description: string;
+    status: boolean;
+    createdAt?: string;
+    updatedAt?: string;
     action?: any;
 }

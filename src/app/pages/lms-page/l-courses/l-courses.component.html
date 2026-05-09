@@ -1,7 +1,7 @@
 <!-- Breadcrumb -->
 <div class="breadcrumb-card mb-25 d-md-flex align-items-center justify-content-between">
     <h5 class="mb-0">
-        Variants List
+        Product Master
     </h5>
     <ol class="breadcrumb list-unstyled mt-0 mb-0 pl-0">
         <li class="breadcrumb-item position-relative">
@@ -14,270 +14,230 @@
             LMS
         </li>
         <li class="breadcrumb-item position-relative">
-            Variants List
+            Product Master
         </li>
     </ol>
 </div>
 
-<!-- Products List -->
-<!-- <mat-card
-    class="daxa-card courses-card mb-25 border-radius bg-white border-none d-block"
-    [class.component-dark-theme]="themeService.isDark()"
-    [class.rtl-enabled]="themeService.isRTLEnabled()"
->
-    <mat-card-header>
-        <mat-card-title>
-            <h5 class="mb-0">
-                Products
-            </h5>
-        </mat-card-title>
-        <mat-card-subtitle>
-            <a mat-button class="add-new-btn" routerLink="/lms-page/create-course">
-                + Add New Product
-            </a>
-        </mat-card-subtitle>
-    </mat-card-header>
-    <br>
+<mat-card class="daxa-card leads-card border-radius bg-white border-none d-block">
     <mat-card-content>
         <mat-tab-group animationDuration="0ms">
-            
-            <mat-tab label="All Products">
+            <mat-tab label="Product">
+                <div class="d-md-flex align-items-center justify-content-between mt-25 mb-25">
+                    <form class="search-box position-relative mb-0">
+                        <i class="material-symbols-outlined">
+                            search
+                        </i>
+                        <input type="text" class="input-search d-block w-100 border-none outline-0"
+                            placeholder="Search product..." (keyup)="applyProductFilter($event)">
+                    </form>
+
+                    <button mat-button type="button" class="add-new-btn" (click)="openProductDialog()">
+                        + Add Product
+                    </button>
+                </div>
+
+                <div class="leads-table">
+                    <div class="table-responsive">
+                        <table mat-table [dataSource]="productDataSource">
+                            <ng-container matColumnDef="name">
+                                <th mat-header-cell *matHeaderCellDef>Product Name</th>
+                                <td mat-cell *matCellDef="let element" class="text-black">
+                                    <span class="d-block fw-medium">{{element.name}}</span>
+                                </td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="description">
+                                <th mat-header-cell *matHeaderCellDef>Description</th>
+                                <td mat-cell *matCellDef="let element">{{element.description}}</td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="status">
+                                <th mat-header-cell *matHeaderCellDef>Status</th>
+                                <td mat-cell *matCellDef="let element">
+                                    <span class="daxa-badge active d-inline-block" *ngIf="element.status">
+                                        Active
+                                    </span>
+                                    <span class="daxa-badge deactive d-inline-block" *ngIf="!element.status">
+                                        Inactive
+                                    </span>
+                                </td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="createdAt">
+                                <th mat-header-cell *matHeaderCellDef>Created At</th>
+                                <td mat-cell *matCellDef="let element">
+                                    {{element.createdAt ? (element.createdAt | date:'mediumDate') : 'N/A'}}
+                                </td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="action">
+                                <th mat-header-cell *matHeaderCellDef>Action</th>
+                                <td mat-cell *matCellDef="let element">
+                                    <div class="action-info">
+                                        <button type="button" mat-button (click)="editMasterProduct(element)"
+                                            matTooltip="Edit Product" matTooltipPosition="above">
+                                            <i class="material-symbols-outlined">
+                                                edit
+                                            </i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </ng-container>
+
+                            <tr mat-header-row *matHeaderRowDef="productDisplayedColumns"></tr>
+                            <tr mat-row *matRowDef="let row; columns: productDisplayedColumns;"></tr>
+                            <tr class="mat-row" *matNoDataRow>
+                                <td class="mat-cell" colspan="5">No products found</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <mat-paginator #productPaginator [pageSizeOptions]="[10, 20, 30]" showFirstLastButtons></mat-paginator>
+                </div>
             </mat-tab>
-            <mat-tab label="Paid">
+
+            <mat-tab label="Variants">
+                <div class="d-flex justify-content-end mb-25">
+                    <a mat-button class="add-new-btn" routerLink="/lms-page/create-course">
+                        + Add New Variant
+                    </a>
+                </div>
+
+                <div class="leads-table">
+                    <div class="table-responsive">
+                        <table mat-table [dataSource]="dataSource">
+                            <ng-container matColumnDef="service_name">
+                                <th mat-header-cell *matHeaderCellDef>Variant Name</th>
+                                <td mat-cell *matCellDef="let element" class="text-black">
+                                    <div class="info d-flex align-items-center" style="cursor: pointer;">
+                                        <span class="d-block fw-medium">
+                                            {{element.service_name}}
+                                        </span>
+                                    </div>
+                                </td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="category">
+                                <th mat-header-cell *matHeaderCellDef>Product</th>
+                                <td mat-cell *matCellDef="let element">{{element.category}}</td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="description">
+                                <th mat-header-cell *matHeaderCellDef>Description</th>
+                                <td mat-cell *matCellDef="let element">{{element.description}}</td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="price">
+                                <th mat-header-cell *matHeaderCellDef>Variant Amount</th>
+                                <td mat-cell *matCellDef="let element">{{element.price}}</td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="product_code">
+                                <th mat-header-cell *matHeaderCellDef>Variant Code</th>
+                                <td mat-cell *matCellDef="let element">{{element.product_code}}</td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="tax">
+                                <th mat-header-cell *matHeaderCellDef>Tax</th>
+                                <td mat-cell *matCellDef="let element">{{element.tax}}</td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="spec">
+                                <th mat-header-cell *matHeaderCellDef>Spec</th>
+                                <td mat-cell *matCellDef="let element">{{element.spec}}</td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="status">
+                                <th mat-header-cell *matHeaderCellDef>Status</th>
+                                <td mat-cell *matCellDef="let element">
+                                    <span class="daxa-badge active d-inline-block" *ngIf="element.status">
+                                        Active
+                                    </span>
+                                    <span class="daxa-badge deactive d-inline-block" *ngIf="!element.status">
+                                        Inactive
+                                    </span>
+                                </td>
+                            </ng-container>
+
+                            <ng-container matColumnDef="action">
+                                <th mat-header-cell *matHeaderCellDef>Action</th>
+                                <td mat-cell *matCellDef="let element">
+                                    <div class="action-info">
+                                        <a mat-button [routerLink]="'/lms-page/create-course'"
+                                            [queryParams]="{ course_id: element.id }" matTooltip="Edit Variant"
+                                            matTooltipPosition="above">
+                                            <i class="material-symbols-outlined">
+                                                edit
+                                            </i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </ng-container>
+
+                            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                            <tr class="mat-row" *matNoDataRow>
+                                <td class="mat-cell" colspan="9">No variants found</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <mat-paginator #variantPaginator [pageSizeOptions]="[10, 20, 30]" showFirstLastButtons></mat-paginator>
+                </div>
             </mat-tab>
-            <mat-tab label="Free">
-            </mat-tab>
-           
-          
         </mat-tab-group>
     </mat-card-content>
-</mat-card> -->
-
-
-<!-- courses -->
-<mat-card class="daxa-card leads-card border-radius bg-white border-none d-block"
-    [class.rtl-enabled]="themeService.isRTLEnabled()">
-    <mat-card-header>
-        <mat-card-title>
-            <!-- <form class="search-box position-relative">
-                <i class="material-symbols-outlined">
-                    search
-                </i>
-                <input type="text" class="input-search d-block w-100 border-none outline-0" placeholder="Search course..."
-                    (keyup)="applyFilter($event)" #input>
-            </form> -->
-        </mat-card-title>
-        <mat-card-subtitle>
-            <a mat-button class="add-new-btn" routerLink="/lms-page/create-course">
-                + Add New Variant
-            </a>
-        </mat-card-subtitle>
-    </mat-card-header>
-    <mat-card-content>
-        <!-- <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="end" [style.padding]="'5px 20px'" [style.margin-top]="'-20.5px'"> -->
-        <!-- <mat-tab> -->
-        <!-- <ng-template mat-tab-label>
-                    <mat-icon class="example-tab-icon">view_list</mat-icon>
-                </ng-template> -->
-        <div class="leads-table">
-            <div class="table-responsive">
-                <table mat-table [dataSource]="dataSource">
-
-                    <!-- Checkbox Column -->
-                    <ng-container matColumnDef="select">
-                        <th mat-header-cell *matHeaderCellDef>
-                            <mat-checkbox (change)="$event ? toggleAllRows() : null"
-                                [checked]="selection.hasValue() && isAllSelected()"
-                                [indeterminate]="selection.hasValue() && !isAllSelected()"
-                                [aria-label]="checkboxLabel()">
-                            </mat-checkbox>
-                        </th>
-                        <td mat-cell *matCellDef="let row">
-                            <mat-checkbox (click)="$event.stopPropagation()"
-                                (change)="$event ? selection.toggle(row) : null" [checked]="selection.isSelected(row)"
-                                [aria-label]="checkboxLabel(row)">
-                            </mat-checkbox>
-                        </td>
-                    </ng-container>
-
-                    <!-- ID Column -->
-                    <ng-container matColumnDef="service_name">
-                        <th mat-header-cell *matHeaderCellDef>
-                            Variant Name
-                        </th>
-                      
-
-                         <td mat-cell *matCellDef="let element" class="text-black">
-                            <div class="info d-flex align-items-center" style="cursor: pointer;"
-                                >
-
-                                <span class="d-block fw-medium">
-                            {{element.service_name}}
-                                </span>
-                            </div>
-                        </td>
-                    </ng-container>
-<ng-container matColumnDef="category">
-                        <th mat-header-cell *matHeaderCellDef>
-                        Product
-                        </th>
-                        <td mat-cell *matCellDef="let element">
-                            {{element.category}}
-                        </td>
-                    </ng-container>
-                    <!-- Customer Column -->
-                    <ng-container matColumnDef="description">
-                        <th mat-header-cell *matHeaderCellDef>
-                            Description
-                        </th>
-                       
-
-                          <td mat-cell *matCellDef="let element">
-                                    {{element.description}}
-                        </td>
-                    </ng-container>
-
-               
-
-
-                    <!-- Email Column -->
-                    <ng-container matColumnDef="price">
-                        <th mat-header-cell *matHeaderCellDef>
-                            Variant Amount
-                        </th>
-                        <td mat-cell *matCellDef="let element">
-                            {{element.price}}
-                        </td>
-                    </ng-container>
-
-                    <ng-container matColumnDef="product_code">
-                        <th mat-header-cell *matHeaderCellDef>
-                            Variant Code
-                        </th>
-                        <td mat-cell *matCellDef="let element">
-                            {{element.product_code}}
-                        </td>
-                    </ng-container>
-
-                    <ng-container matColumnDef="tax">
-                        <th mat-header-cell *matHeaderCellDef>
-                            Tax
-                        </th>
-                        <td mat-cell *matCellDef="let element">
-                            {{element.tax}}
-                        </td>
-                    </ng-container>
-
-                    <ng-container matColumnDef="spec">
-                        <th mat-header-cell *matHeaderCellDef>
-                            Spec
-                        </th>
-                        <td mat-cell *matCellDef="let element">
-                            {{element.spec}}
-                        </td>
-                    </ng-container>
-
-                    <!-- Phone Column -->
-                    <!-- <ng-container matColumnDef="duration">
-                        <th mat-header-cell *matHeaderCellDef>
-                            Duration
-                        </th>
-                        <td mat-cell *matCellDef="let element">
-                            {{element.duration}}
-                        </td>
-                    </ng-container> -->
-
-                    <!-- Create Date Column -->
-                    <!-- <ng-container matColumnDef="end_date">
-                        <th mat-header-cell *matHeaderCellDef>
-                            End Date
-                        </th>
-                        <td mat-cell *matCellDef="let element">
-                            {{element.end_date}}
-                        </td>
-                    </ng-container> -->
-
-                    <!-- Product Column -->
-                    
-
-
-
-
-                  
-
-                    <!-- Status Column -->
-                 <ng-container matColumnDef="status">
-                        <th mat-header-cell *matHeaderCellDef>
-                            Status
-                        </th>
-                        <td mat-cell *matCellDef="let element">
-                            <span class="daxa-badge active d-inline-block" *ngIf="element.status">
-                                Active
-                            </span>
-                            <span class="daxa-badge deactive d-inline-block" *ngIf="!element.status">
-                                Inactive
-                            </span>
-                        </td>
-                    </ng-container>
-
-                    <!-- Action Column -->
-                    <ng-container matColumnDef="action">
-                        <th mat-header-cell *matHeaderCellDef>
-                            Action
-                        </th>
-                        <td mat-cell *matCellDef="let element">
-                            <div class="action-info">
-                                <!-- <a routerLink="/crm-page/profile" mat-button matTooltip="View Lead"
-                                    matTooltipPosition="above">
-                                    <i class="material-symbols-outlined">
-                                        visibility </i>
-                                </a> -->
-
-
-                                <a mat-button [routerLink]="'/lms-page/create-course'"
-                                    [queryParams]="{ course_id: element.id }" matTooltip="Edit Variant"
-                                    matTooltipPosition="above">
-                                    <i class="material-symbols-outlined">
-                                        edit
-                                    </i>
-                                </a>
-
-
-
-
-                                <!-- <a mat-button routerLink="/task/create-task" matTooltip="Create Task"
-                                    matTooltipPosition="above">
-                                    <i class="material-symbols-outlined">
-                                        add_task </i>
-                                </a> -->
-                                <!-- <button type="button" mat-button matTooltip="Delete" matTooltipPosition="above">
-                                    <i class="material-symbols-outlined">
-                                        delete </i>
-                                </button> -->
-                            </div>
-                        </td>
-                    </ng-container>
-
-                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-
-                    <!-- Row shown when there is no matching data. -->
-                    <tr class="mat-row" *matNoDataRow>
-                        <td class="mat-cell" colspan="4">No data matching the filter </td>
-                    </tr>
-
-                </table>
-            </div>
-            <mat-paginator [pageSizeOptions]="[10, 20, 30]" showFirstLastButtons></mat-paginator>
-        </div>
-        <!-- </mat-tab> -->
-
-        <!-- <mat-tab>
-                <ng-template mat-tab-label>
-                    <mat-icon class="example-tab-icon">grid_view</mat-icon>
-                </ng-template>
-                <app-c-lead-kanban />
-            </mat-tab> -->
-        <!-- </mat-tab-group> -->
-    </mat-card-content>
 </mat-card>
+
+<ng-template #productDialog>
+    <h2 mat-dialog-title>{{ productEditMode ? 'Edit Product' : 'Add Product' }}</h2>
+
+    <form [formGroup]="productForm" (ngSubmit)="saveMasterProduct()">
+        <mat-dialog-content>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">Product Name</label>
+                        <mat-form-field>
+                            <mat-label>Enter product name</mat-label>
+                            <input matInput formControlName="name">
+                        </mat-form-field>
+                    </div>
+                </div>
+
+                <div class="col-sm-12">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">Description</label>
+                        <mat-form-field>
+                            <mat-label>Enter description</mat-label>
+                            <textarea matInput rows="4" formControlName="description"></textarea>
+                        </mat-form-field>
+                    </div>
+                </div>
+
+                <div class="col-sm-12">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">Status</label>
+                        <mat-form-field>
+                            <mat-label>Select status</mat-label>
+                            <mat-select formControlName="status">
+                                <mat-option [value]="true">Active</mat-option>
+                                <mat-option [value]="false">Inactive</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                </div>
+            </div>
+        </mat-dialog-content>
+
+        <mat-dialog-actions align="end">
+            <button mat-button type="button" (click)="closeProductDialog()">
+                Cancel
+            </button>
+            <button mat-button type="submit">
+                <span *ngIf="isProductSubmitting" class="spinner-border spinner-border-sm me-1"
+                    role="status" aria-hidden="true"></span>
+                {{ productEditMode ? 'Update Product' : 'Add Product' }}
+            </button>
+        </mat-dialog-actions>
+    </form>
+</ng-template>

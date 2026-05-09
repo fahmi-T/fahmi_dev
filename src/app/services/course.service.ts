@@ -32,4 +32,24 @@ export class CourseService {
         const url = `${this.apiUrl}/admin/service/view/${id}`;
         return this.http.get<any>(url, { params });
     }
+
+    createMasterProduct(payload: any): Observable<any> {
+        const url = `${this.apiUrl}/admin/master-product/create`;
+        return this.http.post<any>(url, payload);
+    }
+
+    updateMasterProduct(payload: any, id: any): Observable<any> {
+        const url = `${this.apiUrl}/admin/master-product/update/${id}`;
+        return this.http.patch<any>(url, payload);
+    }
+
+    getMasterProducts(page: number, params?: HttpParams): Observable<any> {
+        const url = `${this.apiUrl}/admin/master-product/list/${page}`;
+        return this.http.get<any>(url, { params });
+    }
+
+    getMasterProductById(id: number, params?: HttpParams): Observable<any> {
+        const url = `${this.apiUrl}/admin/master-product/view/${id}`;
+        return this.http.get<any>(url, { params });
+    }
 }
