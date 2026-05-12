@@ -1,0 +1,59 @@
+.add-sales-card {
+    padding: 10px 0;
+}
+
+.filters-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(160px, 1fr));
+    gap: 12px;
+}
+
+.sales-customer-grid {
+    grid-template-columns: minmax(240px, 420px);
+    margin-bottom: 20px;
+}
+
+.primary-action-btn,
+.secondary-action-btn,
+.danger-action-btn {
+    min-width: 86px;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: none;
+}
+
+.primary-action-btn {
+    background-color: #0f4db8;
+    color: #fff;
+}
+
+.secondary-action-btn {
+    background-color: #f3f4f6;
+    color: #1f2937;
+}
+
+.danger-action-btn {
+    background-color: #dc2626;
+    color: #fff;
+}
+
+.row-action-buttons {
+    gap: 12px;
+}
+
+.primary-action-btn:disabled,
+.secondary-action-btn:disabled,
+.danger-action-btn:disabled {
+    background-color: #d1d5db;
+    color: #6b7280;
+}
+
+@media (max-width: 768px) {
+    .filters-grid,
+    .sales-customer-grid {
+        grid-template-columns: 1fr;
+    }
+}

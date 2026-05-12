@@ -143,10 +143,10 @@
                         </span>
                     </a> -->
 
-                    <span class="sub-title text-body" *ngIf="user_type == 'ADMIN' || users?.user_type == 'ADMIN'">
+                    <span class="sub-title text-body">
                         Report
                     </span>
-                    <a *ngIf="user_type == 'ADMIN' || users?.user_type == 'ADMIN'" routerLink="/reports" class="sidebar-menu-link" routerLinkActive="active"
+                    <a  routerLink="/reports" class="sidebar-menu-link" routerLinkActive="active"
                         [routerLinkActiveOptions]="{exact: true}" (click)="closeSidebarOnMobile()">
                         <i class="material-symbols-outlined">
                             auto_stories

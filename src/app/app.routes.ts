@@ -77,6 +77,7 @@ import { AddSchoolComponent } from './apps/school/edit-school/edit-student.compo
 import { LinkError } from './apps/student/error/not-found.component';
 import { ComingSoonPageComponent } from './pages/success/coming-soon-page.component';
 import { ReportsComponent } from './pages/reports/reports.component';
+import { AddSalesComponent } from './pages/reports/add-sales/add-sales.component';
 
 // import { HdReportsComponent } from './pages/hd-reports/hd-reports.component';
 
@@ -89,6 +90,7 @@ export const routes: Routes = [
 
     
     { path: 'crm', component: CrmComponent, canActivate: [AuthGuard] },
+    { path: 'reports/add-sales', component: AddSalesComponent, canActivate: [AuthGuard] },
     { path: 'reports', component: ReportsComponent, canActivate: [AuthGuard] },
     // {path: 'report', component: HdReportsComponent},
     // {path: 'team-report', component: ProjectManagementComponent},

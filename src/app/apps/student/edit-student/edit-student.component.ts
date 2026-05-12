@@ -118,6 +118,7 @@ export class EditStudentComponent implements OnInit {
     users: any;
     page: number = 1;
     user_type: any;
+    currentUserId: any;
     itemForm!: FormGroup;
     masterProducts: any[] = [];
     itemServiceOptions: any[][] = [];
@@ -153,8 +154,10 @@ export class EditStudentComponent implements OnInit {
 
         if (isBrowser) {
             this.user_type = localStorage.getItem('user_type');
+            this.currentUserId = this.getStoredProfileId();
             this.getCampaignList();
             this.getUserList();
+            this.getCurrentUserProfile();
             this.getMasterProducts();
             this.editor = new Editor();
         }
@@ -273,6 +276,7 @@ export class EditStudentComponent implements OnInit {
                                 ? [student.contact_owner]
                                 : [],
                     });
+                    this.applyCurrentUserOwnerIfNeeded();
 
                     // Set editor content
                     this.editorContent = student.notes || '';
@@ -332,6 +336,7 @@ export class EditStudentComponent implements OnInit {
                                   ? [lead.contact_owner || lead.assign_to]
                                   : [],
                     });
+                    this.applyCurrentUserOwnerIfNeeded();
 
                     this.studentItems = this.mapStudentItems(
                         lead?.items || lead?.courses || []
@@ -350,6 +355,8 @@ export class EditStudentComponent implements OnInit {
     }
 
     onSubmit(): void {
+        this.applyCurrentUserOwnerIfNeeded();
+
         if (this.studentForm.valid) {
             console.log('✅ Form Submitted:', this.studentForm.value);
 
@@ -639,6 +646,59 @@ export class EditStudentComponent implements OnInit {
                 console.error('API error:', error);
             },
         });
+    }
+
+    get canSelectContactOwner(): boolean {
+        const type = this.getCurrentUserType();
+        return type === 'ADMIN' || type === 'TEAM_LEAD';
+    }
+
+    private getCurrentUserType(): string {
+        return String(this.user_type || '').trim().toUpperCase();
+    }
+
+    private getCurrentUserProfile(): void {
+        this.usersService.getProfile().subscribe({
+            next: (response) => {
+                if (response?.success) {
+                    this.currentUserId = response.data?.id || this.currentUserId;
+                    this.user_type = response.data?.user_type || this.user_type;
+                    if (this.currentUserId) {
+                        localStorage.setItem('user_id', String(this.currentUserId));
+                    }
+                    this.applyCurrentUserOwnerIfNeeded();
+                }
+            },
+            error: (error) => {
+                console.error('Failed to load current user profile:', error);
+            },
+        });
+    }
+
+    private applyCurrentUserOwnerIfNeeded(): void {
+        if (this.getCurrentUserType() !== 'USER' || !this.currentUserId) {
+            return;
+        }
+
+        this.studentForm?.patchValue(
+            { contact_owner: [this.currentUserId] },
+            { emitEvent: false },
+        );
+    }
+
+    private getStoredProfileId(): any {
+        try {
+            const profile = JSON.parse(localStorage.getItem('profile') || 'null');
+            return (
+                localStorage.getItem('user_id') ||
+                localStorage.getItem('admin_id') ||
+                profile?.id ||
+                profile?.user?.id ||
+                null
+            );
+        } catch {
+            return localStorage.getItem('user_id') || localStorage.getItem('admin_id');
+        }
     }
 
     private getMasterProducts(): void {

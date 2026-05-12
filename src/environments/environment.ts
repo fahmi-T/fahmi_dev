@@ -4,6 +4,7 @@ export const environment = {
     //Backend url
     apiBaseUrl: 'http://localhost:9000',
 
-        // apiBaseUrl: 'https://tecza.itdeck.online',
+    //Production url
+    // apiBaseUrl: 'https://tecza.itdeck.online',
 
 };

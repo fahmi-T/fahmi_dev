@@ -14,6 +14,30 @@
 
 <mat-card class="daxa-card report-card mb-25 border-radius bg-white border-none d-block">
     <mat-card-content>
+        <div class="report-tabs mb-25">
+           
+            <button
+                mat-button
+                type="button"
+                [class.active]="activeTab === 'sales'"
+                routerLink="/reports"
+                (click)="setActiveTab('sales')"
+            >
+                Sales
+            </button>
+            <button
+                *ngIf="user_type !== 'USER'"
+                mat-button
+                type="button"
+                [class.active]="activeTab === 'incentives'"
+                routerLink="/reports"
+                [queryParams]="{ tab: 'incentives' }"
+                (click)="setActiveTab('incentives')"
+            >
+                Incentives
+            </button>
+        </div>
+
         <!-- <div class="filters-card">
             <div class="filters-title">Filters</div>
             <div class="filters-grid">
@@ -132,8 +156,9 @@
             </table>
         </div> -->
 
-        <div class="report-title mt-20">Incentives</div>
-        <div class="filters-grid mt-20">
+        <ng-container *ngIf="activeTab === 'incentives'">
+            <div class="report-title mt-20">Incentives</div>
+            <div class="filters-grid mt-20">
             <mat-form-field appearance="outline">
                 <mat-label>Search Incentive</mat-label>
                 <input matInput [(ngModel)]="incentiveSearch" (keyup)="onIncentiveSearch()"
@@ -179,8 +204,8 @@
                     Clear
                 </button>
             </div>
-        </div>
-        <div class="report-table mt-20">
+            </div>
+            <div class="report-table mt-20">
             <table>
                 <thead>
                     <tr>
@@ -208,6 +233,216 @@
                     </tr>
                 </tbody>
             </table>
-        </div>
+            </div>
+        </ng-container>
+
+        <ng-container *ngIf="activeTab === 'sales'">
+            <div class="sales-header mt-20">
+                <div class="report-title mb-0">Sales</div>
+                <button mat-flat-button color="primary" class="sales-action-btn" type="button" (click)="openAddSalesPage()">
+                    Add Sales
+                </button>
+            </div>
+
+            <div class="filters-grid mt-20">
+                <mat-form-field appearance="outline">
+                    <mat-label>Customer</mat-label>
+                    <mat-select [(ngModel)]="selectedCustomerId" (selectionChange)="onCustomerChange()">
+                        <mat-option class="select-search-option" disabled>
+                            <div (click)="$event.stopPropagation()" (keydown)="$event.stopPropagation()">
+                                <mat-form-field appearance="outline" class="w-100 select-search-field">
+                                    <input
+                                        [ngModelOptions]="{standalone: true}"
+                                        matInput
+                                        [(ngModel)]="customerSearch"
+                                        (keyup)="searchCustomers()"
+                                        placeholder="Search customer..."
+                                    />
+                                </mat-form-field>
+                            </div>
+                        </mat-option>
+                        <mat-option value="">All</mat-option>
+                        <mat-option *ngFor="let customer of customers" [value]="customer.id">
+                            {{ customer.firstName || customer.customer_name || customer.company_name || customer.name || 'N/A' }}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+
+            <div class="all-projects-table mt-20">
+                <div class="table-responsive">
+                    <table mat-table [dataSource]="salesDataSource">
+                        <ng-container matColumnDef="invoice_no">
+                            <th mat-header-cell *matHeaderCellDef>Invoice No</th>
+                            <td mat-cell *matCellDef="let element">{{ element.invoice_no }}</td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="customer_name">
+                            <th mat-header-cell *matHeaderCellDef>Customer</th>
+                            <td mat-cell *matCellDef="let element">{{ element.customer_name }}</td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="item_count">
+                            <th mat-header-cell *matHeaderCellDef>Items</th>
+                            <td mat-cell *matCellDef="let element">{{ element.item_count }}</td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="grand_total">
+                            <th mat-header-cell *matHeaderCellDef>Grand Total</th>
+                            <td mat-cell *matCellDef="let element">{{ element.grand_total }}</td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="created_at">
+                            <th mat-header-cell *matHeaderCellDef>Created At</th>
+                            <td mat-cell *matCellDef="let element">{{ element.created_at | date:'medium' }}</td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="action">
+                            <th mat-header-cell *matHeaderCellDef>Action</th>
+                            <td mat-cell *matCellDef="let element">
+                                <div class="sales-row-actions">
+                                    <button
+                                        *ngIf="user_type !== 'USER'"
+                                        mat-flat-button
+                                        color="primary"
+                                        type="button"
+                                        class="incentive-action-btn"
+                                        (click)="openCreateIncentiveDialog(element)"
+                                    >
+                                        Incentive
+                                    </button>
+                                    <a mat-button matTooltip="Edit Sale" matTooltipPosition="above" (click)="editSale(element)">
+                                        <i class="material-symbols-outlined">edit</i>
+                                    </a>
+                                </div>
+                            </td>
+                        </ng-container>
+
+                        <tr mat-header-row *matHeaderRowDef="salesDisplayedColumns"></tr>
+                        <tr mat-row *matRowDef="let row; columns: salesDisplayedColumns;"></tr>
+                        <tr class="mat-row" *matNoDataRow>
+                            <td class="mat-cell" colspan="6">No sales found</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <mat-paginator [length]="salesTotalRecords" [pageSize]="20" showFirstLastButtons></mat-paginator>
+            </div>
+        </ng-container>
+
     </mat-card-content>
 </mat-card>
+
+<ng-template #incentiveDialog>
+    <h2 mat-dialog-title>Create Incentive</h2>
+    <div mat-dialog-content>
+        <form [formGroup]="incentiveForm">
+            <div class="incentive-summary">
+                <div>
+                    <span class="summary-label">Invoice</span>
+                    <span class="summary-value">{{ selectedIncentiveInvoice?.invoice_no }}</span>
+                </div>
+                <div>
+                    <span class="summary-label">Customer</span>
+                    <span class="summary-value">{{ selectedIncentiveInvoice?.customer_name }}</span>
+                </div>
+            </div>
+
+            <div class="incentive-amount-grid">
+                <mat-form-field appearance="outline" class="total-amount-field">
+                    <mat-label>Total Amount</mat-label>
+                    <input type="number" matInput formControlName="total_amount" readonly />
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="total-amount-field">
+                    <mat-label>Incentive %</mat-label>
+                    <input
+                        type="number"
+                        min="0"
+                        max="100"
+                        matInput
+                        formControlName="incentive_percentage"
+                        (input)="onOverallIncentivePercentageChange()"
+                    />
+                    <mat-error *ngIf="incentiveForm.get('incentive_percentage')?.hasError('required')">
+                        Incentive percentage is required
+                    </mat-error>
+                    <mat-error *ngIf="incentiveForm.get('incentive_percentage')?.hasError('min') || incentiveForm.get('incentive_percentage')?.hasError('max')">
+                        Enter a value from 0 to 100
+                    </mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="total-amount-field">
+                    <mat-label>Incentive Amount</mat-label>
+                    <input type="number" matInput formControlName="incentive_amount" readonly />
+                </mat-form-field>
+            </div>
+
+            <div *ngIf="isLoadingIncentiveUsers" class="text-body mb-15">
+                Loading assigned users...
+            </div>
+
+            <div formArrayName="items" *ngIf="!isLoadingIncentiveUsers && incentiveItems.controls.length; else noUsersBlock">
+                <div
+                    class="incentive-user-row"
+                    *ngFor="let item of incentiveItems.controls; let i = index"
+                    [formGroupName]="i"
+                >
+                    <mat-form-field appearance="outline">
+                        <mat-label>User</mat-label>
+                        <input matInput formControlName="user_name" readonly />
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Incentive %</mat-label>
+                        <input
+                            type="number"
+                            min="0"
+                            max="100"
+                            matInput
+                            formControlName="percentage"
+                            (input)="onIncentivePercentageChange(i)"
+                        />
+                        <mat-error *ngIf="item.get('percentage')?.hasError('required')">
+                            Incentive percentage is required
+                        </mat-error>
+                        <mat-error *ngIf="item.get('percentage')?.hasError('min') || item.get('percentage')?.hasError('max')">
+                            Enter a value from 0 to 100
+                        </mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline">
+                        <mat-label>Incentive Amount</mat-label>
+                        <input type="number" min="0" matInput formControlName="incentive_amount" readonly />
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <ng-template #noUsersBlock>
+                <div class="text-body mb-15" *ngIf="!isLoadingIncentiveUsers">
+                    No assigned users found for this customer.
+                </div>
+            </ng-template>
+
+            <div class="percentage-total" [class.invalid]="hasInvalidIncentivePercentageTotal()">
+                Total incentive percentage: {{ getTotalIncentivePercentage() }}%
+            </div>
+        </form>
+    </div>
+    <div mat-dialog-actions class="confirm-actions">
+        <button mat-flat-button color="warn" type="button" class="confirm-btn" (click)="closeIncentiveDialog()">
+            Cancel
+        </button>
+        <button
+            mat-flat-button
+            color="primary"
+            type="button"
+            class="confirm-btn"
+            [disabled]="isLoadingIncentiveUsers || incentiveForm.invalid || !incentiveItems.controls.length || hasInvalidIncentivePercentageTotal() || isSubmittingIncentive"
+            (click)="submitIncentive()"
+        >
+            <span *ngIf="isSubmittingIncentive" class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+            Submit
+        </button>
+    </div>
+</ng-template>

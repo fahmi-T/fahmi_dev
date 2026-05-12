@@ -1,0 +1,199 @@
+<!-- Breadcrumb -->
+<div class="breadcrumb-card mb-25 d-md-flex align-items-center justify-content-between">
+    <h5 class="mb-0">{{ invoiceEditId ? 'Update Sales' : 'Add Sales' }}</h5>
+    <ol class="breadcrumb list-unstyled mt-0 mb-0 pl-0">
+        <li class="breadcrumb-item position-relative">
+            <a routerLink="/" class="d-inline-block position-relative">
+                <i class="ri-home-8-line"></i>
+                Dashboard
+            </a>
+        </li>
+        <li class="breadcrumb-item position-relative">
+            <a routerLink="/reports">Reports</a>
+        </li>
+        <li class="breadcrumb-item position-relative">{{ invoiceEditId ? 'Update Sales' : 'Add Sales' }}</li>
+    </ol>
+</div>
+
+<mat-card class="daxa-card add-sales-card mb-25 border-radius bg-white border-none d-block">
+    <mat-card-header>
+        <mat-card-title>
+            <h5 class="mb-0">{{ invoiceEditId ? 'Update Sales' : 'Add Sales' }}</h5>
+        </mat-card-title>
+        <mat-card-subtitle>
+            <button mat-flat-button type="button" class="secondary-action-btn" routerLink="/reports">
+                Back
+            </button>
+        </mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+        <form [formGroup]="invoiceForm" (ngSubmit)="onSubmitSale()">
+            <div class="filters-grid sales-customer-grid">
+                <mat-form-field appearance="outline">
+                    <mat-label>Customer</mat-label>
+                    <mat-select
+                        required
+                        [(ngModel)]="selectedCustomerId"
+                        [ngModelOptions]="{standalone: true}"
+                        (selectionChange)="onCustomerChange()"
+                        #customerModel="ngModel"
+                    >
+                        <mat-option class="select-search-option" disabled>
+                            <div (click)="$event.stopPropagation()" (keydown)="$event.stopPropagation()">
+                                <mat-form-field appearance="outline" class="w-100 select-search-field">
+                                    <input
+                                        [ngModelOptions]="{standalone: true}"
+                                        matInput
+                                        [(ngModel)]="customerSearch"
+                                        (keyup)="searchCustomers()"
+                                        placeholder="Search customer..."
+                                    />
+                                </mat-form-field>
+                            </div>
+                        </mat-option>
+                        <mat-option *ngFor="let customer of customers" [value]="customer.id">
+                            {{ customer.firstName || customer.customer_name || customer.company_name || customer.name || 'N/A' }}
+                        </mat-option>
+                    </mat-select>
+                    <mat-error *ngIf="customerModel.invalid && (customerModel.touched || isSubmitAttempted)">
+                        Customer is required
+                    </mat-error>
+                </mat-form-field>
+            </div>
+
+            <div formArrayName="items">
+                <div
+                    class="row align-items-end border rounded p-3 mb-25"
+                    *ngFor="let item of items.controls; let i = index"
+                    [formGroupName]="i"
+                >
+                    <div class="col-md-2">
+                        <div class="mb-25">
+                            <label class="main-label d-block lh-1 text-black mb-15">Product</label>
+                            <mat-form-field>
+                                <mat-label>Select product</mat-label>
+                                <mat-select formControlName="product_id" (selectionChange)="onProductChange(i)">
+                                    <mat-option *ngFor="let product of masterProducts" [value]="product.id">
+                                        {{ product.name }}
+                                    </mat-option>
+                                </mat-select>
+                                <mat-error *ngIf="item.get('product_id')?.hasError('required') && item.get('product_id')?.touched">
+                                    Product is required
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="mb-25">
+                            <label class="main-label d-block lh-1 text-black mb-15">Variant</label>
+                            <mat-form-field>
+                                <mat-label>Select variant</mat-label>
+                                <mat-select formControlName="service_id" (selectionChange)="onServiceChange(i)">
+                                    <mat-option *ngFor="let course of variantOptionsByItemIndex[i] || []" [value]="course.id">
+                                        {{ course.service_name }} ({{ course.price }})
+                                    </mat-option>
+                                </mat-select>
+                                <mat-error *ngIf="item.get('service_id')?.hasError('required') && item.get('service_id')?.touched">
+                                    Variant is required
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="mb-25">
+                            <label class="main-label d-block lh-1 text-black mb-15">Qty</label>
+                            <mat-form-field>
+                                <mat-label>Enter qty</mat-label>
+                                <input type="number" min="1" matInput formControlName="qty" (input)="onItemValueChange(i)" />
+                                <mat-error *ngIf="item.get('qty')?.hasError('required') && item.get('qty')?.touched">
+                                    Qty is required
+                                </mat-error>
+                                <mat-error *ngIf="item.get('qty')?.hasError('min') && item.get('qty')?.touched">
+                                    Qty must be at least 1
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="mb-25">
+                            <label class="main-label d-block lh-1 text-black mb-15">Price</label>
+                            <mat-form-field>
+                                <mat-label>Enter price</mat-label>
+                                <input type="number" min="0" matInput formControlName="price" (input)="onItemValueChange(i)" />
+                                <mat-error *ngIf="item.get('price')?.hasError('required') && item.get('price')?.touched">
+                                    Price is required
+                                </mat-error>
+                                <mat-error *ngIf="item.get('price')?.hasError('min') && item.get('price')?.touched">
+                                    Price cannot be negative
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="mb-25">
+                            <label class="main-label d-block lh-1 text-black mb-15">Tax</label>
+                            <mat-form-field>
+                                <mat-label>Tax</mat-label>
+                                <input type="number" min="0" matInput formControlName="tax" readonly />
+                                <mat-error *ngIf="item.get('tax')?.hasError('required') && item.get('tax')?.touched">
+                                    Tax is required
+                                </mat-error>
+                                <mat-error *ngIf="item.get('tax')?.hasError('min') && item.get('tax')?.touched">
+                                    Tax cannot be negative
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="mb-25">
+                            <label class="main-label d-block lh-1 text-black mb-15">Total</label>
+                            <mat-form-field>
+                                <mat-label>Total</mat-label>
+                                <input type="number" min="0" matInput formControlName="total" readonly />
+                                <mat-error *ngIf="item.get('total')?.hasError('required') && item.get('total')?.touched">
+                                    Total is required
+                                </mat-error>
+                                <mat-error *ngIf="item.get('total')?.hasError('min') && item.get('total')?.touched">
+                                    Total cannot be negative
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="mb-25 d-flex row-action-buttons">
+                            <button mat-flat-button type="button" class="danger-action-btn" (click)="removeInvoiceItem(i)" [disabled]="items.length === 1">
+                                Remove
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-25">
+                <button mat-flat-button type="button" class="primary-action-btn" (click)="addInvoiceItem()">Add Row</button>
+            </div>
+
+            <div class="row mb-25">
+                <div class="col-md-6 text-md-end">
+                    <div class="fw-medium text-black">Grand Total: {{ getGrandTotal() }}</div>
+                </div>
+            </div>
+
+            <div class="btn-box d-flex gap-2">
+                <button mat-flat-button type="submit" class="primary-action-btn" [disabled]="isSubmittingSale">
+                    <span *ngIf="isSubmittingSale" class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+                    {{ invoiceEditId ? 'Update Sales' : 'Create Invoice' }}
+                </button>
+                <button mat-flat-button type="button" class="secondary-action-btn" routerLink="/reports">
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </mat-card-content>
+</mat-card>

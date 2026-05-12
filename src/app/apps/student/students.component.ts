@@ -263,14 +263,8 @@ export class StudentsComponent {
                     this.link = response?.data?.latestLink?.link || '';
 
                     this.ELEMENT_DATA = students.map((u: any) => {
-                        const coursesValue = Array.isArray(u?.courses)
-                            ? u.courses.map((c: any) => c?.service_name || c)
-                            : u?.courses?.service_name || u?.courses || '';
-
-                        const coursesDisplay = Array.isArray(coursesValue)
-                            ? coursesValue.join(', ')
-                            : coursesValue || 'N/A';
-
+                        const interestedVariants =
+                            this.getInterestedVariants(u);
                         const ownerValue = Array.isArray(u?.contact_owner)
                             ? u.contact_owner.map(
                                   (owner: any) =>
@@ -288,21 +282,23 @@ export class StudentsComponent {
                             : ownerValue || 'N/A';
 
                         return {
-                        id: u.id,
-                        // studentID: u.unique_id || 'N/A',
-                        name: u.firstName || 'N/A',
-                        email: u.email || 'N/A',
-                        location: u.user_location || 'N/A',
-                        lead_source: u.lead_source || 'N/A',
-                        phone: u.phone 
-    ? (u.code === 'OTHER' ? u.phone : `${u.code} ${u.phone}`)
-    : '-',
-                        courses: coursesValue,
-                        courses_display: coursesDisplay,
-                        contact_owner: ownerDisplay,
-                        createdDate: u.created_date || '-',
-                        status: u.status,
-                        action: '', // we will handle icons directly in template
+                            id: u.id,
+                            // studentID: u.unique_id || 'N/A',
+                            name: u.firstName || 'N/A',
+                            email: u.email || 'N/A',
+                            location: u.user_location || 'N/A',
+                            lead_source: u.lead_source || 'N/A',
+                            phone: u.phone
+                                ? u.code === 'OTHER'
+                                    ? u.phone
+                                    : `${u.code} ${u.phone}`
+                                : '-',
+                            courses: interestedVariants,
+                            courses_display: interestedVariants,
+                            contact_owner: ownerDisplay,
+                            createdDate: this.getCreatedDate(u),
+                            status: u.status,
+                            action: '', // we will handle icons directly in template
                         };
                     });
 
@@ -322,6 +318,39 @@ export class StudentsComponent {
                 console.error('API error:', error);
             },
         });
+    }
+
+    private getInterestedVariants(student: any): string {
+        const itemVariants = Array.isArray(student?.items)
+            ? student.items
+                  .map(
+                      (item: any) =>
+                          item?.service?.service_name || item?.service_name,
+                  )
+                  .filter(Boolean)
+            : [];
+
+        if (itemVariants.length) {
+            return itemVariants.join(', ');
+        }
+
+        const courseVariants = Array.isArray(student?.courses)
+            ? student.courses
+                  .map((course: any) => course?.service_name || course)
+                  .filter(Boolean)
+            : student?.courses?.service_name || student?.courses
+              ? [student?.courses?.service_name || student?.courses]
+              : [];
+
+        return courseVariants.length ? courseVariants.join(', ') : 'N/A';
+    }
+
+    private getCreatedDate(student: any): string {
+        const createdDate = student?.created_date || student?.createdAt;
+
+        return createdDate
+            ? formatDate(createdDate, 'mediumDate', 'en-US')
+            : 'N/A';
     }
 
     private buildStudentParams(baseParams?: HttpParams): HttpParams {

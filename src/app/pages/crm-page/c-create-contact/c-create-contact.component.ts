@@ -66,6 +66,7 @@ export class CCreateContactComponent {
     page: number = 1;
     user_type: any;
     users: any;
+    currentUserId: any;
     school: any;
     productOptions = PRODUCT_OPTIONS;
     titleOptions = TITLE_OPTIONS;
@@ -101,9 +102,11 @@ export class CCreateContactComponent {
 
         if (isBrowser) {
             this.user_type = localStorage.getItem('user_type');
+            this.currentUserId = this.getStoredProfileId();
             console.log('user_type', this.user_type);
 
             this.getUserList();
+            this.getCurrentUserProfile();
             this.getCampaignList();
         }
         // this.getSchoolList();
@@ -154,6 +157,8 @@ export class CCreateContactComponent {
         // Object.keys(this.contactForm.controls).forEach((key) => {
         //     console.log(key, this.contactForm.get(key)?.value);
         // });
+        this.applyCurrentUserOwnerIfNeeded();
+
         if (this.contactForm.invalid) {
             console.log('********contact form not vlaid*******');
 
@@ -294,6 +299,7 @@ export class CCreateContactComponent {
                         // campaign_id: contact?.campaign?.id || contact?.campaign_id || null,
 
                     });
+                    this.applyCurrentUserOwnerIfNeeded();
 
                     this.loadVariantsForSelectedProduct(true);
                 } else {
@@ -365,6 +371,60 @@ export class CCreateContactComponent {
             },
         });
     }
+
+    get canSelectContactOwner(): boolean {
+        const type = this.getCurrentUserType();
+        return type === 'ADMIN' || type === 'TEAM_LEAD';
+    }
+
+    private getCurrentUserType(): string {
+        return String(this.user_type || '').trim().toUpperCase();
+    }
+
+    private getCurrentUserProfile(): void {
+        this.usersService.getProfile().subscribe({
+            next: (response) => {
+                if (response?.success) {
+                    this.currentUserId = response.data?.id || this.currentUserId;
+                    this.user_type = response.data?.user_type || this.user_type;
+                    if (this.currentUserId) {
+                        localStorage.setItem('user_id', String(this.currentUserId));
+                    }
+                    this.applyCurrentUserOwnerIfNeeded();
+                }
+            },
+            error: (error) => {
+                console.error('Failed to load current user profile:', error);
+            },
+        });
+    }
+
+    private applyCurrentUserOwnerIfNeeded(): void {
+        if (this.getCurrentUserType() !== 'USER' || !this.currentUserId) {
+            return;
+        }
+
+        this.contactForm?.patchValue(
+            { contact_owner: [this.currentUserId] },
+            { emitEvent: false },
+        );
+    }
+
+    private getStoredProfileId(): any {
+        try {
+            const profile = JSON.parse(localStorage.getItem('profile') || 'null');
+            return (
+                localStorage.getItem('user_id') ||
+                localStorage.getItem('admin_id') ||
+                profile?.id ||
+                profile?.user?.id ||
+                null
+            );
+        } catch {
+            return localStorage.getItem('user_id') || localStorage.getItem('admin_id');
+        }
+    }
+
     private getCampaignList(): void {
         let params = new HttpParams();
         this.campaignService.getCampaignList(this.page, params).subscribe({

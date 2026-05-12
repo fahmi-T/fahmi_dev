@@ -72,6 +72,9 @@ export class SignInComponent {
                             'user_type',
                             response.data.user_type
                         );
+                        if (response.data?.id) {
+                            localStorage.setItem('user_id', String(response.data.id));
+                        }
 
                         console.log('response', response);
                         this.router.navigate(['crm']);

@@ -1,19 +1,38 @@
-import { Component, OnInit } from '@angular/core';
+import {
+    AfterViewInit,
+    Component,
+    Injector,
+    OnInit,
+    TemplateRef,
+    ViewChild,
+} from '@angular/core';
 import { CommonModule, formatDate } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
-import { RouterLink } from '@angular/router';
-import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import {
+    FormArray,
+    FormBuilder,
+    FormGroup,
+    FormsModule,
+    ReactiveFormsModule,
+    Validators,
+} from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatButtonModule } from '@angular/material/button';
-import { CampaignService } from '../../services/campaign.service';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { HttpParams } from '@angular/common/http';
-import { LeadSourceSelectComponent } from '../../shared/lead-source-select/lead-source-select.component';
 import { IncentiveService } from '../../services/incentive.service';
 import { UsersService } from '../../services/users.service';
+import { InvoiceService } from '../../services/invoice.service';
+import { StudentService } from '../../services/student.services';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
     selector: 'app-reports',
@@ -23,18 +42,22 @@ import { UsersService } from '../../services/users.service';
         MatCardModule,
         RouterLink,
         FormsModule,
+        ReactiveFormsModule,
         MatFormFieldModule,
         MatInputModule,
         MatSelectModule,
         MatDatepickerModule,
         MatNativeDateModule,
         MatButtonModule,
-        LeadSourceSelectComponent,
+        MatTableModule,
+        MatPaginatorModule,
+        MatTooltipModule,
+        MatDialogModule,
     ],
     templateUrl: './reports.component.html',
     styleUrls: ['./reports.component.scss'],
 })
-export class ReportsComponent implements OnInit {
+export class ReportsComponent implements OnInit, AfterViewInit {
     filters = {
         from_date: null as Date | null,
         to_date: null as Date | null,
@@ -43,9 +66,6 @@ export class ReportsComponent implements OnInit {
         sales_person: '',
     };
 
-    campaigns: any[] = [];
-    campaignSearch = '';
-    campaignPage = 1;
     salesPeople = ['Reyaz', 'Aditi', 'Nikhil', 'Farah'];
 
     fromDate = '2026-03-01';
@@ -98,41 +118,76 @@ export class ReportsComponent implements OnInit {
     incentiveFromDate: Date | null = null;
     incentiveToDate: Date | null = null;
     users: any[] = [];
+    user_type: any;
 
-    constructor(
-        private campaignService: CampaignService,
-        private incentiveService: IncentiveService,
-        private usersService: UsersService,
-    ) {}
+    activeTab: 'incentives' | 'sales' = 'sales';
+    selectedCustomerId = '';
+    customers: any[] = [];
+    customerSearch = '';
+    salesPage = 1;
+    salesPageSize = 20;
+    salesTotalRecords = 0;
+    salesRows: SalesRow[] = [];
+    selectedIncentiveInvoice: SalesRow | null = null;
+    incentiveForm!: FormGroup;
+    isSubmittingIncentive = false;
+    assignedIncentiveUsers: any[] = [];
+    isLoadingIncentiveUsers = false;
+    salesDisplayedColumns: string[] = [
+        'invoice_no',
+        'customer_name',
+        'item_count',
+        'grand_total',
+        'created_at',
+        'action',
+    ];
+    salesDataSource = new MatTableDataSource<SalesRow>([]);
+
+    @ViewChild(MatPaginator) salesPaginator!: MatPaginator;
+    @ViewChild('incentiveDialog') incentiveDialog!: TemplateRef<any>;
+
+    private incentiveService!: IncentiveService;
+    private usersService!: UsersService;
+    private invoiceService!: InvoiceService;
+    private studentService!: StudentService;
+    private router!: Router;
+    private route!: ActivatedRoute;
+    private fb!: FormBuilder;
+    private dialog!: MatDialog;
+    private toastr!: ToastrService;
+    private incentiveDialogRef?: MatDialogRef<any>;
+
+    constructor(private injector: Injector) {}
 
     ngOnInit(): void {
-        this.getCampaigns();
+        this.incentiveService = this.injector.get(IncentiveService);
+        this.usersService = this.injector.get(UsersService);
+        this.invoiceService = this.injector.get(InvoiceService);
+        this.studentService = this.injector.get(StudentService);
+        this.router = this.injector.get(Router);
+        this.route = this.injector.get(ActivatedRoute);
+        this.fb = this.injector.get(FormBuilder);
+        this.dialog = this.injector.get(MatDialog);
+        this.toastr = this.injector.get(ToastrService);
+        this.user_type =
+            typeof localStorage !== 'undefined'
+                ? localStorage.getItem('user_type')
+                : null;
+
+        this.initializeIncentiveForm();
+        this.syncReportsRoute();
         this.getUsers();
         this.getIncentives();
+        this.getCustomers();
+        this.getSalesList();
     }
 
-    getCampaigns(search?: string): void {
-        let params = new HttpParams();
-        if (search) {
-            params = params.set('search', search);
-        }
-
-        this.campaignService.getCampaignList(this.campaignPage, params).subscribe({
-            next: (response) => {
-                if (response && response.success) {
-                    this.campaigns = response.data?.campaigns || [];
-                } else {
-                    this.campaigns = [];
-                }
-            },
-            error: () => {
-                this.campaigns = [];
-            },
+    ngAfterViewInit(): void {
+        this.salesPaginator?.page.subscribe((event) => {
+            this.salesPage = event.pageIndex + 1;
+            this.salesPageSize = event.pageSize;
+            this.getSalesList();
         });
-    }
-
-    searchCampaigns(): void {
-        this.getCampaigns(this.campaignSearch);
     }
 
     getIncentives(): void {
@@ -228,7 +283,359 @@ export class ReportsComponent implements OnInit {
         this.getIncentives();
     }
 
+    setActiveTab(tab: 'incentives' | 'sales'): void {
+        this.activeTab = tab;
+    }
+
+    openAddSalesPage(): void {
+        this.router.navigate(['/reports/add-sales']);
+    }
+
+    searchCustomers(): void {
+        this.getCustomers(this.customerSearch);
+    }
+
+    onCustomerChange(): void {
+        this.salesPage = 1;
+        this.getSalesList();
+    }
+
+    editSale(invoice: SalesRow): void {
+        this.router.navigate(['/reports/add-sales'], { state: { sale: invoice } });
+    }
+
+    get incentiveItems(): FormArray {
+        return this.incentiveForm.get('items') as FormArray;
+    }
+
+    openCreateIncentiveDialog(invoice: SalesRow): void {
+        this.selectedIncentiveInvoice = invoice;
+        this.assignedIncentiveUsers = [];
+        this.isLoadingIncentiveUsers = true;
+        this.resetIncentiveForm(invoice, []);
+        this.incentiveDialogRef = this.dialog.open(this.incentiveDialog, {
+            width: '960px',
+            maxWidth: '95vw',
+        });
+        this.loadAssignedIncentiveUsers(invoice);
+    }
+
+    closeIncentiveDialog(): void {
+        this.incentiveDialogRef?.close();
+        this.selectedIncentiveInvoice = null;
+        this.assignedIncentiveUsers = [];
+        this.isLoadingIncentiveUsers = false;
+    }
+
+    onIncentivePercentageChange(index: number): void {
+        const totalAmount = Number(
+            this.incentiveForm.get('incentive_amount')?.value || 0,
+        );
+        const itemGroup = this.incentiveItems.at(index) as FormGroup;
+        const percentage = Number(itemGroup.get('percentage')?.value || 0);
+        const incentiveAmount = (totalAmount * percentage) / 100;
+
+        itemGroup.patchValue(
+            { incentive_amount: Number(incentiveAmount.toFixed(2)) },
+            { emitEvent: false },
+        );
+    }
+
+    onOverallIncentivePercentageChange(): void {
+        const totalAmount = Number(this.incentiveForm.get('total_amount')?.value || 0);
+        const incentivePercentage = Number(
+            this.incentiveForm.get('incentive_percentage')?.value || 0,
+        );
+        const incentiveAmount = Number(
+            ((totalAmount * incentivePercentage) / 100).toFixed(2),
+        );
+
+        this.incentiveForm.patchValue(
+            { incentive_amount: incentiveAmount },
+            { emitEvent: false },
+        );
+
+        this.incentiveItems.controls.forEach((_, index) => {
+            this.onIncentivePercentageChange(index);
+        });
+    }
+
+    getTotalIncentivePercentage(): number {
+        return this.incentiveItems
+            .getRawValue()
+            .reduce((sum: number, item: any) => sum + Number(item.percentage || 0), 0);
+    }
+
+    hasInvalidIncentivePercentageTotal(): boolean {
+        return this.getTotalIncentivePercentage() > 100;
+    }
+
+    submitIncentive(): void {
+        if (this.incentiveForm.invalid || this.hasInvalidIncentivePercentageTotal()) {
+            this.incentiveForm.markAllAsTouched();
+            this.toastr?.error(
+                this.hasInvalidIncentivePercentageTotal()
+                    ? 'Total incentive percentage cannot be more than 100%.'
+                    : 'Please fill all required incentive fields.',
+                'Validation Error',
+            );
+            return;
+        }
+
+        const payload = {
+            customer_id: Number(this.selectedIncentiveInvoice?.customer_id || 0),
+            total_amount: Number(this.incentiveForm.get('incentive_amount')?.value || 0),
+            items: this.incentiveItems.getRawValue().map((item: any) => ({
+                user_id: Number(item.user_id),
+                percentage: Number(item.percentage || 0),
+                incentive_amount: Number(item.incentive_amount || 0),
+            })),
+        };
+
+        this.isSubmittingIncentive = true;
+        this.incentiveService.createIncentive(payload).subscribe({
+            next: (response) => {
+                if (response?.success) {
+                    this.toastr.success(
+                        response?.message || 'Incentive created successfully',
+                        'Success',
+                    );
+                    this.closeIncentiveDialog();
+                    this.getIncentives();
+                } else {
+                    this.toastr.error(response?.message || 'Failed to create incentive', 'Error');
+                }
+                this.isSubmittingIncentive = false;
+            },
+            error: (error) => {
+                this.isSubmittingIncentive = false;
+                this.toastr.error(error?.error?.message || 'Something went wrong.', 'Error');
+                console.error('Incentive API error:', error);
+            },
+        });
+    }
+
     private formatDateParam(date: Date): string {
         return formatDate(date, 'yyyy-MM-dd', 'en-US');
     }
+
+    private initializeIncentiveForm(): void {
+        this.incentiveForm = this.fb.group({
+            total_amount: [0, [Validators.required, Validators.min(0)]],
+            incentive_percentage: [
+                0,
+                [Validators.required, Validators.min(0), Validators.max(100)],
+            ],
+            incentive_amount: [0, [Validators.required, Validators.min(0)]],
+            items: this.fb.array([]),
+        });
+    }
+
+    private resetIncentiveForm(invoice: SalesRow, assignedUsers: any[] = []): void {
+        const items = assignedUsers.map((user: any) =>
+            this.fb.group({
+                user_id: [user?.id || '', Validators.required],
+                user_name: [user?.name || user?.user_name || 'N/A'],
+                percentage: [
+                    0,
+                    [Validators.required, Validators.min(0), Validators.max(100)],
+                ],
+                incentive_amount: [0, [Validators.required, Validators.min(0)]],
+            }),
+        );
+
+        this.incentiveForm = this.fb.group({
+            total_amount: [
+                Number(invoice?.grand_total || 0),
+                [Validators.required, Validators.min(0)],
+            ],
+            incentive_percentage: [
+                0,
+                [Validators.required, Validators.min(0), Validators.max(100)],
+            ],
+            incentive_amount: [0, [Validators.required, Validators.min(0)]],
+            items: this.fb.array(items),
+        });
+    }
+
+    private loadAssignedIncentiveUsers(invoice: SalesRow): void {
+        const customerId = Number(invoice?.customer_id || 0);
+        if (!customerId) {
+            this.assignedIncentiveUsers = [];
+            this.isLoadingIncentiveUsers = false;
+            this.resetIncentiveForm(invoice, []);
+            return;
+        }
+
+        this.studentService.getStudentById(customerId).subscribe({
+            next: (response) => {
+                const customer =
+                    response?.customer || response?.data?.customer || response?.data || {};
+                this.assignedIncentiveUsers = this.extractAssignedOwners(customer);
+                this.resetIncentiveForm(invoice, this.assignedIncentiveUsers);
+                this.isLoadingIncentiveUsers = false;
+            },
+            error: () => {
+                this.assignedIncentiveUsers = [];
+                this.resetIncentiveForm(invoice, []);
+                this.isLoadingIncentiveUsers = false;
+                this.toastr.error('Failed to load assigned users for this customer.', 'Error');
+            },
+        });
+    }
+
+    private extractAssignedOwners(customerData: any): any[] {
+        const owners = customerData?.contact_owner || customerData?.assign_to;
+        if (Array.isArray(owners)) {
+            return owners;
+        }
+        if (owners) {
+            return [owners];
+        }
+        return [];
+    }
+
+    private syncReportsRoute(): void {
+        this.route.queryParams.subscribe((params) => {
+            this.activeTab = params['tab'] === 'incentives' ? 'incentives' : 'sales';
+        });
+    }
+
+    private getCustomers(search?: string): void {
+        let params = new HttpParams();
+        if (search) {
+            params = params.set('search', search);
+        }
+
+        this.studentService.getStudent(1, params).subscribe({
+            next: (response) => {
+                this.customers = response?.success ? response.data?.customer || [] : [];
+            },
+            error: () => {
+                this.customers = [];
+            },
+        });
+    }
+
+    private getSalesList(): void {
+        const params = this.invoiceService.buildListParams({
+            customer_id: this.selectedCustomerId,
+        });
+
+        this.invoiceService.getInvoiceList(this.salesPage, params).subscribe({
+            next: (response) => {
+                if (response?.success) {
+                    this.salesRows = this.mapSalesRows(response.data?.invoices || []);
+                    this.salesTotalRecords =
+                        response.data?.total || response.data?.count || this.salesRows.length;
+                    this.salesDataSource.data = this.salesRows;
+                } else {
+                    this.salesRows = [];
+                    this.salesDataSource.data = [];
+                    this.salesTotalRecords = 0;
+                }
+            },
+            error: () => {
+                this.salesRows = [];
+                this.salesDataSource.data = [];
+                this.salesTotalRecords = 0;
+            },
+        });
+    }
+
+    private mapSalesRows(invoices: any[]): SalesRow[] {
+        return invoices.map((invoice: any) => {
+            const customer = invoice?.admin || invoice?.customer || {};
+            const customerName =
+                customer?.firstName ||
+                customer?.customer_name ||
+                customer?.company_name ||
+                customer?.name ||
+                customer?.user_name ||
+                'N/A';
+            const mappedItems = Array.isArray(invoice?.items)
+                ? invoice.items.map((item: any) => ({
+                      id: item.id,
+                      service_id: item?.service?.id || item?.service_id,
+                          product_id:
+                              item?.service?.master_product?.id ||
+                              item?.service?.product?.id ||
+                              item?.product?.id ||
+                              item?.master_product?.id ||
+                              item?.product_id ||
+                              '',
+                      product_name:
+                          item?.product?.name ||
+                          item?.master_product?.name ||
+                          item?.service?.master_product?.name ||
+                          'N/A',
+                      productCategory: item?.service?.category || item?.category || '',
+                      service_name: item?.service?.service_name || 'N/A',
+                      qty: Number(item.qty || 0),
+                      price: Number(item.price || 0),
+                      tax: Number(item.tax || 0),
+                      tax_rate: Number(item?.service?.tax || 0),
+                      total: Number(item.total || 0),
+                  }))
+                : [];
+
+            return {
+                id: invoice.id,
+                customer_id: customer?.id || invoice?.admin_id || '',
+                customer_name: customerName,
+                invoice_no: invoice.invoice_no || 'N/A',
+                grand_total: Number(invoice.grand_total || 0),
+                created_at: invoice.createdAt,
+                item_count: mappedItems.length,
+                service_name: mappedItems[0]?.service_name || 'N/A',
+                qty: mappedItems.reduce(
+                    (sum: number, item: SalesItemRow) => sum + item.qty,
+                    0,
+                ),
+                price: mappedItems.reduce(
+                    (sum: number, item: SalesItemRow) => sum + item.price,
+                    0,
+                ),
+                tax: mappedItems.reduce(
+                    (sum: number, item: SalesItemRow) => sum + item.tax,
+                    0,
+                ),
+                item_total: mappedItems.reduce(
+                    (sum: number, item: SalesItemRow) => sum + item.total,
+                    0,
+                ),
+                items: mappedItems,
+            };
+        });
+    }
+}
+
+interface SalesItemRow {
+    id?: any;
+    service_id: any;
+    product_id?: any;
+    product_name?: string;
+    productCategory?: string;
+    service_name: string;
+    qty: number;
+    price: number;
+    tax: number;
+    tax_rate: number;
+    total: number;
+}
+
+interface SalesRow {
+    id: any;
+    customer_id: any;
+    customer_name: string;
+    invoice_no: string;
+    grand_total: number;
+    created_at: any;
+    item_count: number;
+    service_name: string;
+    qty: number;
+    price: number;
+    tax: number;
+    item_total: number;
+    items: SalesItemRow[];
 }

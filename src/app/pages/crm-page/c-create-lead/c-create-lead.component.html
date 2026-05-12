@@ -71,7 +71,7 @@
                     </div>
                 </div>
                 
-                <div class="col-md-4 col-sm-6" *ngIf="user_type == 'ADMIN' || users?.user_type == 'ADMIN'">
+                <div class="col-md-4 col-sm-6" *ngIf="canSelectContactOwner">
                     <div class="mb-25">
                         <label class="main-label d-block lh-1 text-black">
                             Assign to
@@ -510,7 +510,7 @@
                     <div class="col-md-1 col-sm-6">
                         <div class="mb-25">
                             <label class="main-label d-block lh-1 text-black">
-                                Tax
+                                Tax %
                             </label>
                             <mat-form-field>
                                 <mat-label>Tax</mat-label>
