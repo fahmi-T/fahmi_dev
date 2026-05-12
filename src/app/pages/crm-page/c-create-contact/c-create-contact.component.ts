@@ -29,10 +29,17 @@ import { CampaignService } from '../../../services/campaign.service';
 import { LeadSourceSelectComponent } from '../../../shared/lead-source-select/lead-source-select.component';
 import {
     ACTIVE_INACTIVE_OPTIONS,
+    INDIA_STATE_DISTRICT_MAP,
+    INDIA_STATE_OPTIONS,
     INSTITUTE_TYPE_OPTIONS,
     TITLE_OPTIONS,
     PRODUCT_OPTIONS,
 } from '../../../shared/crm-field-options';
+import {
+    CRM_PHONE_PATTERN,
+    optionalEmailValidator,
+    trimmedRequiredValidator,
+} from '../../../shared/crm-form-validators';
 
 @Component({
     selector: 'app-c-create-contact',
@@ -72,6 +79,8 @@ export class CCreateContactComponent {
     titleOptions = TITLE_OPTIONS;
     instituteTypeOptions = INSTITUTE_TYPE_OPTIONS;
     activeInactiveOptions = ACTIVE_INACTIVE_OPTIONS;
+    stateOptions = INDIA_STATE_OPTIONS;
+    districtOptions: { value: string; label: string }[] = [];
 
         countryCodes = Object.entries(CountryCode).map(([key, value]) => ({
     name: key.replace(/_/g, ' '), // e.g. UNITED_STATES → "UNITED STATES"
@@ -130,18 +139,23 @@ export class CCreateContactComponent {
         this.contactForm = this.fb.group({
             // contact_id: ['', Validators.required],
             // school_name: [''],
-            contact_name: [''],  // Assuming this should be required? Wait, query says phone, assigned to, lead source
+            contact_name: ['', [trimmedRequiredValidator()]],
             title: [''],
             company_name: [''],
             designation: [''],
-            email: [''],
-            phone: ['', Validators.required],
+            email: ['', [optionalEmailValidator()]],
+            phone: [
+                '',
+                [Validators.required, Validators.pattern(CRM_PHONE_PATTERN)],
+            ],
             productCategory: [''],
             courses: [[]],
             status: [''],
             lead_source: ['', Validators.required],
             contact_owner: [[], Validators.required],
-            code: [''],
+            code: ['', Validators.required],
+            district: [''],
+            state: [''],
             user_location: [''],
             institute_type: [''],
             // campaign_id: [''],
@@ -151,6 +165,18 @@ export class CCreateContactComponent {
 
     onFileSelect(event: any) {
         this.selectedFile = event.target.files[0];
+    }
+
+    onStateChange(state: string, preserveDistrict: boolean = false): void {
+        const districts = INDIA_STATE_DISTRICT_MAP[state] || [];
+        this.districtOptions = districts.map((district) => ({
+            value: district,
+            label: district,
+        }));
+
+        if (!preserveDistrict) {
+            this.contactForm.patchValue({ district: '' }, { emitEvent: false });
+        }
     }
 
     createContact(): void {
@@ -163,6 +189,7 @@ export class CCreateContactComponent {
             console.log('********contact form not vlaid*******');
 
             this.contactForm.markAllAsTouched();
+            this.toastr.error('Please fill all required fields correctly.', 'Validation Error');
             return;
         }
         this.isSubmitting = true;
@@ -294,12 +321,15 @@ export class CCreateContactComponent {
                                 ? [contact.contact_owner]
                                 : [],
                         code: contact?.code || '',
+                        district: contact?.district || '',
+                        state: contact?.state || '',
                         user_location: contact?.user_location || '',
                         institute_type: contact?.institute_type || '',
                         // campaign_id: contact?.campaign?.id || contact?.campaign_id || null,
 
                     });
                     this.applyCurrentUserOwnerIfNeeded();
+                    this.onStateChange(contact?.state || '', true);
 
                     this.loadVariantsForSelectedProduct(true);
                 } else {

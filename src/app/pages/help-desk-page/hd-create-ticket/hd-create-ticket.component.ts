@@ -61,6 +61,7 @@ import {
     TASK_INTEREST_LEVEL_OPTIONS,
     TASK_PRIORITY_OPTIONS,
 } from '../../../shared/crm-field-options';
+import { trimmedRequiredValidator } from '../../../shared/crm-form-validators';
 
 @Component({
     selector: 'app-hd-create-ticket',
@@ -210,6 +211,7 @@ export class HdCreateTicketComponent {
     taskId: string | null = null; // 👈 Store the ID here
     editMode: boolean = false;
     user_type: string | null = null;
+    currentUserId: string | null = null;
     taskPriorityOptions = TASK_PRIORITY_OPTIONS;
     activeInactiveOptions = ACTIVE_INACTIVE_OPTIONS;
     taskCommunicationTypeOptions = TASK_COMMUNICATION_TYPE_OPTIONS;
@@ -263,6 +265,8 @@ export class HdCreateTicketComponent {
     ngOnInit(): void {
         if (isPlatformBrowser(this.platformId)) {
             this.user_type = localStorage.getItem('user_type');
+            this.currentUserId = this.getStoredProfileId();
+            this.applyCurrentUserAssigneeIfNeeded();
         }
 
         //  this.getExpenceList();
@@ -311,11 +315,11 @@ export class HdCreateTicketComponent {
     private initializeForm(): void {
         this.taskForm = this.formBuilder.group({
             target_ref: [''],
-            task_title: ['', [Validators.required]],
+            task_title: ['', [trimmedRequiredValidator(), Validators.minLength(3)]],
             // activity: [[]],
             priority: ['', Validators.required],
             assigned_to: [[], Validators.required],
-            due_date: [''],
+            due_date: ['', Validators.required],
             due_time: [''],
             note: [''],
             taskImage: [''],
@@ -329,6 +333,8 @@ export class HdCreateTicketComponent {
     }
 
     onSubmit(): void {
+        this.applyCurrentUserAssigneeIfNeeded();
+
         if (this.taskForm.valid && !this.isSubmitting) {
             this.isSubmitting = true;
             this.syncTargetIds();
@@ -460,6 +466,9 @@ export class HdCreateTicketComponent {
     }
     get lead_id() {
         return this.taskForm.get('lead_id');
+    }
+    get target_ref() {
+        return this.taskForm.get('target_ref');
     }
 
     private getUserList(): void {
@@ -1451,6 +1460,36 @@ export class HdCreateTicketComponent {
         }
 
         return [];
+    }
+
+    private applyCurrentUserAssigneeIfNeeded(): void {
+        if (String(this.user_type || '').trim().toUpperCase() !== 'USER' || !this.currentUserId) {
+            return;
+        }
+
+        this.taskForm.patchValue(
+            { assigned_to: [this.currentUserId] },
+            { emitEvent: false }
+        );
+    }
+
+    private getStoredProfileId(): string | null {
+        try {
+            const profile = JSON.parse(localStorage.getItem('profile') || 'null');
+            return String(
+                localStorage.getItem('user_id') ||
+                    localStorage.getItem('admin_id') ||
+                    profile?.id ||
+                    profile?.user?.id ||
+                    ''
+            ).trim() || null;
+        } catch {
+            return (
+                localStorage.getItem('user_id') ||
+                localStorage.getItem('admin_id') ||
+                null
+            );
+        }
     }
 
     private parseTargetRef(

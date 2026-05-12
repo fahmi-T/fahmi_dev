@@ -68,6 +68,10 @@
                                 <input matInput formControlName="customer_name">
                             </mat-form-field>
                         </div>
+                        <div *ngIf="leadForm.get('customer_name')?.touched && leadForm.get('customer_name')?.invalid"
+                            class="text-danger">
+                            Customer name is required
+                        </div>
                     </div>
                 </div>
                 
@@ -87,6 +91,10 @@
                                 </mat-option>
                             </mat-select>
                         </mat-form-field>
+                        <div *ngIf="leadForm.get('assign_to')?.touched && leadForm.get('assign_to')?.invalid"
+                            class="text-danger">
+                            Assigned user is required
+                        </div>
                     </div>
                 </div>
     <div class="col-md-4 col-sm-6">
@@ -110,6 +118,18 @@
                                 <input type="text" matInput formControlName="phone">
                             </mat-form-field>
                         </div>
+                        <div *ngIf="leadForm.get('code')?.touched && leadForm.get('code')?.hasError('required')"
+                            class="text-danger">
+                            Country code is required
+                        </div>
+                        <div *ngIf="leadForm.get('phone')?.touched && leadForm.get('phone')?.errors?.['required']"
+                            class="text-danger">
+                            Phone number is required
+                        </div>
+                        <div *ngIf="leadForm.get('phone')?.touched && leadForm.get('phone')?.errors?.['pattern']"
+                            class="text-danger">
+                            Enter a valid phone number
+                        </div>
                     </div>
                 </div>
                   <div class="col-md-4 col-sm-6">
@@ -123,6 +143,10 @@
                             </mat-label>
                             <input matInput formControlName="email">
                         </mat-form-field>
+                        <div *ngIf="leadForm.get('email')?.touched && leadForm.get('email')?.errors?.['email']"
+                            class="text-danger">
+                            Enter a valid email address
+                        </div>
                     </div>
                 </div>
                <div class="col-md-4 col-sm-6">
@@ -155,6 +179,40 @@
                 <div class="col-md-4 col-sm-6">
                     <div class="mb-25">
                         <label class="main-label d-block lh-1 text-black">
+                            State
+                        </label>
+                        <mat-form-field>
+                            <mat-label>
+                                Select state
+                            </mat-label>
+                            <mat-select formControlName="state" (selectionChange)="onStateChange($event.value)">
+                                <mat-option *ngFor="let option of stateOptions" [value]="option.value">
+                                    {{ option.label }}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">
+                            District
+                        </label>
+                        <mat-form-field>
+                            <mat-label>
+                                Select district
+                            </mat-label>
+                            <mat-select formControlName="district">
+                                <mat-option *ngFor="let option of districtOptions" [value]="option.value">
+                                    {{ option.label }}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">
                             User Location
                         </label>
                         <mat-form-field>
@@ -177,9 +235,13 @@
                             </mat-label>
                             <input matInput formControlName="pincode">
                         </mat-form-field>
-                        <div *ngIf="leadForm.get('pincode')?.touched && leadForm.get('pincode')?.invalid"
+                        <div *ngIf="leadForm.get('pincode')?.touched && leadForm.get('pincode')?.errors?.['required']"
                             class="text-danger">
                             Pincode is required
+                        </div>
+                        <div *ngIf="leadForm.get('pincode')?.touched && leadForm.get('pincode')?.errors?.['pattern']"
+                            class="text-danger">
+                            Enter a valid 6-digit pincode
                         </div>
                     </div>
                 </div>
@@ -303,6 +365,10 @@
                 <div class="col-md-4 col-sm-6">
                     <div class="mb-25">
                         <app-lead-source-select formControlName="lead_source"></app-lead-source-select>
+                        <div *ngIf="leadForm.get('lead_source')?.touched && leadForm.get('lead_source')?.invalid"
+                            class="text-danger">
+                            Lead source is required
+                        </div>
                     </div>
                 </div>
                 <div class="col-md-4 col-sm-6">
@@ -320,6 +386,10 @@
                                 </mat-option>
                             </mat-select>
                         </mat-form-field>
+                        <div *ngIf="leadForm.get('status')?.touched && leadForm.get('status')?.invalid"
+                            class="text-danger">
+                            Lead status is required
+                        </div>
 
                     </div>
                 </div>
@@ -534,7 +604,7 @@
 
                     <div class="col-md-1 col-sm-12">
                         <div class="mb-25">
-                            <button mat-button type="button" (click)="removeItemDialogRow(rowIndex)"
+                            <button mat-button type="button" class="dialog-row-remove-btn" (click)="removeItemDialogRow(rowIndex)"
                                 [disabled]="itemRows.length <= 1">
                                 Remove
                             </button>
@@ -546,13 +616,13 @@
     </mat-dialog-content>
 
     <mat-dialog-actions align="end">
-        <button mat-button type="button" (click)="closeItemDialog()">
+        <button mat-button type="button" class="dialog-action-btn dialog-cancel-btn" (click)="closeItemDialog()">
             Cancel
         </button>
-        <button mat-button type="button" (click)="addItemRow()">
+        <button mat-button type="button" class="dialog-action-btn dialog-add-btn" (click)="addItemRow()">
             Add Row
         </button>
-        <button mat-button type="button" (click)="saveLeadItem()">
+        <button mat-button type="button" class="dialog-action-btn dialog-save-btn" (click)="saveLeadItem()">
             Save
         </button>
     </mat-dialog-actions>

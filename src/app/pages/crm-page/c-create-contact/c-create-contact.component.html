@@ -88,6 +88,10 @@
                                 <input matInput formControlName="contact_name">
                             </mat-form-field>
                         </div>
+                        <div *ngIf="contactForm.get('contact_name')?.touched && contactForm.get('contact_name')?.invalid"
+                            class="text-danger">
+                            Customer name is required
+                        </div>
                     </div>
                 </div>
   <div class="col-md-4 col-sm-6" *ngIf="canSelectContactOwner">
@@ -106,6 +110,10 @@
                                 </mat-option>
                             </mat-select>
                         </mat-form-field>
+                        <div *ngIf="contactForm.get('contact_owner')?.touched && contactForm.get('contact_owner')?.invalid"
+                            class="text-danger">
+                            Assigned user is required
+                        </div>
                     </div>
                 </div>
               <div class="col-md-4 col-sm-6">
@@ -129,6 +137,18 @@
                                 <input type="text" matInput formControlName="phone">
                             </mat-form-field>
                         </div>
+                        <div *ngIf="contactForm.get('code')?.touched && contactForm.get('code')?.hasError('required')"
+                            class="text-danger">
+                            Country code is required
+                        </div>
+                        <div *ngIf="contactForm.get('phone')?.touched && contactForm.get('phone')?.errors?.['required']"
+                            class="text-danger">
+                            Phone number is required
+                        </div>
+                        <div *ngIf="contactForm.get('phone')?.touched && contactForm.get('phone')?.errors?.['pattern']"
+                            class="text-danger">
+                            Enter a valid phone number
+                        </div>
                     </div>
                 </div>
 
@@ -144,6 +164,10 @@
                             </mat-label>
                             <input matInput formControlName="email">
                         </mat-form-field>
+                        <div *ngIf="contactForm.get('email')?.touched && contactForm.get('email')?.errors?.['email']"
+                            class="text-danger">
+                            Enter a valid email address
+                        </div>
                     </div>
                 </div>
                
@@ -170,6 +194,40 @@
                                 Enter designation
                             </mat-label>
                             <input matInput formControlName="designation">
+                        </mat-form-field>
+                    </div>
+                </div>
+                 <div class="col-md-4 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">
+                            State
+                        </label>
+                        <mat-form-field>
+                            <mat-label>
+                                Select state
+                            </mat-label>
+                            <mat-select formControlName="state" (selectionChange)="onStateChange($event.value)">
+                                <mat-option *ngFor="let option of stateOptions" [value]="option.value">
+                                    {{ option.label }}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                </div>
+                 <div class="col-md-4 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">
+                            District
+                        </label>
+                        <mat-form-field>
+                            <mat-label>
+                                Select district
+                            </mat-label>
+                            <mat-select formControlName="district">
+                                <mat-option *ngFor="let option of districtOptions" [value]="option.value">
+                                    {{ option.label }}
+                                </mat-option>
+                            </mat-select>
                         </mat-form-field>
                     </div>
                 </div>
@@ -276,6 +334,10 @@ Customer is                        </label>
                 <div class="col-md-4 col-sm-6">
                     <div class="mb-25">
                         <app-lead-source-select formControlName="lead_source"></app-lead-source-select>
+                        <div *ngIf="contactForm.get('lead_source')?.touched && contactForm.get('lead_source')?.invalid"
+                            class="text-danger">
+                            Lead source is required
+                        </div>
                     </div>
                 </div>
                 

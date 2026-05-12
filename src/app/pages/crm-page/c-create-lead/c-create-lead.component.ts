@@ -36,11 +36,19 @@ import { LeadsService } from '../../../services/lead.service';
 import { UsersService } from '../../../services/users.service';
 import { LeadSourceSelectComponent } from '../../../shared/lead-source-select/lead-source-select.component';
 import {
+    INDIA_STATE_DISTRICT_MAP,
+    INDIA_STATE_OPTIONS,
     INSTITUTE_TYPE_OPTIONS,
     LEAD_LOST_REASON_OPTIONS,
     LEAD_STATUS_OPTIONS,
     TITLE_OPTIONS,
 } from '../../../shared/crm-field-options';
+import {
+    CRM_PHONE_PATTERN,
+    CRM_PINCODE_PATTERN,
+    optionalEmailValidator,
+    trimmedRequiredValidator,
+} from '../../../shared/crm-form-validators';
 
 interface LeadItem {
     product_id: string;
@@ -101,9 +109,11 @@ export class CCreateLeadComponent {
     @ViewChild('itemDialog') itemDialog!: TemplateRef<any>;
 
     titleOptions = TITLE_OPTIONS;
+    stateOptions = INDIA_STATE_OPTIONS;
     instituteTypeOptions = INSTITUTE_TYPE_OPTIONS;
     leadStatusOptions = LEAD_STATUS_OPTIONS;
     leadLostReasonOptions = LEAD_LOST_REASON_OPTIONS;
+    districtOptions: { value: string; label: string }[] = [];
 
     countryCodes = Object.entries(CountryCode).map(([key, value]) => ({
         name: key.replace(/_/g, ' '),
@@ -165,22 +175,42 @@ export class CCreateLeadComponent {
         this.selectedFile = event.target.files[0];
     }
 
+    onStateChange(state: string, preserveDistrict: boolean = false): void {
+        const districts = INDIA_STATE_DISTRICT_MAP[state] || [];
+        this.districtOptions = districts.map((district) => ({
+            value: district,
+            label: district,
+        }));
+
+        if (!preserveDistrict) {
+            this.leadForm.patchValue({ district: '' }, { emitEvent: false });
+        }
+    }
+
     initializeleadForm() {
         this.leadForm = this.fb.group({
-            customer_name: ['', Validators.required],
+            customer_name: ['', [trimmedRequiredValidator()]],
             title: [''],
             company_name: [''],
             designation: [''],
-            lead_value: [''],
-            email: [''],
-            phone: ['', Validators.required],
-            pincode: ['', Validators.required],
+            lead_value: ['', [Validators.min(0)]],
+            email: ['', [optionalEmailValidator()]],
+            phone: [
+                '',
+                [Validators.required, Validators.pattern(CRM_PHONE_PATTERN)],
+            ],
+            pincode: [
+                '',
+                [Validators.required, Validators.pattern(CRM_PINCODE_PATTERN)],
+            ],
             status: ['', Validators.required],
             lost_reason: [''],
             lead_source: ['', Validators.required],
             created_date: [''],
             assign_to: [[], Validators.required],
-            code: [''],
+            code: ['', Validators.required],
+            district: [''],
+            state: [''],
             user_location: [''],
             institute_type: [''],
             remarks: [''],
@@ -237,11 +267,14 @@ export class CCreateLeadComponent {
                                 ? [contact.contact_owner]
                                 : [],
                         code: contact?.code || '',
+                        district: contact?.district || '',
+                        state: contact?.state || '',
                         user_location: contact?.user_location || '',
                         institute_type: contact?.institute_type || '',
                         remarks: contact?.remarks || '',
                     });
                     this.applyCurrentUserOwnerIfNeeded();
+                    this.onStateChange(contact?.state || '', true);
                 } else {
                     console.log('Lead not found.');
                 }
@@ -277,6 +310,8 @@ export class CCreateLeadComponent {
                         lead_source: leads?.lead_source,
                         created_date: leads?.created_date,
                         code: leads.code || '',
+                        district: leads?.district || '',
+                        state: leads?.state || '',
                         user_location: leads?.user_location || '',
                         institute_type: leads?.institute_type || '',
                         remarks: leads?.remarks || '',
@@ -291,6 +326,7 @@ export class CCreateLeadComponent {
                                 : [],
                     });
                     this.applyCurrentUserOwnerIfNeeded();
+                    this.onStateChange(leads?.state || '', true);
 
                     this.leadItems = this.mapLeadItems(leads?.items || []);
                     this.updateLeadValueFromItems();
@@ -316,6 +352,7 @@ export class CCreateLeadComponent {
 
         if (this.leadForm.invalid) {
             this.leadForm.markAllAsTouched();
+            this.toastr.error('Please fill all required fields correctly.', 'Validation Error');
             return;
         }
 
@@ -695,6 +732,8 @@ export class CCreateLeadComponent {
             email: formValue.email || '',
             phone: formValue.phone || '',
             lead_source: formValue.lead_source || '',
+            district: formValue.district || '',
+            state: formValue.state || '',
             user_location: formValue.user_location || '',
             institute_type: formValue.institute_type || '',
             pincode: formValue.pincode || '',

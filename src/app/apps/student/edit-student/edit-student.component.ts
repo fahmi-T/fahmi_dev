@@ -37,11 +37,19 @@ import { LeadsService } from '../../../services/lead.service';
 import { CampaignService } from '../../../services/campaign.service';
 import { UsersService } from '../../../services/users.service';
 import {
+    INDIA_STATE_DISTRICT_MAP,
+    INDIA_STATE_OPTIONS,
     CUSTOMER_KIND_OPTIONS,
     CUSTOMER_TYPE_OPTIONS,
     INSTITUTE_TYPE_OPTIONS,
     TITLE_OPTIONS,
 } from '../../../shared/crm-field-options';
+import {
+    CRM_PHONE_PATTERN,
+    CRM_PINCODE_PATTERN,
+    optionalEmailValidator,
+    trimmedRequiredValidator,
+} from '../../../shared/crm-form-validators';
 
 interface StudentItem {
     product_id: string;
@@ -127,9 +135,11 @@ export class EditStudentComponent implements OnInit {
     itemDialogRef?: MatDialogRef<any>;
     @ViewChild('itemDialog') itemDialog!: TemplateRef<any>;
     titleOptions = TITLE_OPTIONS;
+    stateOptions = INDIA_STATE_OPTIONS;
     instituteTypeOptions = INSTITUTE_TYPE_OPTIONS;
     customerTypeOptions = CUSTOMER_TYPE_OPTIONS;
     customerKindOptions = CUSTOMER_KIND_OPTIONS;
+    districtOptions: { value: string; label: string }[] = [];
 
     constructor(
         @Inject(PLATFORM_ID) private platformId: Object,
@@ -192,26 +202,49 @@ export class EditStudentComponent implements OnInit {
 
     private initializeForm(): void {
         this.studentForm = this.formBuilder.group({
-            firstName: ['', Validators.required],
+            firstName: ['', [trimmedRequiredValidator()]],
             // lastName: ['', Validators.required],
             title: ['', Validators.required],
             company_name: ['', Validators.required],
             designation: ['', Validators.required],
-            lead_value: ['', Validators.required],
-            phone: ['', Validators.required],
-            pincode: ['', Validators.required],
-            whatsappNumber: ['', Validators.required],
-            email: [''],
+            lead_value: ['', [Validators.required, Validators.min(0)]],
+            phone: [
+                '',
+                [Validators.required, Validators.pattern(CRM_PHONE_PATTERN)],
+            ],
+            pincode: [
+                '',
+                [Validators.required, Validators.pattern(CRM_PINCODE_PATTERN)],
+            ],
+            whatsappNumber: [
+                '',
+                [Validators.required, Validators.pattern(CRM_PHONE_PATTERN)],
+            ],
+            email: ['', [optionalEmailValidator()]],
             address: [''],
             // otherStatus: ['', Validators.required],
             code: ['', Validators.required],
-            user_location: ['', Validators.required],
+            district: [''],
+            state: [''],
+            user_location: ['', [trimmedRequiredValidator()]],
             institute_type: ['', Validators.required],
             customer_type: ['', Validators.required],
-            remarks: ['', Validators.required],
+            remarks: ['', [trimmedRequiredValidator()]],
             // campaign_id: [''],
             contact_owner: [[], Validators.required],
         });
+    }
+
+    onStateChange(state: string, preserveDistrict: boolean = false): void {
+        const districts = INDIA_STATE_DISTRICT_MAP[state] || [];
+        this.districtOptions = districts.map((district) => ({
+            value: district,
+            label: district,
+        }));
+
+        if (!preserveDistrict) {
+            this.studentForm.patchValue({ district: '' }, { emitEvent: false });
+        }
     }
 
     private initializeItemForm(): void {
@@ -261,6 +294,8 @@ export class EditStudentComponent implements OnInit {
                         address: student.address || '',
                         // otherStatus: student.otherStatus || '',
                         code: student?.code || '',
+                        district: student?.district || '',
+                        state: student?.state || '',
                         user_location: student?.user_location || '',
                         institute_type: student?.institute_type || '',
                         customer_type: student?.customer_type || '',
@@ -277,6 +312,7 @@ export class EditStudentComponent implements OnInit {
                                 : [],
                     });
                     this.applyCurrentUserOwnerIfNeeded();
+                    this.onStateChange(student?.state || '', true);
 
                     // Set editor content
                     this.editorContent = student.notes || '';
@@ -318,6 +354,8 @@ export class EditStudentComponent implements OnInit {
                         whatsappNumber: lead?.phone || '',
                         email: lead?.email || '',
                         code: lead?.code || '',
+                        district: lead?.district || '',
+                        state: lead?.state || '',
                         user_location: lead?.user_location || '',
                         institute_type: lead?.institute_type || '',
                         remarks: lead?.remarks || '',
@@ -337,6 +375,7 @@ export class EditStudentComponent implements OnInit {
                                   : [],
                     });
                     this.applyCurrentUserOwnerIfNeeded();
+                    this.onStateChange(lead?.state || '', true);
 
                     this.studentItems = this.mapStudentItems(
                         lead?.items || lead?.courses || []
@@ -441,6 +480,7 @@ export class EditStudentComponent implements OnInit {
         } else {
             console.log('❌ Invalid Form');
             this.studentForm.markAllAsTouched();
+            this.toastr.error('Please fill all required fields correctly.', 'Validation Error');
         }
     }
     onFileSelected(event: any, type: string) {
@@ -771,6 +811,8 @@ export class EditStudentComponent implements OnInit {
             email: formValue.email || '',
             address: formValue.address || '',
             code: formValue.code || '',
+            district: formValue.district || '',
+            state: formValue.state || '',
             user_location: formValue.user_location || '',
             institute_type: formValue.institute_type || '',
             customer_type: formValue.customer_type || '',

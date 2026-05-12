@@ -47,6 +47,10 @@
                             class="text-danger">
                             Name is required
                         </div>
+                        <div *ngIf="studentForm.get('title')?.touched && studentForm.get('title')?.invalid"
+                            class="text-danger">
+                            Title is required
+                        </div>
                     </div>
                 </div>
                  <div class="col-md-3 col-sm-6" *ngIf="canSelectContactOwner">
@@ -60,6 +64,10 @@
                                 </mat-option>
                             </mat-select>
                         </mat-form-field>
+                        <div *ngIf="studentForm.get('contact_owner')?.touched && studentForm.get('contact_owner')?.invalid"
+                            class="text-danger">
+                            Assigned user is required
+                        </div>
                     </div>
                 </div>
   <div class="col-md-3 col-sm-6">
@@ -81,7 +89,12 @@
                         </div>
                         <div *ngIf="studentForm.get('phone')?.touched && studentForm.get('phone')?.invalid"
                             class="text-danger">
-                            Contact Number is required
+                            <span *ngIf="studentForm.get('phone')?.errors?.['required']">Contact Number is required</span>
+                            <span *ngIf="studentForm.get('phone')?.errors?.['pattern']">Enter a valid contact number</span>
+                        </div>
+                        <div *ngIf="studentForm.get('code')?.touched && studentForm.get('code')?.hasError('required')"
+                            class="text-danger">
+                            Country code is required
                         </div>
                     </div>
                 </div>
@@ -95,7 +108,8 @@
                         </mat-form-field>
                         <div *ngIf="studentForm.get('whatsappNumber')?.touched && studentForm.get('whatsappNumber')?.invalid"
                             class="text-danger">
-                            Whatsapp Number is required
+                            <span *ngIf="studentForm.get('whatsappNumber')?.errors?.['required']">Whatsapp Number is required</span>
+                            <span *ngIf="studentForm.get('whatsappNumber')?.errors?.['pattern']">Enter a valid whatsapp number</span>
                         </div>
                     </div>
                 </div>
@@ -103,19 +117,15 @@
                 <!-- Email -->
                 <div class="col-md-3 col-sm-6">
                     <div class="mb-25">
-                        <label class="main-label d-block lh-1 text-black">Email *</label>
+                        <label class="main-label d-block lh-1 text-black">Email</label>
                         <mat-form-field>
                             <mat-label>Enter email</mat-label>
                             <input matInput formControlName="email" />
                         </mat-form-field>
-                        <!-- <div *ngIf="studentForm.get('email')?.touched && studentForm.get('email')?.errors?.['required']"
-                            class="text-danger">
-                            Email is required
-                        </div>
                         <div *ngIf="studentForm.get('email')?.touched && studentForm.get('email')?.errors?.['email']"
                             class="text-danger">
                             Enter a valid email
-                        </div> -->
+                        </div>
                     </div>
                 </div>
                   <div class="col-md-3 col-sm-6">
@@ -125,6 +135,10 @@
                             <mat-label>Enter company name</mat-label>
                             <input matInput formControlName="company_name" />
                         </mat-form-field>
+                        <div *ngIf="studentForm.get('company_name')?.touched && studentForm.get('company_name')?.invalid"
+                            class="text-danger">
+                            Company name is required
+                        </div>
                     </div>
                 </div>
                <div class="col-md-3 col-sm-6">
@@ -134,6 +148,10 @@
                             <mat-label>Enter designation</mat-label>
                             <input matInput formControlName="designation" />
                         </mat-form-field>
+                        <div *ngIf="studentForm.get('designation')?.touched && studentForm.get('designation')?.invalid"
+                            class="text-danger">
+                            Designation is required
+                        </div>
                     </div>
                 </div>
                   <!-- Address (no validation message) -->
@@ -148,11 +166,41 @@
                 </div>
                 <div class="col-md-3 col-sm-6">
                     <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">State</label>
+                        <mat-form-field>
+                            <mat-label>Select state</mat-label>
+                            <mat-select formControlName="state" (selectionChange)="onStateChange($event.value)">
+                                <mat-option *ngFor="let option of stateOptions" [value]="option.value">
+                                    {{ option.label }}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="mb-25">
+                        <label class="main-label d-block lh-1 text-black">District</label>
+                        <mat-form-field>
+                            <mat-label>Select district</mat-label>
+                            <mat-select formControlName="district">
+                                <mat-option *ngFor="let option of districtOptions" [value]="option.value">
+                                    {{ option.label }}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="mb-25">
                         <label class="main-label d-block lh-1 text-black">User Location</label>
                         <mat-form-field>
                             <mat-label>Enter user location</mat-label>
                             <input matInput formControlName="user_location" />
                         </mat-form-field>
+                        <div *ngIf="studentForm.get('user_location')?.touched && studentForm.get('user_location')?.invalid"
+                            class="text-danger">
+                            User location is required
+                        </div>
                     </div>
                 </div>
                 <div class="col-md-3 col-sm-6">
@@ -164,7 +212,8 @@
                         </mat-form-field>
                         <div *ngIf="studentForm.get('pincode')?.touched && studentForm.get('pincode')?.invalid"
                             class="text-danger">
-                            Pincode is required
+                            <span *ngIf="studentForm.get('pincode')?.errors?.['required']">Pincode is required</span>
+                            <span *ngIf="studentForm.get('pincode')?.errors?.['pattern']">Enter a valid 6-digit pincode</span>
                         </div>
                     </div>
                 </div>
@@ -251,6 +300,10 @@
                             <mat-label>Enter lead value</mat-label>
                             <input type="number" matInput formControlName="lead_value" />
                         </mat-form-field>
+                        <div *ngIf="studentForm.get('lead_value')?.touched && studentForm.get('lead_value')?.errors?.['min']"
+                            class="text-danger">
+                            Lead value cannot be negative
+                        </div>
                     </div>
                 </div>
                 <div class="col-md-3 col-sm-6">
@@ -264,6 +317,10 @@
                                 </mat-option>
                             </mat-select>
                         </mat-form-field>
+                        <div *ngIf="studentForm.get('institute_type')?.touched && studentForm.get('institute_type')?.invalid"
+                            class="text-danger">
+                            Customer type is required
+                        </div>
                     </div>
                 </div>
                 <div class="col-md-3 col-sm-6">
@@ -277,6 +334,10 @@
                                 </mat-option>
                             </mat-select>
                         </mat-form-field>
+                        <div *ngIf="studentForm.get('customer_type')?.touched && studentForm.get('customer_type')?.invalid"
+                            class="text-danger">
+                            Customer category is required
+                        </div>
                     </div>
                 </div>
                 <!-- <div class="col-md-3 col-sm-6">
@@ -360,6 +421,10 @@
                             <mat-label>Enter remarks</mat-label>
                             <textarea matInput formControlName="remarks" rows="4"></textarea>
                         </mat-form-field>
+                        <div *ngIf="studentForm.get('remarks')?.touched && studentForm.get('remarks')?.invalid"
+                            class="text-danger">
+                            Remarks are required
+                        </div>
                     </div>
                 </div>
 
@@ -524,7 +589,7 @@
 
                     <div class="col-md-1 col-sm-12">
                         <div class="mb-25">
-                            <button mat-button type="button" (click)="removeItemDialogRow(rowIndex)"
+                            <button mat-button type="button" class="dialog-row-remove-btn" (click)="removeItemDialogRow(rowIndex)"
                                 [disabled]="itemRows.length <= 1">
                                 Remove
                             </button>
@@ -536,8 +601,8 @@
     </mat-dialog-content>
 
     <mat-dialog-actions align="end">
-        <button mat-button type="button" (click)="closeItemDialog()">Cancel</button>
-        <button mat-button type="button" (click)="addItemRow()">Add Row</button>
-        <button mat-button type="button" (click)="saveStudentItem()">Save</button>
+        <button mat-button type="button" class="dialog-action-btn dialog-cancel-btn" (click)="closeItemDialog()">Cancel</button>
+        <button mat-button type="button" class="dialog-action-btn dialog-add-btn" (click)="addItemRow()">Add Row</button>
+        <button mat-button type="button" class="dialog-action-btn dialog-save-btn" (click)="saveStudentItem()">Save</button>
     </mat-dialog-actions>
 </ng-template>
