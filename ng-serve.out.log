@@ -26,3 +26,121 @@ Application bundle generation complete. [30.988 seconds]
 Watch mode enabled. Watching for file changes...
 NOTE: Raw file sizes do not reflect development server per-request transformations.
   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m4200[22m/[39m
+🟢 Header constructor
+************Header loaded*************
+🟢 Header ngAfterViewInit
+📌 Received Contact ID: null
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[35mBrowser bundles[39m    
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m      [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m       [2m | [22m  [36m4.17 MB[39m[2m | [22m
+
+
+[35mServer bundles[39m     
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m      [2m | [22m [1mRaw size[22m
+[32mchunk-XT6HOPTP.mjs[39m [2m | [22m[2m-[22m          [2m | [22m  [36m4.17 MB[39m[2m | [22m
+[32mserver.mjs[39m         [2m | [22m[2mserver[22m     [2m | [22m  [36m1.51 kB[39m[2m | [22m
+[32mmain.server.mjs[39m    [2m | [22m[2mmain.server[22m[2m | [22m[36m800 bytes[39m[2m | [22m
+
+Application bundle generation complete. [43.741 seconds]
+
+Page reload sent to client(s).
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[35mBrowser bundles[39m    
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m      [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m       [2m | [22m  [36m4.17 MB[39m[2m | [22m
+
+
+[35mServer bundles[39m     
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m      [2m | [22m [1mRaw size[22m
+[32mchunk-LH4SRR3G.mjs[39m [2m | [22m[2m-[22m          [2m | [22m  [36m4.17 MB[39m[2m | [22m
+[32mserver.mjs[39m         [2m | [22m[2mserver[22m     [2m | [22m  [36m1.51 kB[39m[2m | [22m
+[32mmain.server.mjs[39m    [2m | [22m[2mmain.server[22m[2m | [22m[36m800 bytes[39m[2m | [22m
+
+Application bundle generation complete. [32.616 seconds]
+
+Component update sent to client(s).
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[35mBrowser bundles[39m    
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m      [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m       [2m | [22m  [36m4.18 MB[39m[2m | [22m
+[32mstyles.css[39m         [2m | [22m[2mstyles[22m     [2m | [22m[36m340.68 kB[39m[2m | [22m
+
+
+[35mServer bundles[39m     
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m      [2m | [22m [1mRaw size[22m
+[32mchunk-CZXNSO5G.mjs[39m [2m | [22m[2m-[22m          [2m | [22m  [36m4.19 MB[39m[2m | [22m
+[32mserver.mjs[39m         [2m | [22m[2mserver[22m     [2m | [22m  [36m1.51 kB[39m[2m | [22m
+[32mmain.server.mjs[39m    [2m | [22m[2mmain.server[22m[2m | [22m[36m800 bytes[39m[2m | [22m
+
+Application bundle generation complete. [30.818 seconds]
+
+Page reload sent to client(s).
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[35mBrowser bundles[39m    
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m      [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m       [2m | [22m  [36m4.19 MB[39m[2m | [22m
+[32mstyles.css[39m         [2m | [22m[2mstyles[22m     [2m | [22m[36m340.80 kB[39m[2m | [22m
+
+
+[35mServer bundles[39m     
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m      [2m | [22m [1mRaw size[22m
+[32mchunk-2VJ55IUK.mjs[39m [2m | [22m[2m-[22m          [2m | [22m  [36m4.19 MB[39m[2m | [22m
+[32mserver.mjs[39m         [2m | [22m[2mserver[22m     [2m | [22m  [36m1.51 kB[39m[2m | [22m
+[32mmain.server.mjs[39m    [2m | [22m[2mmain.server[22m[2m | [22m[36m800 bytes[39m[2m | [22m
+
+Application bundle generation complete. [47.768 seconds]
+
+Page reload sent to client(s).
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[35mBrowser bundles[39m    
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m      [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m       [2m | [22m  [36m4.19 MB[39m[2m | [22m
+
+
+[35mServer bundles[39m     
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m      [2m | [22m [1mRaw size[22m
+[32mchunk-MXETKZZI.mjs[39m [2m | [22m[2m-[22m          [2m | [22m  [36m4.19 MB[39m[2m | [22m
+[32mserver.mjs[39m         [2m | [22m[2mserver[22m     [2m | [22m  [36m1.51 kB[39m[2m | [22m
+[32mmain.server.mjs[39m    [2m | [22m[2mmain.server[22m[2m | [22m[36m800 bytes[39m[2m | [22m
+
+Application bundle generation complete. [37.699 seconds]
+
+Page reload sent to client(s).
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[35mBrowser bundles[39m    
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m      [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m       [2m | [22m  [36m4.19 MB[39m[2m | [22m
+
+
+[35mServer bundles[39m     
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m      [2m | [22m [1mRaw size[22m
+[32mchunk-6SI2FK32.mjs[39m [2m | [22m[2m-[22m          [2m | [22m  [36m4.19 MB[39m[2m | [22m
+[32mserver.mjs[39m         [2m | [22m[2mserver[22m     [2m | [22m  [36m1.51 kB[39m[2m | [22m
+[32mmain.server.mjs[39m    [2m | [22m[2mmain.server[22m[2m | [22m[36m800 bytes[39m[2m | [22m
+
+Application bundle generation complete. [6.724 seconds]
+
+Page reload sent to client(s).
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[35mBrowser bundles[39m    
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m      [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m       [2m | [22m  [36m4.19 MB[39m[2m | [22m
+
+
+[35mServer bundles[39m     
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m      [2m | [22m [1mRaw size[22m
+[32mchunk-5U7OFWBK.mjs[39m [2m | [22m[2m-[22m          [2m | [22m  [36m4.19 MB[39m[2m | [22m
+[32mserver.mjs[39m         [2m | [22m[2mserver[22m     [2m | [22m  [36m1.51 kB[39m[2m | [22m
+[32mmain.server.mjs[39m    [2m | [22m[2mmain.server[22m[2m | [22m[36m800 bytes[39m[2m | [22m
+
+Application bundle generation complete. [9.650 seconds]
+
+Component update sent to client(s).

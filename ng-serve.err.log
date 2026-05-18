@@ -2,3 +2,3859 @@
 If you encounter application reload issues, you can manually reload the page to bypass HMR and/or disable this feature with the `--no-hmr` command line option.
 Please consider reporting any issues you encounter here: https://github.com/angular/angular-cli/issues
 [39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:63:8:
+[37m      63 │         [32mRouterLink[37m,
+         ╵         [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLinkActive is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:74:8:
+[37m      74 │         [32mRouterLinkActive[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterOutlet is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:75:8:
+[37m      75 │         [32mRouterOutlet[37m,
+         ╵         [32m~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: AllProjectsComponent is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:76:8:
+[37m      76 │         [32mAllProjectsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RecentActivityComponent is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:77:8:
+[37m      77 │         [32mRecentActivityComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/to-do-list/to-do-list.component.ts:20:61:
+[37m      20 │ ...nuModule, MatButtonModule, [32mRouterLink[37m, MatTableModule,  MatChec...
+         ╵                               [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of SignInComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/authentication/sign-in/sign-in.component.ts:23:8:
+[37m      23 │         [32mRouterLink[37m,
+         ╵         [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of HeaderComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/common/header/header.component.ts:176:8:
+[37m      176 │         [32mRouterLink[37m,
+          ╵         [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: StatsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:41:8:
+[37m      41 │         [32mStatsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: MostLeadsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:42:8:
+[37m      42 │         [32mMostLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: CountryStatsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:43:8:
+[37m      43 │         [32mCountryStatsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: EarningReportsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:44:8:
+[37m      44 │         [32mEarningReportsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TasksStatsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:45:8:
+[37m      45 │         [32mTasksStatsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TopCustomersComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:46:8:
+[37m      46 │         [32mTopCustomersComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RecentLeadsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:47:8:
+[37m      47 │         [32mRecentLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ToDoListComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:48:8:
+[37m      48 │         [32mToDoListComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ClientPaymentStatusComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:49:8:
+[37m      49 │         [32mClientPaymentStatusComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalLeadsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:50:8:
+[37m      50 │         [32mTotalLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SalesOverviewComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:51:8:
+[37m      51 │         [32mSalesOverviewComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NewUsersComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:55:8:
+[37m      55 │         [32mNewUsersComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ActiveUsersComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:56:8:
+[37m      56 │         [32mActiveUsersComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: LeadConversationComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:57:8:
+[37m      57 │         [32mLeadConversationComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RevenueGrowthComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:58:8:
+[37m      58 │         [32mRevenueGrowthComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalSalesComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:59:8:
+[37m      59 │         [32mTotalSalesComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: BasicRadialbarChartComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:61:8:
+[37m      61 │         [32mBasicRadialbarChartComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: MultipleRadialbarChartComponent2 is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:66:8:
+[37m      66 │         [32mMultipleRadialbarChartComponent2[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: StrockedCircularGaugeRadialbarChartComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:67:8:
+[37m      67 │         [32mStrockedCircularGaugeRadialbarChartComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: GradientRadialbarChartComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:68:8:
+[37m      68 │         [32mGradientRadialbarChartComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SemiCircularGaugeRadialbarChartComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:69:8:
+[37m      69 │         [32mSemiCircularGaugeRadialbarChartComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of RecentLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/recent-leads/recent-leads.component.ts:15:97:
+[37m      15 │ ...leModule, MatPaginatorModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/to-do-list/to-do-list.component.ts:19:77:
+[37m      19 │ ...ButtonModule, MatTableModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of TopCustomersComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/top-customers/top-customers.component.ts:12:61:
+[37m      12 │ ...nuModule, MatButtonModule, [32mRouterLink[37m, MatTableModule, MatPagin...
+         ╵                               [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/my-profile/to-do-list/to-do-list.component.ts:19:77:
+[37m      19 │ ...ButtonModule, MatTableModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NewLeadsComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:40:8:
+[37m      40 │         [32mNewLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ActiveLeadsComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:41:8:
+[37m      41 │         [32mActiveLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: LeadConversionComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:42:8:
+[37m      42 │         [32mLeadConversionComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RevenueGrowthComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:43:8:
+[37m      43 │         [32mRevenueGrowthComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: CLeadKanbanComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:52:8:
+[37m      52 │         [32mCLeadKanbanComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of InoviceComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/inovice/inovice.component.ts:19:75:
+[37m      19 │ ...ButtonModule, MatTableModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ProfileIntroComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/profile-intro/profile-intro.component.ts:10:61:
+[37m      10 │ ...orts: [MatCardModule, MatButtonModule, MatMenuModule, [32mRouterLink[37m],
+         ╵                                                          [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: WelcomeComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:24:
+[37m      16 │   imports: [RouterLink, [32mWelcomeComponent[37m, TotalProjectsComponent, ...
+         ╵                         [32m~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalProjectsComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:42:
+[37m      16 │ ...k, WelcomeComponent, [32mTotalProjectsComponent[37m, TotalOrdersCompone...
+         ╵                         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalOrdersComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:66:
+[37m      16 │ ...talProjectsComponent, [32mTotalOrdersComponent[37m, TotalRevenueCompone...
+         ╵                          [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalRevenueComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:88:
+[37m      16 │ ...otalOrdersComponent, [32mTotalRevenueComponent[37m, ProfileIntroCompone...
+         ╵                         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: OverviewComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:195:
+[37m      16 │ ...lInformationComponent, [32mOverviewComponent[37m, ToDoListComponent, Re...
+         ╵                           [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/to-do-list/to-do-list.component.ts:24:77:
+[37m      24 │ ...tonModule, MatTableModule, [32mRouterLink[37m, NgIf, NgFor, MatCheckbox...
+         ╵                               [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/to-do-list/to-do-list.component.ts:24:89:
+[37m      24 │ ..., MatTableModule, RouterLink, [32mNgIf[37m, NgFor, MatCheckboxModule, M...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgForOf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/to-do-list/to-do-list.component.ts:24:95:
+[37m      24 │ ...bleModule, RouterLink, NgIf, [32mNgFor[37m, MatCheckboxModule, MatDialo...
+         ╵                                 [32m~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TicketsOpenComponent is not used within the template of HdTicketsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/help-desk-page/hd-tickets/hd-tickets.component.ts:36:8:
+[37m      36 │         [32mTicketsOpenComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TicketsInProgressComponent is not used within the template of HdTicketsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/help-desk-page/hd-tickets/hd-tickets.component.ts:42:8:
+[37m      42 │         [32mTicketsInProgressComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TicketsResolvedComponent is not used within the template of HdTicketsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/help-desk-page/hd-tickets/hd-tickets.component.ts:43:8:
+[37m      43 │         [32mTicketsResolvedComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TicketsClosedComponent is not used within the template of HdTicketsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/help-desk-page/hd-tickets/hd-tickets.component.ts:44:8:
+[37m      44 │         [32mTicketsClosedComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgForOf is not used within the template of InvoiceDetailsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/invoices-page/invoice-details/invoice-details.component.ts:14:113:
+[37m      14 │ ...PaginatorModule, MatButtonModule, NgIf, [32mNgFor[37m, NgClass, DatePipe],
+         ╵                                            [32m~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgClass is not used within the template of InvoiceDetailsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/invoices-page/invoice-details/invoice-details.component.ts:14:120:
+[37m      14 │ ...PaginatorModule, MatButtonModule, NgIf, NgFor, [32mNgClass[37m, DatePipe],
+         ╵                                                   [32m~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/project-management/to-do-list/to-do-list.component.ts:17:77:
+[37m      17 │ ...ButtonModule, MatTableModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ComingSoonPageComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/success/coming-soon-page.component.ts:11:14:
+[37m      11 │     imports: [[32mRouterLink[37m, MatButtonModule, MatMenuModule, MatFormF...
+         ╵               [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:94:8:
+[37m      94 │ @import [32m[37m"./utilities";
+         ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:97:8:
+[37m      97 │ @import [32m[37m"./ui-kit";
+         ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:100:8:
+[37m      100 │ @import [32m[37m"./typography";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:103:8:
+[37m      103 │ @import [32m[37m"./rtl";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:106:8:
+[37m      106 │ @import [32m[37m"./dark";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:94:8:
+[37m      94 │ @import [32m[37m"./utilities";
+         ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:97:8:
+[37m      97 │ @import [32m[37m"./ui-kit";
+         ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:100:8:
+[37m      100 │ @import [32m[37m"./typography";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:103:8:
+[37m      103 │ @import [32m[37m"./rtl";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:106:8:
+[37m      106 │ @import [32m[37m"./dark";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:63:8:
+[37m      63 │         [32mRouterLink[37m,
+         ╵         [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLinkActive is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:74:8:
+[37m      74 │         [32mRouterLinkActive[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterOutlet is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:75:8:
+[37m      75 │         [32mRouterOutlet[37m,
+         ╵         [32m~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: AllProjectsComponent is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:76:8:
+[37m      76 │         [32mAllProjectsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RecentActivityComponent is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:77:8:
+[37m      77 │         [32mRecentActivityComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/to-do-list/to-do-list.component.ts:20:61:
+[37m      20 │ ...nuModule, MatButtonModule, [32mRouterLink[37m, MatTableModule,  MatChec...
+         ╵                               [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of SignInComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/authentication/sign-in/sign-in.component.ts:23:8:
+[37m      23 │         [32mRouterLink[37m,
+         ╵         [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of HeaderComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/common/header/header.component.ts:176:8:
+[37m      176 │         [32mRouterLink[37m,
+          ╵         [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: StatsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:41:8:
+[37m      41 │         [32mStatsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: MostLeadsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:42:8:
+[37m      42 │         [32mMostLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: CountryStatsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:43:8:
+[37m      43 │         [32mCountryStatsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: EarningReportsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:44:8:
+[37m      44 │         [32mEarningReportsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TasksStatsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:45:8:
+[37m      45 │         [32mTasksStatsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TopCustomersComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:46:8:
+[37m      46 │         [32mTopCustomersComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RecentLeadsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:47:8:
+[37m      47 │         [32mRecentLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ToDoListComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:48:8:
+[37m      48 │         [32mToDoListComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ClientPaymentStatusComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:49:8:
+[37m      49 │         [32mClientPaymentStatusComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalLeadsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:50:8:
+[37m      50 │         [32mTotalLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SalesOverviewComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:51:8:
+[37m      51 │         [32mSalesOverviewComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NewUsersComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:55:8:
+[37m      55 │         [32mNewUsersComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ActiveUsersComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:56:8:
+[37m      56 │         [32mActiveUsersComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: LeadConversationComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:57:8:
+[37m      57 │         [32mLeadConversationComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RevenueGrowthComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:58:8:
+[37m      58 │         [32mRevenueGrowthComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalSalesComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:59:8:
+[37m      59 │         [32mTotalSalesComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: BasicRadialbarChartComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:61:8:
+[37m      61 │         [32mBasicRadialbarChartComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: MultipleRadialbarChartComponent2 is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:66:8:
+[37m      66 │         [32mMultipleRadialbarChartComponent2[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: StrockedCircularGaugeRadialbarChartComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:67:8:
+[37m      67 │         [32mStrockedCircularGaugeRadialbarChartComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: GradientRadialbarChartComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:68:8:
+[37m      68 │         [32mGradientRadialbarChartComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SemiCircularGaugeRadialbarChartComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:69:8:
+[37m      69 │         [32mSemiCircularGaugeRadialbarChartComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of RecentLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/recent-leads/recent-leads.component.ts:15:97:
+[37m      15 │ ...leModule, MatPaginatorModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/to-do-list/to-do-list.component.ts:19:77:
+[37m      19 │ ...ButtonModule, MatTableModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of TopCustomersComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/top-customers/top-customers.component.ts:12:61:
+[37m      12 │ ...nuModule, MatButtonModule, [32mRouterLink[37m, MatTableModule, MatPagin...
+         ╵                               [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/my-profile/to-do-list/to-do-list.component.ts:19:77:
+[37m      19 │ ...ButtonModule, MatTableModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NewLeadsComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:42:8:
+[37m      42 │         [32mNewLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ActiveLeadsComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:43:8:
+[37m      43 │         [32mActiveLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: LeadConversionComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:44:8:
+[37m      44 │         [32mLeadConversionComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RevenueGrowthComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:45:8:
+[37m      45 │         [32mRevenueGrowthComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: CLeadKanbanComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:54:8:
+[37m      54 │         [32mCLeadKanbanComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of InoviceComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/inovice/inovice.component.ts:19:75:
+[37m      19 │ ...ButtonModule, MatTableModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ProfileIntroComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/profile-intro/profile-intro.component.ts:10:61:
+[37m      10 │ ...orts: [MatCardModule, MatButtonModule, MatMenuModule, [32mRouterLink[37m],
+         ╵                                                          [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: WelcomeComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:24:
+[37m      16 │   imports: [RouterLink, [32mWelcomeComponent[37m, TotalProjectsComponent, ...
+         ╵                         [32m~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalProjectsComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:42:
+[37m      16 │ ...k, WelcomeComponent, [32mTotalProjectsComponent[37m, TotalOrdersCompone...
+         ╵                         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalOrdersComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:66:
+[37m      16 │ ...talProjectsComponent, [32mTotalOrdersComponent[37m, TotalRevenueCompone...
+         ╵                          [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalRevenueComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:88:
+[37m      16 │ ...otalOrdersComponent, [32mTotalRevenueComponent[37m, ProfileIntroCompone...
+         ╵                         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: OverviewComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:195:
+[37m      16 │ ...lInformationComponent, [32mOverviewComponent[37m, ToDoListComponent, Re...
+         ╵                           [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/to-do-list/to-do-list.component.ts:24:77:
+[37m      24 │ ...tonModule, MatTableModule, [32mRouterLink[37m, NgIf, NgFor, MatCheckbox...
+         ╵                               [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/to-do-list/to-do-list.component.ts:24:89:
+[37m      24 │ ..., MatTableModule, RouterLink, [32mNgIf[37m, NgFor, MatCheckboxModule, M...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgForOf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/to-do-list/to-do-list.component.ts:24:95:
+[37m      24 │ ...bleModule, RouterLink, NgIf, [32mNgFor[37m, MatCheckboxModule, MatDialo...
+         ╵                                 [32m~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TicketsOpenComponent is not used within the template of HdTicketsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/help-desk-page/hd-tickets/hd-tickets.component.ts:36:8:
+[37m      36 │         [32mTicketsOpenComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TicketsInProgressComponent is not used within the template of HdTicketsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/help-desk-page/hd-tickets/hd-tickets.component.ts:42:8:
+[37m      42 │         [32mTicketsInProgressComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TicketsResolvedComponent is not used within the template of HdTicketsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/help-desk-page/hd-tickets/hd-tickets.component.ts:43:8:
+[37m      43 │         [32mTicketsResolvedComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TicketsClosedComponent is not used within the template of HdTicketsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/help-desk-page/hd-tickets/hd-tickets.component.ts:44:8:
+[37m      44 │         [32mTicketsClosedComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgForOf is not used within the template of InvoiceDetailsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/invoices-page/invoice-details/invoice-details.component.ts:14:113:
+[37m      14 │ ...PaginatorModule, MatButtonModule, NgIf, [32mNgFor[37m, NgClass, DatePipe],
+         ╵                                            [32m~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgClass is not used within the template of InvoiceDetailsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/invoices-page/invoice-details/invoice-details.component.ts:14:120:
+[37m      14 │ ...PaginatorModule, MatButtonModule, NgIf, NgFor, [32mNgClass[37m, DatePipe],
+         ╵                                                   [32m~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/project-management/to-do-list/to-do-list.component.ts:17:77:
+[37m      17 │ ...ButtonModule, MatTableModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ComingSoonPageComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/success/coming-soon-page.component.ts:11:14:
+[37m      11 │     imports: [[32mRouterLink[37m, MatButtonModule, MatMenuModule, MatFormF...
+         ╵               [32m~~~~~~~~~~[0m
+
+[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:94:8:
+[37m      94 │ @import [32m[37m"./utilities";
+         ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:97:8:
+[37m      97 │ @import [32m[37m"./ui-kit";
+         ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:100:8:
+[37m      100 │ @import [32m[37m"./typography";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:103:8:
+[37m      103 │ @import [32m[37m"./rtl";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:106:8:
+[37m      106 │ @import [32m[37m"./dark";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:63:8:
+[37m      63 │         [32mRouterLink[37m,
+         ╵         [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLinkActive is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:74:8:
+[37m      74 │         [32mRouterLinkActive[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterOutlet is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:75:8:
+[37m      75 │         [32mRouterOutlet[37m,
+         ╵         [32m~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: AllProjectsComponent is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:76:8:
+[37m      76 │         [32mAllProjectsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RecentActivityComponent is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:77:8:
+[37m      77 │         [32mRecentActivityComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/to-do-list/to-do-list.component.ts:20:61:
+[37m      20 │ ...nuModule, MatButtonModule, [32mRouterLink[37m, MatTableModule,  MatChec...
+         ╵                               [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of SignInComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/authentication/sign-in/sign-in.component.ts:23:8:
+[37m      23 │         [32mRouterLink[37m,
+         ╵         [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of HeaderComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/common/header/header.component.ts:176:8:
+[37m      176 │         [32mRouterLink[37m,
+          ╵         [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: StatsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:41:8:
+[37m      41 │         [32mStatsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: MostLeadsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:42:8:
+[37m      42 │         [32mMostLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: CountryStatsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:43:8:
+[37m      43 │         [32mCountryStatsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: EarningReportsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:44:8:
+[37m      44 │         [32mEarningReportsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TasksStatsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:45:8:
+[37m      45 │         [32mTasksStatsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TopCustomersComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:46:8:
+[37m      46 │         [32mTopCustomersComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RecentLeadsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:47:8:
+[37m      47 │         [32mRecentLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ToDoListComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:48:8:
+[37m      48 │         [32mToDoListComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ClientPaymentStatusComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:49:8:
+[37m      49 │         [32mClientPaymentStatusComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalLeadsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:50:8:
+[37m      50 │         [32mTotalLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SalesOverviewComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:51:8:
+[37m      51 │         [32mSalesOverviewComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NewUsersComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:55:8:
+[37m      55 │         [32mNewUsersComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ActiveUsersComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:56:8:
+[37m      56 │         [32mActiveUsersComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: LeadConversationComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:57:8:
+[37m      57 │         [32mLeadConversationComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RevenueGrowthComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:58:8:
+[37m      58 │         [32mRevenueGrowthComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalSalesComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:59:8:
+[37m      59 │         [32mTotalSalesComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: BasicRadialbarChartComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:61:8:
+[37m      61 │         [32mBasicRadialbarChartComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: MultipleRadialbarChartComponent2 is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:66:8:
+[37m      66 │         [32mMultipleRadialbarChartComponent2[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: StrockedCircularGaugeRadialbarChartComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:67:8:
+[37m      67 │         [32mStrockedCircularGaugeRadialbarChartComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: GradientRadialbarChartComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:68:8:
+[37m      68 │         [32mGradientRadialbarChartComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SemiCircularGaugeRadialbarChartComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:69:8:
+[37m      69 │         [32mSemiCircularGaugeRadialbarChartComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of RecentLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/recent-leads/recent-leads.component.ts:15:97:
+[37m      15 │ ...leModule, MatPaginatorModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/to-do-list/to-do-list.component.ts:19:77:
+[37m      19 │ ...ButtonModule, MatTableModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of TopCustomersComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/top-customers/top-customers.component.ts:12:61:
+[37m      12 │ ...nuModule, MatButtonModule, [32mRouterLink[37m, MatTableModule, MatPagin...
+         ╵                               [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/my-profile/to-do-list/to-do-list.component.ts:19:77:
+[37m      19 │ ...ButtonModule, MatTableModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NewLeadsComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:42:8:
+[37m      42 │         [32mNewLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ActiveLeadsComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:43:8:
+[37m      43 │         [32mActiveLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: LeadConversionComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:44:8:
+[37m      44 │         [32mLeadConversionComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RevenueGrowthComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:45:8:
+[37m      45 │         [32mRevenueGrowthComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: CLeadKanbanComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:54:8:
+[37m      54 │         [32mCLeadKanbanComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of InoviceComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/inovice/inovice.component.ts:19:75:
+[37m      19 │ ...ButtonModule, MatTableModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ProfileIntroComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/profile-intro/profile-intro.component.ts:10:61:
+[37m      10 │ ...orts: [MatCardModule, MatButtonModule, MatMenuModule, [32mRouterLink[37m],
+         ╵                                                          [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: WelcomeComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:24:
+[37m      16 │   imports: [RouterLink, [32mWelcomeComponent[37m, TotalProjectsComponent, ...
+         ╵                         [32m~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalProjectsComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:42:
+[37m      16 │ ...k, WelcomeComponent, [32mTotalProjectsComponent[37m, TotalOrdersCompone...
+         ╵                         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalOrdersComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:66:
+[37m      16 │ ...talProjectsComponent, [32mTotalOrdersComponent[37m, TotalRevenueCompone...
+         ╵                          [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalRevenueComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:88:
+[37m      16 │ ...otalOrdersComponent, [32mTotalRevenueComponent[37m, ProfileIntroCompone...
+         ╵                         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: OverviewComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:195:
+[37m      16 │ ...lInformationComponent, [32mOverviewComponent[37m, ToDoListComponent, Re...
+         ╵                           [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/to-do-list/to-do-list.component.ts:24:77:
+[37m      24 │ ...tonModule, MatTableModule, [32mRouterLink[37m, NgIf, NgFor, MatCheckbox...
+         ╵                               [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/to-do-list/to-do-list.component.ts:24:89:
+[37m      24 │ ..., MatTableModule, RouterLink, [32mNgIf[37m, NgFor, MatCheckboxModule, M...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgForOf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/to-do-list/to-do-list.component.ts:24:95:
+[37m      24 │ ...bleModule, RouterLink, NgIf, [32mNgFor[37m, MatCheckboxModule, MatDialo...
+         ╵                                 [32m~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TicketsOpenComponent is not used within the template of HdTicketsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/help-desk-page/hd-tickets/hd-tickets.component.ts:36:8:
+[37m      36 │         [32mTicketsOpenComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TicketsInProgressComponent is not used within the template of HdTicketsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/help-desk-page/hd-tickets/hd-tickets.component.ts:42:8:
+[37m      42 │         [32mTicketsInProgressComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TicketsResolvedComponent is not used within the template of HdTicketsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/help-desk-page/hd-tickets/hd-tickets.component.ts:43:8:
+[37m      43 │         [32mTicketsResolvedComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TicketsClosedComponent is not used within the template of HdTicketsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/help-desk-page/hd-tickets/hd-tickets.component.ts:44:8:
+[37m      44 │         [32mTicketsClosedComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgForOf is not used within the template of InvoiceDetailsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/invoices-page/invoice-details/invoice-details.component.ts:14:113:
+[37m      14 │ ...PaginatorModule, MatButtonModule, NgIf, [32mNgFor[37m, NgClass, DatePipe],
+         ╵                                            [32m~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgClass is not used within the template of InvoiceDetailsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/invoices-page/invoice-details/invoice-details.component.ts:14:120:
+[37m      14 │ ...PaginatorModule, MatButtonModule, NgIf, NgFor, [32mNgClass[37m, DatePipe],
+         ╵                                                   [32m~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/project-management/to-do-list/to-do-list.component.ts:17:77:
+[37m      17 │ ...ButtonModule, MatTableModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ComingSoonPageComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/success/coming-soon-page.component.ts:11:14:
+[37m      11 │     imports: [[32mRouterLink[37m, MatButtonModule, MatMenuModule, MatFormF...
+         ╵               [32m~~~~~~~~~~[0m
+
+[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:115:8:
+[37m      115 │ @import [32m[37m"./utilities";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:118:8:
+[37m      118 │ @import [32m[37m"./ui-kit";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:121:8:
+[37m      121 │ @import [32m[37m"./typography";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:124:8:
+[37m      124 │ @import [32m[37m"./rtl";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:127:8:
+[37m      127 │ @import [32m[37m"./dark";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:63:8:
+[37m      63 │         [32mRouterLink[37m,
+         ╵         [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLinkActive is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:74:8:
+[37m      74 │         [32mRouterLinkActive[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterOutlet is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:75:8:
+[37m      75 │         [32mRouterOutlet[37m,
+         ╵         [32m~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: AllProjectsComponent is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:76:8:
+[37m      76 │         [32mAllProjectsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RecentActivityComponent is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:77:8:
+[37m      77 │         [32mRecentActivityComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/to-do-list/to-do-list.component.ts:20:61:
+[37m      20 │ ...nuModule, MatButtonModule, [32mRouterLink[37m, MatTableModule,  MatChec...
+         ╵                               [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of SignInComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/authentication/sign-in/sign-in.component.ts:23:8:
+[37m      23 │         [32mRouterLink[37m,
+         ╵         [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of HeaderComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/common/header/header.component.ts:176:8:
+[37m      176 │         [32mRouterLink[37m,
+          ╵         [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: StatsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:41:8:
+[37m      41 │         [32mStatsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: MostLeadsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:42:8:
+[37m      42 │         [32mMostLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: CountryStatsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:43:8:
+[37m      43 │         [32mCountryStatsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: EarningReportsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:44:8:
+[37m      44 │         [32mEarningReportsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TasksStatsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:45:8:
+[37m      45 │         [32mTasksStatsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TopCustomersComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:46:8:
+[37m      46 │         [32mTopCustomersComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RecentLeadsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:47:8:
+[37m      47 │         [32mRecentLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ToDoListComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:48:8:
+[37m      48 │         [32mToDoListComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ClientPaymentStatusComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:49:8:
+[37m      49 │         [32mClientPaymentStatusComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalLeadsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:50:8:
+[37m      50 │         [32mTotalLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SalesOverviewComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:51:8:
+[37m      51 │         [32mSalesOverviewComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NewUsersComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:55:8:
+[37m      55 │         [32mNewUsersComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ActiveUsersComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:56:8:
+[37m      56 │         [32mActiveUsersComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: LeadConversationComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:57:8:
+[37m      57 │         [32mLeadConversationComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RevenueGrowthComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:58:8:
+[37m      58 │         [32mRevenueGrowthComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalSalesComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:59:8:
+[37m      59 │         [32mTotalSalesComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: BasicRadialbarChartComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:61:8:
+[37m      61 │         [32mBasicRadialbarChartComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: MultipleRadialbarChartComponent2 is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:66:8:
+[37m      66 │         [32mMultipleRadialbarChartComponent2[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: StrockedCircularGaugeRadialbarChartComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:67:8:
+[37m      67 │         [32mStrockedCircularGaugeRadialbarChartComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: GradientRadialbarChartComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:68:8:
+[37m      68 │         [32mGradientRadialbarChartComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SemiCircularGaugeRadialbarChartComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:69:8:
+[37m      69 │         [32mSemiCircularGaugeRadialbarChartComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of RecentLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/recent-leads/recent-leads.component.ts:15:97:
+[37m      15 │ ...leModule, MatPaginatorModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/to-do-list/to-do-list.component.ts:19:77:
+[37m      19 │ ...ButtonModule, MatTableModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of TopCustomersComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/top-customers/top-customers.component.ts:12:61:
+[37m      12 │ ...nuModule, MatButtonModule, [32mRouterLink[37m, MatTableModule, MatPagin...
+         ╵                               [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/my-profile/to-do-list/to-do-list.component.ts:19:77:
+[37m      19 │ ...ButtonModule, MatTableModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NewLeadsComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:42:8:
+[37m      42 │         [32mNewLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ActiveLeadsComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:43:8:
+[37m      43 │         [32mActiveLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: LeadConversionComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:44:8:
+[37m      44 │         [32mLeadConversionComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RevenueGrowthComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:45:8:
+[37m      45 │         [32mRevenueGrowthComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: CLeadKanbanComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:54:8:
+[37m      54 │         [32mCLeadKanbanComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of InoviceComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/inovice/inovice.component.ts:19:75:
+[37m      19 │ ...ButtonModule, MatTableModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ProfileIntroComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/profile-intro/profile-intro.component.ts:10:61:
+[37m      10 │ ...orts: [MatCardModule, MatButtonModule, MatMenuModule, [32mRouterLink[37m],
+         ╵                                                          [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: WelcomeComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:24:
+[37m      16 │   imports: [RouterLink, [32mWelcomeComponent[37m, TotalProjectsComponent, ...
+         ╵                         [32m~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalProjectsComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:42:
+[37m      16 │ ...k, WelcomeComponent, [32mTotalProjectsComponent[37m, TotalOrdersCompone...
+         ╵                         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalOrdersComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:66:
+[37m      16 │ ...talProjectsComponent, [32mTotalOrdersComponent[37m, TotalRevenueCompone...
+         ╵                          [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalRevenueComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:88:
+[37m      16 │ ...otalOrdersComponent, [32mTotalRevenueComponent[37m, ProfileIntroCompone...
+         ╵                         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: OverviewComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:195:
+[37m      16 │ ...lInformationComponent, [32mOverviewComponent[37m, ToDoListComponent, Re...
+         ╵                           [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/to-do-list/to-do-list.component.ts:24:77:
+[37m      24 │ ...tonModule, MatTableModule, [32mRouterLink[37m, NgIf, NgFor, MatCheckbox...
+         ╵                               [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/to-do-list/to-do-list.component.ts:24:89:
+[37m      24 │ ..., MatTableModule, RouterLink, [32mNgIf[37m, NgFor, MatCheckboxModule, M...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgForOf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/to-do-list/to-do-list.component.ts:24:95:
+[37m      24 │ ...bleModule, RouterLink, NgIf, [32mNgFor[37m, MatCheckboxModule, MatDialo...
+         ╵                                 [32m~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TicketsOpenComponent is not used within the template of HdTicketsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/help-desk-page/hd-tickets/hd-tickets.component.ts:36:8:
+[37m      36 │         [32mTicketsOpenComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TicketsInProgressComponent is not used within the template of HdTicketsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/help-desk-page/hd-tickets/hd-tickets.component.ts:42:8:
+[37m      42 │         [32mTicketsInProgressComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TicketsResolvedComponent is not used within the template of HdTicketsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/help-desk-page/hd-tickets/hd-tickets.component.ts:43:8:
+[37m      43 │         [32mTicketsResolvedComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TicketsClosedComponent is not used within the template of HdTicketsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/help-desk-page/hd-tickets/hd-tickets.component.ts:44:8:
+[37m      44 │         [32mTicketsClosedComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgForOf is not used within the template of InvoiceDetailsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/invoices-page/invoice-details/invoice-details.component.ts:14:113:
+[37m      14 │ ...PaginatorModule, MatButtonModule, NgIf, [32mNgFor[37m, NgClass, DatePipe],
+         ╵                                            [32m~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgClass is not used within the template of InvoiceDetailsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/invoices-page/invoice-details/invoice-details.component.ts:14:120:
+[37m      14 │ ...PaginatorModule, MatButtonModule, NgIf, NgFor, [32mNgClass[37m, DatePipe],
+         ╵                                                   [32m~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/project-management/to-do-list/to-do-list.component.ts:17:77:
+[37m      17 │ ...ButtonModule, MatTableModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ComingSoonPageComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/success/coming-soon-page.component.ts:11:14:
+[37m      11 │     imports: [[32mRouterLink[37m, MatButtonModule, MatMenuModule, MatFormF...
+         ╵               [32m~~~~~~~~~~[0m
+
+[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:120:8:
+[37m      120 │ @import [32m[37m"./utilities";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:123:8:
+[37m      123 │ @import [32m[37m"./ui-kit";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:126:8:
+[37m      126 │ @import [32m[37m"./typography";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:129:8:
+[37m      129 │ @import [32m[37m"./rtl";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:132:8:
+[37m      132 │ @import [32m[37m"./dark";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:63:8:
+[37m      63 │         [32mRouterLink[37m,
+         ╵         [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLinkActive is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:74:8:
+[37m      74 │         [32mRouterLinkActive[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterOutlet is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:75:8:
+[37m      75 │         [32mRouterOutlet[37m,
+         ╵         [32m~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: AllProjectsComponent is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:76:8:
+[37m      76 │         [32mAllProjectsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RecentActivityComponent is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:77:8:
+[37m      77 │         [32mRecentActivityComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/to-do-list/to-do-list.component.ts:20:61:
+[37m      20 │ ...nuModule, MatButtonModule, [32mRouterLink[37m, MatTableModule,  MatChec...
+         ╵                               [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of SignInComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/authentication/sign-in/sign-in.component.ts:23:8:
+[37m      23 │         [32mRouterLink[37m,
+         ╵         [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of HeaderComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/common/header/header.component.ts:176:8:
+[37m      176 │         [32mRouterLink[37m,
+          ╵         [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: StatsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:41:8:
+[37m      41 │         [32mStatsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: MostLeadsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:42:8:
+[37m      42 │         [32mMostLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: CountryStatsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:43:8:
+[37m      43 │         [32mCountryStatsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: EarningReportsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:44:8:
+[37m      44 │         [32mEarningReportsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TasksStatsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:45:8:
+[37m      45 │         [32mTasksStatsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TopCustomersComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:46:8:
+[37m      46 │         [32mTopCustomersComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RecentLeadsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:47:8:
+[37m      47 │         [32mRecentLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ToDoListComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:48:8:
+[37m      48 │         [32mToDoListComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ClientPaymentStatusComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:49:8:
+[37m      49 │         [32mClientPaymentStatusComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalLeadsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:50:8:
+[37m      50 │         [32mTotalLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SalesOverviewComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:51:8:
+[37m      51 │         [32mSalesOverviewComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NewUsersComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:55:8:
+[37m      55 │         [32mNewUsersComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ActiveUsersComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:56:8:
+[37m      56 │         [32mActiveUsersComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: LeadConversationComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:57:8:
+[37m      57 │         [32mLeadConversationComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RevenueGrowthComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:58:8:
+[37m      58 │         [32mRevenueGrowthComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalSalesComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:59:8:
+[37m      59 │         [32mTotalSalesComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: BasicRadialbarChartComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:61:8:
+[37m      61 │         [32mBasicRadialbarChartComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: MultipleRadialbarChartComponent2 is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:66:8:
+[37m      66 │         [32mMultipleRadialbarChartComponent2[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: StrockedCircularGaugeRadialbarChartComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:67:8:
+[37m      67 │         [32mStrockedCircularGaugeRadialbarChartComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: GradientRadialbarChartComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:68:8:
+[37m      68 │         [32mGradientRadialbarChartComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SemiCircularGaugeRadialbarChartComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:69:8:
+[37m      69 │         [32mSemiCircularGaugeRadialbarChartComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of RecentLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/recent-leads/recent-leads.component.ts:15:97:
+[37m      15 │ ...leModule, MatPaginatorModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/to-do-list/to-do-list.component.ts:19:77:
+[37m      19 │ ...ButtonModule, MatTableModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of TopCustomersComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/top-customers/top-customers.component.ts:12:61:
+[37m      12 │ ...nuModule, MatButtonModule, [32mRouterLink[37m, MatTableModule, MatPagin...
+         ╵                               [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/my-profile/to-do-list/to-do-list.component.ts:19:77:
+[37m      19 │ ...ButtonModule, MatTableModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NewLeadsComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:42:8:
+[37m      42 │         [32mNewLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ActiveLeadsComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:43:8:
+[37m      43 │         [32mActiveLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: LeadConversionComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:44:8:
+[37m      44 │         [32mLeadConversionComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RevenueGrowthComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:45:8:
+[37m      45 │         [32mRevenueGrowthComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: CLeadKanbanComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:54:8:
+[37m      54 │         [32mCLeadKanbanComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of InoviceComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/inovice/inovice.component.ts:19:75:
+[37m      19 │ ...ButtonModule, MatTableModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ProfileIntroComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/profile-intro/profile-intro.component.ts:10:61:
+[37m      10 │ ...orts: [MatCardModule, MatButtonModule, MatMenuModule, [32mRouterLink[37m],
+         ╵                                                          [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: WelcomeComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:24:
+[37m      16 │   imports: [RouterLink, [32mWelcomeComponent[37m, TotalProjectsComponent, ...
+         ╵                         [32m~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalProjectsComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:42:
+[37m      16 │ ...k, WelcomeComponent, [32mTotalProjectsComponent[37m, TotalOrdersCompone...
+         ╵                         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalOrdersComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:66:
+[37m      16 │ ...talProjectsComponent, [32mTotalOrdersComponent[37m, TotalRevenueCompone...
+         ╵                          [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalRevenueComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:88:
+[37m      16 │ ...otalOrdersComponent, [32mTotalRevenueComponent[37m, ProfileIntroCompone...
+         ╵                         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: OverviewComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:195:
+[37m      16 │ ...lInformationComponent, [32mOverviewComponent[37m, ToDoListComponent, Re...
+         ╵                           [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/to-do-list/to-do-list.component.ts:24:77:
+[37m      24 │ ...tonModule, MatTableModule, [32mRouterLink[37m, NgIf, NgFor, MatCheckbox...
+         ╵                               [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/to-do-list/to-do-list.component.ts:24:89:
+[37m      24 │ ..., MatTableModule, RouterLink, [32mNgIf[37m, NgFor, MatCheckboxModule, M...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgForOf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/to-do-list/to-do-list.component.ts:24:95:
+[37m      24 │ ...bleModule, RouterLink, NgIf, [32mNgFor[37m, MatCheckboxModule, MatDialo...
+         ╵                                 [32m~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TicketsOpenComponent is not used within the template of HdTicketsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/help-desk-page/hd-tickets/hd-tickets.component.ts:36:8:
+[37m      36 │         [32mTicketsOpenComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TicketsInProgressComponent is not used within the template of HdTicketsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/help-desk-page/hd-tickets/hd-tickets.component.ts:42:8:
+[37m      42 │         [32mTicketsInProgressComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TicketsResolvedComponent is not used within the template of HdTicketsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/help-desk-page/hd-tickets/hd-tickets.component.ts:43:8:
+[37m      43 │         [32mTicketsResolvedComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TicketsClosedComponent is not used within the template of HdTicketsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/help-desk-page/hd-tickets/hd-tickets.component.ts:44:8:
+[37m      44 │         [32mTicketsClosedComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgForOf is not used within the template of InvoiceDetailsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/invoices-page/invoice-details/invoice-details.component.ts:14:113:
+[37m      14 │ ...PaginatorModule, MatButtonModule, NgIf, [32mNgFor[37m, NgClass, DatePipe],
+         ╵                                            [32m~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgClass is not used within the template of InvoiceDetailsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/invoices-page/invoice-details/invoice-details.component.ts:14:120:
+[37m      14 │ ...PaginatorModule, MatButtonModule, NgIf, NgFor, [32mNgClass[37m, DatePipe],
+         ╵                                                   [32m~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/project-management/to-do-list/to-do-list.component.ts:17:77:
+[37m      17 │ ...ButtonModule, MatTableModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ComingSoonPageComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/success/coming-soon-page.component.ts:11:14:
+[37m      11 │     imports: [[32mRouterLink[37m, MatButtonModule, MatMenuModule, MatFormF...
+         ╵               [32m~~~~~~~~~~[0m
+
+[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:120:8:
+[37m      120 │ @import [32m[37m"./utilities";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:123:8:
+[37m      123 │ @import [32m[37m"./ui-kit";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:126:8:
+[37m      126 │ @import [32m[37m"./typography";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:129:8:
+[37m      129 │ @import [32m[37m"./rtl";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:132:8:
+[37m      132 │ @import [32m[37m"./dark";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:63:8:
+[37m      63 │         [32mRouterLink[37m,
+         ╵         [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLinkActive is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:74:8:
+[37m      74 │         [32mRouterLinkActive[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterOutlet is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:75:8:
+[37m      75 │         [32mRouterOutlet[37m,
+         ╵         [32m~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: AllProjectsComponent is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:76:8:
+[37m      76 │         [32mAllProjectsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RecentActivityComponent is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:77:8:
+[37m      77 │         [32mRecentActivityComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/to-do-list/to-do-list.component.ts:20:61:
+[37m      20 │ ...nuModule, MatButtonModule, [32mRouterLink[37m, MatTableModule,  MatChec...
+         ╵                               [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of SignInComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/authentication/sign-in/sign-in.component.ts:23:8:
+[37m      23 │         [32mRouterLink[37m,
+         ╵         [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of HeaderComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/common/header/header.component.ts:176:8:
+[37m      176 │         [32mRouterLink[37m,
+          ╵         [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: StatsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:41:8:
+[37m      41 │         [32mStatsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: MostLeadsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:42:8:
+[37m      42 │         [32mMostLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: CountryStatsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:43:8:
+[37m      43 │         [32mCountryStatsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: EarningReportsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:44:8:
+[37m      44 │         [32mEarningReportsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TasksStatsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:45:8:
+[37m      45 │         [32mTasksStatsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TopCustomersComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:46:8:
+[37m      46 │         [32mTopCustomersComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RecentLeadsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:47:8:
+[37m      47 │         [32mRecentLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ToDoListComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:48:8:
+[37m      48 │         [32mToDoListComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ClientPaymentStatusComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:49:8:
+[37m      49 │         [32mClientPaymentStatusComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalLeadsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:50:8:
+[37m      50 │         [32mTotalLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SalesOverviewComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:51:8:
+[37m      51 │         [32mSalesOverviewComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NewUsersComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:55:8:
+[37m      55 │         [32mNewUsersComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ActiveUsersComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:56:8:
+[37m      56 │         [32mActiveUsersComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: LeadConversationComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:57:8:
+[37m      57 │         [32mLeadConversationComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RevenueGrowthComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:58:8:
+[37m      58 │         [32mRevenueGrowthComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalSalesComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:59:8:
+[37m      59 │         [32mTotalSalesComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: BasicRadialbarChartComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:61:8:
+[37m      61 │         [32mBasicRadialbarChartComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: MultipleRadialbarChartComponent2 is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:66:8:
+[37m      66 │         [32mMultipleRadialbarChartComponent2[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: StrockedCircularGaugeRadialbarChartComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:67:8:
+[37m      67 │         [32mStrockedCircularGaugeRadialbarChartComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: GradientRadialbarChartComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:68:8:
+[37m      68 │         [32mGradientRadialbarChartComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SemiCircularGaugeRadialbarChartComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:69:8:
+[37m      69 │         [32mSemiCircularGaugeRadialbarChartComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of RecentLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/recent-leads/recent-leads.component.ts:15:97:
+[37m      15 │ ...leModule, MatPaginatorModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/to-do-list/to-do-list.component.ts:19:77:
+[37m      19 │ ...ButtonModule, MatTableModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of TopCustomersComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/top-customers/top-customers.component.ts:12:61:
+[37m      12 │ ...nuModule, MatButtonModule, [32mRouterLink[37m, MatTableModule, MatPagin...
+         ╵                               [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/my-profile/to-do-list/to-do-list.component.ts:19:77:
+[37m      19 │ ...ButtonModule, MatTableModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NewLeadsComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:42:8:
+[37m      42 │         [32mNewLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ActiveLeadsComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:43:8:
+[37m      43 │         [32mActiveLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: LeadConversionComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:44:8:
+[37m      44 │         [32mLeadConversionComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RevenueGrowthComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:45:8:
+[37m      45 │         [32mRevenueGrowthComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: CLeadKanbanComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:54:8:
+[37m      54 │         [32mCLeadKanbanComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of InoviceComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/inovice/inovice.component.ts:19:75:
+[37m      19 │ ...ButtonModule, MatTableModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ProfileIntroComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/profile-intro/profile-intro.component.ts:10:61:
+[37m      10 │ ...orts: [MatCardModule, MatButtonModule, MatMenuModule, [32mRouterLink[37m],
+         ╵                                                          [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: WelcomeComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:24:
+[37m      16 │   imports: [RouterLink, [32mWelcomeComponent[37m, TotalProjectsComponent, ...
+         ╵                         [32m~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalProjectsComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:42:
+[37m      16 │ ...k, WelcomeComponent, [32mTotalProjectsComponent[37m, TotalOrdersCompone...
+         ╵                         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalOrdersComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:66:
+[37m      16 │ ...talProjectsComponent, [32mTotalOrdersComponent[37m, TotalRevenueCompone...
+         ╵                          [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalRevenueComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:88:
+[37m      16 │ ...otalOrdersComponent, [32mTotalRevenueComponent[37m, ProfileIntroCompone...
+         ╵                         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: OverviewComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:195:
+[37m      16 │ ...lInformationComponent, [32mOverviewComponent[37m, ToDoListComponent, Re...
+         ╵                           [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/to-do-list/to-do-list.component.ts:24:77:
+[37m      24 │ ...tonModule, MatTableModule, [32mRouterLink[37m, NgIf, NgFor, MatCheckbox...
+         ╵                               [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/to-do-list/to-do-list.component.ts:24:89:
+[37m      24 │ ..., MatTableModule, RouterLink, [32mNgIf[37m, NgFor, MatCheckboxModule, M...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgForOf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/to-do-list/to-do-list.component.ts:24:95:
+[37m      24 │ ...bleModule, RouterLink, NgIf, [32mNgFor[37m, MatCheckboxModule, MatDialo...
+         ╵                                 [32m~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TicketsOpenComponent is not used within the template of HdTicketsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/help-desk-page/hd-tickets/hd-tickets.component.ts:36:8:
+[37m      36 │         [32mTicketsOpenComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TicketsInProgressComponent is not used within the template of HdTicketsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/help-desk-page/hd-tickets/hd-tickets.component.ts:42:8:
+[37m      42 │         [32mTicketsInProgressComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TicketsResolvedComponent is not used within the template of HdTicketsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/help-desk-page/hd-tickets/hd-tickets.component.ts:43:8:
+[37m      43 │         [32mTicketsResolvedComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TicketsClosedComponent is not used within the template of HdTicketsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/help-desk-page/hd-tickets/hd-tickets.component.ts:44:8:
+[37m      44 │         [32mTicketsClosedComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgForOf is not used within the template of InvoiceDetailsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/invoices-page/invoice-details/invoice-details.component.ts:14:113:
+[37m      14 │ ...PaginatorModule, MatButtonModule, NgIf, [32mNgFor[37m, NgClass, DatePipe],
+         ╵                                            [32m~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgClass is not used within the template of InvoiceDetailsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/invoices-page/invoice-details/invoice-details.component.ts:14:120:
+[37m      14 │ ...PaginatorModule, MatButtonModule, NgIf, NgFor, [32mNgClass[37m, DatePipe],
+         ╵                                                   [32m~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/project-management/to-do-list/to-do-list.component.ts:17:77:
+[37m      17 │ ...ButtonModule, MatTableModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ComingSoonPageComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/success/coming-soon-page.component.ts:11:14:
+[37m      11 │     imports: [[32mRouterLink[37m, MatButtonModule, MatMenuModule, MatFormF...
+         ╵               [32m~~~~~~~~~~[0m
+
+[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:120:8:
+[37m      120 │ @import [32m[37m"./utilities";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:123:8:
+[37m      123 │ @import [32m[37m"./ui-kit";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:126:8:
+[37m      126 │ @import [32m[37m"./typography";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:129:8:
+[37m      129 │ @import [32m[37m"./rtl";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:132:8:
+[37m      132 │ @import [32m[37m"./dark";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:63:8:
+[37m      63 │         [32mRouterLink[37m,
+         ╵         [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLinkActive is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:74:8:
+[37m      74 │         [32mRouterLinkActive[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterOutlet is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:75:8:
+[37m      75 │         [32mRouterOutlet[37m,
+         ╵         [32m~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: AllProjectsComponent is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:76:8:
+[37m      76 │         [32mAllProjectsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RecentActivityComponent is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:77:8:
+[37m      77 │         [32mRecentActivityComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/to-do-list/to-do-list.component.ts:20:61:
+[37m      20 │ ...nuModule, MatButtonModule, [32mRouterLink[37m, MatTableModule,  MatChec...
+         ╵                               [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of SignInComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/authentication/sign-in/sign-in.component.ts:23:8:
+[37m      23 │         [32mRouterLink[37m,
+         ╵         [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of HeaderComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/common/header/header.component.ts:176:8:
+[37m      176 │         [32mRouterLink[37m,
+          ╵         [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: StatsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:41:8:
+[37m      41 │         [32mStatsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: MostLeadsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:42:8:
+[37m      42 │         [32mMostLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: CountryStatsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:43:8:
+[37m      43 │         [32mCountryStatsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: EarningReportsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:44:8:
+[37m      44 │         [32mEarningReportsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TasksStatsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:45:8:
+[37m      45 │         [32mTasksStatsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TopCustomersComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:46:8:
+[37m      46 │         [32mTopCustomersComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RecentLeadsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:47:8:
+[37m      47 │         [32mRecentLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ToDoListComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:48:8:
+[37m      48 │         [32mToDoListComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ClientPaymentStatusComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:49:8:
+[37m      49 │         [32mClientPaymentStatusComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalLeadsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:50:8:
+[37m      50 │         [32mTotalLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SalesOverviewComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:51:8:
+[37m      51 │         [32mSalesOverviewComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NewUsersComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:55:8:
+[37m      55 │         [32mNewUsersComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ActiveUsersComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:56:8:
+[37m      56 │         [32mActiveUsersComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: LeadConversationComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:57:8:
+[37m      57 │         [32mLeadConversationComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RevenueGrowthComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:58:8:
+[37m      58 │         [32mRevenueGrowthComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalSalesComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:59:8:
+[37m      59 │         [32mTotalSalesComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: BasicRadialbarChartComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:61:8:
+[37m      61 │         [32mBasicRadialbarChartComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: MultipleRadialbarChartComponent2 is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:66:8:
+[37m      66 │         [32mMultipleRadialbarChartComponent2[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: StrockedCircularGaugeRadialbarChartComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:67:8:
+[37m      67 │         [32mStrockedCircularGaugeRadialbarChartComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: GradientRadialbarChartComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:68:8:
+[37m      68 │         [32mGradientRadialbarChartComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SemiCircularGaugeRadialbarChartComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:69:8:
+[37m      69 │         [32mSemiCircularGaugeRadialbarChartComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of RecentLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/recent-leads/recent-leads.component.ts:15:97:
+[37m      15 │ ...leModule, MatPaginatorModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/to-do-list/to-do-list.component.ts:19:77:
+[37m      19 │ ...ButtonModule, MatTableModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of TopCustomersComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/top-customers/top-customers.component.ts:12:61:
+[37m      12 │ ...nuModule, MatButtonModule, [32mRouterLink[37m, MatTableModule, MatPagin...
+         ╵                               [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/my-profile/to-do-list/to-do-list.component.ts:19:77:
+[37m      19 │ ...ButtonModule, MatTableModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NewLeadsComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:42:8:
+[37m      42 │         [32mNewLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ActiveLeadsComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:43:8:
+[37m      43 │         [32mActiveLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: LeadConversionComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:44:8:
+[37m      44 │         [32mLeadConversionComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RevenueGrowthComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:45:8:
+[37m      45 │         [32mRevenueGrowthComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: CLeadKanbanComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:54:8:
+[37m      54 │         [32mCLeadKanbanComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of InoviceComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/inovice/inovice.component.ts:19:75:
+[37m      19 │ ...ButtonModule, MatTableModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ProfileIntroComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/profile-intro/profile-intro.component.ts:10:61:
+[37m      10 │ ...orts: [MatCardModule, MatButtonModule, MatMenuModule, [32mRouterLink[37m],
+         ╵                                                          [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: WelcomeComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:24:
+[37m      16 │   imports: [RouterLink, [32mWelcomeComponent[37m, TotalProjectsComponent, ...
+         ╵                         [32m~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalProjectsComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:42:
+[37m      16 │ ...k, WelcomeComponent, [32mTotalProjectsComponent[37m, TotalOrdersCompone...
+         ╵                         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalOrdersComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:66:
+[37m      16 │ ...talProjectsComponent, [32mTotalOrdersComponent[37m, TotalRevenueCompone...
+         ╵                          [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalRevenueComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:88:
+[37m      16 │ ...otalOrdersComponent, [32mTotalRevenueComponent[37m, ProfileIntroCompone...
+         ╵                         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: OverviewComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:195:
+[37m      16 │ ...lInformationComponent, [32mOverviewComponent[37m, ToDoListComponent, Re...
+         ╵                           [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/to-do-list/to-do-list.component.ts:24:77:
+[37m      24 │ ...tonModule, MatTableModule, [32mRouterLink[37m, NgIf, NgFor, MatCheckbox...
+         ╵                               [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/to-do-list/to-do-list.component.ts:24:89:
+[37m      24 │ ..., MatTableModule, RouterLink, [32mNgIf[37m, NgFor, MatCheckboxModule, M...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgForOf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/to-do-list/to-do-list.component.ts:24:95:
+[37m      24 │ ...bleModule, RouterLink, NgIf, [32mNgFor[37m, MatCheckboxModule, MatDialo...
+         ╵                                 [32m~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TicketsOpenComponent is not used within the template of HdTicketsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/help-desk-page/hd-tickets/hd-tickets.component.ts:36:8:
+[37m      36 │         [32mTicketsOpenComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TicketsInProgressComponent is not used within the template of HdTicketsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/help-desk-page/hd-tickets/hd-tickets.component.ts:42:8:
+[37m      42 │         [32mTicketsInProgressComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TicketsResolvedComponent is not used within the template of HdTicketsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/help-desk-page/hd-tickets/hd-tickets.component.ts:43:8:
+[37m      43 │         [32mTicketsResolvedComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TicketsClosedComponent is not used within the template of HdTicketsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/help-desk-page/hd-tickets/hd-tickets.component.ts:44:8:
+[37m      44 │         [32mTicketsClosedComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgForOf is not used within the template of InvoiceDetailsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/invoices-page/invoice-details/invoice-details.component.ts:14:113:
+[37m      14 │ ...PaginatorModule, MatButtonModule, NgIf, [32mNgFor[37m, NgClass, DatePipe],
+         ╵                                            [32m~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgClass is not used within the template of InvoiceDetailsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/invoices-page/invoice-details/invoice-details.component.ts:14:120:
+[37m      14 │ ...PaginatorModule, MatButtonModule, NgIf, NgFor, [32mNgClass[37m, DatePipe],
+         ╵                                                   [32m~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/project-management/to-do-list/to-do-list.component.ts:17:77:
+[37m      17 │ ...ButtonModule, MatTableModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ComingSoonPageComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/success/coming-soon-page.component.ts:11:14:
+[37m      11 │     imports: [[32mRouterLink[37m, MatButtonModule, MatMenuModule, MatFormF...
+         ╵               [32m~~~~~~~~~~[0m
+
+[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:120:8:
+[37m      120 │ @import [32m[37m"./utilities";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:123:8:
+[37m      123 │ @import [32m[37m"./ui-kit";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:126:8:
+[37m      126 │ @import [32m[37m"./typography";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:129:8:
+[37m      129 │ @import [32m[37m"./rtl";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    src/styles.scss:132:8:
+[37m      132 │ @import [32m[37m"./dark";
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+  The plugin "angular-sass" was triggered by this import
+
+    angular:styles/global:styles:6:8:
+[37m      6 │ @import [32m'src/styles.scss'[37m;
+        ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:63:8:
+[37m      63 │         [32mRouterLink[37m,
+         ╵         [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLinkActive is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:74:8:
+[37m      74 │         [32mRouterLinkActive[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterOutlet is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:75:8:
+[37m      75 │         [32mRouterOutlet[37m,
+         ╵         [32m~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: AllProjectsComponent is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:76:8:
+[37m      76 │         [32mAllProjectsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RecentActivityComponent is not used within the template of ProfileStudentComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/student/profile-student/profile-student.component.ts:77:8:
+[37m      77 │         [32mRecentActivityComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/apps/to-do-list/to-do-list.component.ts:20:61:
+[37m      20 │ ...nuModule, MatButtonModule, [32mRouterLink[37m, MatTableModule,  MatChec...
+         ╵                               [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of SignInComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/authentication/sign-in/sign-in.component.ts:23:8:
+[37m      23 │         [32mRouterLink[37m,
+         ╵         [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of HeaderComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/common/header/header.component.ts:176:8:
+[37m      176 │         [32mRouterLink[37m,
+          ╵         [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: StatsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:41:8:
+[37m      41 │         [32mStatsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: MostLeadsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:42:8:
+[37m      42 │         [32mMostLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: CountryStatsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:43:8:
+[37m      43 │         [32mCountryStatsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: EarningReportsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:44:8:
+[37m      44 │         [32mEarningReportsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TasksStatsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:45:8:
+[37m      45 │         [32mTasksStatsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TopCustomersComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:46:8:
+[37m      46 │         [32mTopCustomersComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RecentLeadsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:47:8:
+[37m      47 │         [32mRecentLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ToDoListComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:48:8:
+[37m      48 │         [32mToDoListComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ClientPaymentStatusComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:49:8:
+[37m      49 │         [32mClientPaymentStatusComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalLeadsComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:50:8:
+[37m      50 │         [32mTotalLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SalesOverviewComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:51:8:
+[37m      51 │         [32mSalesOverviewComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NewUsersComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:55:8:
+[37m      55 │         [32mNewUsersComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ActiveUsersComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:56:8:
+[37m      56 │         [32mActiveUsersComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: LeadConversationComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:57:8:
+[37m      57 │         [32mLeadConversationComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RevenueGrowthComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:58:8:
+[37m      58 │         [32mRevenueGrowthComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalSalesComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:59:8:
+[37m      59 │         [32mTotalSalesComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: BasicRadialbarChartComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:61:8:
+[37m      61 │         [32mBasicRadialbarChartComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: MultipleRadialbarChartComponent2 is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:66:8:
+[37m      66 │         [32mMultipleRadialbarChartComponent2[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: StrockedCircularGaugeRadialbarChartComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:67:8:
+[37m      67 │         [32mStrockedCircularGaugeRadialbarChartComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: GradientRadialbarChartComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:68:8:
+[37m      68 │         [32mGradientRadialbarChartComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: SemiCircularGaugeRadialbarChartComponent is not used within the template of CrmComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/crm.component.ts:69:8:
+[37m      69 │         [32mSemiCircularGaugeRadialbarChartComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of RecentLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/recent-leads/recent-leads.component.ts:15:97:
+[37m      15 │ ...leModule, MatPaginatorModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/to-do-list/to-do-list.component.ts:19:77:
+[37m      19 │ ...ButtonModule, MatTableModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of TopCustomersComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/dashboard/crm/top-customers/top-customers.component.ts:12:61:
+[37m      12 │ ...nuModule, MatButtonModule, [32mRouterLink[37m, MatTableModule, MatPagin...
+         ╵                               [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/my-profile/to-do-list/to-do-list.component.ts:19:77:
+[37m      19 │ ...ButtonModule, MatTableModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NewLeadsComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:42:8:
+[37m      42 │         [32mNewLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: ActiveLeadsComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:43:8:
+[37m      43 │         [32mActiveLeadsComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: LeadConversionComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:44:8:
+[37m      44 │         [32mLeadConversionComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RevenueGrowthComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:45:8:
+[37m      45 │         [32mRevenueGrowthComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: CLeadKanbanComponent is not used within the template of CLeadsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/c-leads/c-leads.component.ts:54:8:
+[37m      54 │         [32mCLeadKanbanComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of InoviceComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/inovice/inovice.component.ts:19:75:
+[37m      19 │ ...ButtonModule, MatTableModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ProfileIntroComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/profile-intro/profile-intro.component.ts:10:61:
+[37m      10 │ ...orts: [MatCardModule, MatButtonModule, MatMenuModule, [32mRouterLink[37m],
+         ╵                                                          [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: WelcomeComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:24:
+[37m      16 │   imports: [RouterLink, [32mWelcomeComponent[37m, TotalProjectsComponent, ...
+         ╵                         [32m~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalProjectsComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:42:
+[37m      16 │ ...k, WelcomeComponent, [32mTotalProjectsComponent[37m, TotalOrdersCompone...
+         ╵                         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalOrdersComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:66:
+[37m      16 │ ...talProjectsComponent, [32mTotalOrdersComponent[37m, TotalRevenueCompone...
+         ╵                          [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TotalRevenueComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:88:
+[37m      16 │ ...otalOrdersComponent, [32mTotalRevenueComponent[37m, ProfileIntroCompone...
+         ╵                         [32m~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: OverviewComponent is not used within the template of StudentProfileComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/student-profile.component.ts:16:195:
+[37m      16 │ ...lInformationComponent, [32mOverviewComponent[37m, ToDoListComponent, Re...
+         ╵                           [32m~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/to-do-list/to-do-list.component.ts:24:77:
+[37m      24 │ ...tonModule, MatTableModule, [32mRouterLink[37m, NgIf, NgFor, MatCheckbox...
+         ╵                               [32m~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/to-do-list/to-do-list.component.ts:24:89:
+[37m      24 │ ..., MatTableModule, RouterLink, [32mNgIf[37m, NgFor, MatCheckboxModule, M...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgForOf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/crm-page/student-profile/to-do-list/to-do-list.component.ts:24:95:
+[37m      24 │ ...bleModule, RouterLink, NgIf, [32mNgFor[37m, MatCheckboxModule, MatDialo...
+         ╵                                 [32m~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TicketsOpenComponent is not used within the template of HdTicketsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/help-desk-page/hd-tickets/hd-tickets.component.ts:36:8:
+[37m      36 │         [32mTicketsOpenComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TicketsInProgressComponent is not used within the template of HdTicketsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/help-desk-page/hd-tickets/hd-tickets.component.ts:42:8:
+[37m      42 │         [32mTicketsInProgressComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TicketsResolvedComponent is not used within the template of HdTicketsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/help-desk-page/hd-tickets/hd-tickets.component.ts:43:8:
+[37m      43 │         [32mTicketsResolvedComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: TicketsClosedComponent is not used within the template of HdTicketsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/help-desk-page/hd-tickets/hd-tickets.component.ts:44:8:
+[37m      44 │         [32mTicketsClosedComponent[37m,
+         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgForOf is not used within the template of InvoiceDetailsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/invoices-page/invoice-details/invoice-details.component.ts:14:113:
+[37m      14 │ ...PaginatorModule, MatButtonModule, NgIf, [32mNgFor[37m, NgClass, DatePipe],
+         ╵                                            [32m~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgClass is not used within the template of InvoiceDetailsComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/invoices-page/invoice-details/invoice-details.component.ts:14:120:
+[37m      14 │ ...PaginatorModule, MatButtonModule, NgIf, NgFor, [32mNgClass[37m, DatePipe],
+         ╵                                                   [32m~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: NgIf is not used within the template of ToDoListComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/project-management/to-do-list/to-do-list.component.ts:17:77:
+[37m      17 │ ...ButtonModule, MatTableModule, [32mNgIf[37m, MatCheckboxModule, MatToolt...
+         ╵                                  [32m~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mTS-998113: RouterLink is not used within the template of ComingSoonPageComponent[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/success/coming-soon-page.component.ts:11:14:
+[37m      11 │     imports: [[32mRouterLink[37m, MatButtonModule, MatMenuModule, MatFormF...
+         ╵               [32m~~~~~~~~~~[0m
+
+[39m[22m
