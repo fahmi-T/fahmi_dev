@@ -110,10 +110,14 @@ export class CCreateLeadComponent {
 
     titleOptions = TITLE_OPTIONS;
     stateOptions = INDIA_STATE_OPTIONS;
+    filteredStateOptions = INDIA_STATE_OPTIONS;
     instituteTypeOptions = INSTITUTE_TYPE_OPTIONS;
     leadStatusOptions = LEAD_STATUS_OPTIONS;
     leadLostReasonOptions = LEAD_LOST_REASON_OPTIONS;
     districtOptions: { value: string; label: string }[] = [];
+    filteredDistrictOptions: { value: string; label: string }[] = [];
+    stateSearchTerm = '';
+    districtSearchTerm = '';
 
     countryCodes = Object.entries(CountryCode).map(([key, value]) => ({
         name: key.replace(/_/g, ' '),
@@ -181,10 +185,52 @@ export class CCreateLeadComponent {
             value: district,
             label: district,
         }));
+        this.districtSearchTerm = '';
+        this.filteredDistrictOptions = this.districtOptions;
 
         if (!preserveDistrict) {
             this.leadForm.patchValue({ district: '' }, { emitEvent: false });
         }
+    }
+
+    onStateDropdownOpened(opened: boolean): void {
+        if (opened) {
+            this.filterStateOptions('');
+        }
+    }
+
+    onDistrictDropdownOpened(opened: boolean): void {
+        if (opened) {
+            this.filterDistrictOptions('');
+        }
+    }
+
+    filterStateOptions(searchTerm: string): void {
+        this.stateSearchTerm = searchTerm;
+        this.filteredStateOptions = this.filterOptions(this.stateOptions, searchTerm);
+    }
+
+    filterDistrictOptions(searchTerm: string): void {
+        this.districtSearchTerm = searchTerm;
+        this.filteredDistrictOptions = this.filterOptions(
+            this.districtOptions,
+            searchTerm,
+        );
+    }
+
+    private filterOptions(
+        options: { value: string; label: string }[],
+        searchTerm: string,
+    ): { value: string; label: string }[] {
+        const normalizedSearchTerm = searchTerm.trim().toLowerCase();
+
+        if (!normalizedSearchTerm) {
+            return options;
+        }
+
+        return options.filter((option) =>
+            option.label.toLowerCase().includes(normalizedSearchTerm),
+        );
     }
 
     initializeleadForm() {

@@ -26,6 +26,8 @@ import { CourseService } from '../../../services/course.service';
 import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import {
     ACTIVE_INACTIVE_FILTER_OPTIONS,
+    INDIA_STATE_DISTRICT_MAP,
+    INDIA_STATE_OPTIONS,
     INSTITUTE_TYPE_OPTIONS,
 } from '../../../shared/crm-field-options';
 
@@ -69,6 +71,10 @@ export class CContactsComponent {
     ELEMENT_DATA: PeriodicElement[] = [];
     readonly statusOptions = ACTIVE_INACTIVE_FILTER_OPTIONS;
     readonly instituteTypeOptions = INSTITUTE_TYPE_OPTIONS;
+    readonly stateOptions = INDIA_STATE_OPTIONS;
+    filteredStateOptions = INDIA_STATE_OPTIONS;
+    districtOptions: { value: string; label: string }[] = [];
+    filteredDistrictOptions: { value: string; label: string }[] = [];
 
     page: number = 1;
     pageSize: number = 20;
@@ -79,6 +85,10 @@ export class CContactsComponent {
     selectedStatus: string = '';
     selectedContactOwner: string = '';
     selectedInstituteType: string = '';
+    selectedState: string = '';
+    selectedDistrict: string = '';
+    stateSearchTerm = '';
+    districtSearchTerm = '';
     searchFieldUser: string = '';
     users: any;
     user_type: any;
@@ -214,6 +224,45 @@ export class CContactsComponent {
         this.getContactList();
     }
 
+    filterState(event: any) {
+        this.selectedState = event.value ?? '';
+        this.selectedDistrict = '';
+        this.updateDistrictOptions(this.selectedState);
+        this.resetToFirstPage();
+        this.getContactList();
+    }
+
+    filterDistrict(event: any) {
+        this.selectedDistrict = event.value ?? '';
+        this.resetToFirstPage();
+        this.getContactList();
+    }
+
+    onStateDropdownOpened(opened: boolean): void {
+        if (opened) {
+            this.filterStateOptions('');
+        }
+    }
+
+    onDistrictDropdownOpened(opened: boolean): void {
+        if (opened) {
+            this.filterDistrictOptions('');
+        }
+    }
+
+    filterStateOptions(searchTerm: string): void {
+        this.stateSearchTerm = searchTerm;
+        this.filteredStateOptions = this.filterOptions(this.stateOptions, searchTerm);
+    }
+
+    filterDistrictOptions(searchTerm: string): void {
+        this.districtSearchTerm = searchTerm;
+        this.filteredDistrictOptions = this.filterOptions(
+            this.districtOptions,
+            searchTerm,
+        );
+    }
+
     filterDateRange() {
         this.resetToFirstPage();
         this.getContactList();
@@ -237,6 +286,9 @@ export class CContactsComponent {
         this.selectedStatus = '';
         this.selectedContactOwner = '';
         this.selectedInstituteType = '';
+        this.selectedState = '';
+        this.selectedDistrict = '';
+        this.updateDistrictOptions('');
         this.fromDateFilter = null;
         this.toDateFilter = null;
         this.resetToFirstPage();
@@ -427,6 +479,14 @@ export class CContactsComponent {
             params = params.set('institute_type', this.selectedInstituteType);
         }
 
+        if (this.selectedState !== '') {
+            params = params.set('state', this.selectedState);
+        }
+
+        if (this.selectedDistrict !== '') {
+            params = params.set('district', this.selectedDistrict);
+        }
+
         if (this.fromDateFilter) {
             params = params.set('from_date', this.formatDateParam(this.fromDateFilter));
         }
@@ -467,6 +527,31 @@ export class CContactsComponent {
         if (this.paginator) {
             this.paginator.firstPage();
         }
+    }
+
+    private updateDistrictOptions(state: string): void {
+        const districts = INDIA_STATE_DISTRICT_MAP[state] || [];
+        this.districtOptions = districts.map((district) => ({
+            value: district,
+            label: district,
+        }));
+        this.districtSearchTerm = '';
+        this.filteredDistrictOptions = this.districtOptions;
+    }
+
+    private filterOptions(
+        options: { value: string; label: string }[],
+        searchTerm: string,
+    ): { value: string; label: string }[] {
+        const normalizedSearchTerm = searchTerm.trim().toLowerCase();
+
+        if (!normalizedSearchTerm) {
+            return options;
+        }
+
+        return options.filter((option) =>
+            option.label.toLowerCase().includes(normalizedSearchTerm),
+        );
     }
 
 

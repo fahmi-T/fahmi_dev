@@ -66,6 +66,55 @@ button {
 .mb-25 {
     margin-bottom: 25px !important;
 }
+.select-search-box {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 8px 12px;
+    background-color: var(--whiteColor);
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    .select-search-input {
+        width: 100%;
+        height: 38px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        outline: 0;
+        padding: 0 12px;
+        color: var(--blackColor);
+        background-color: var(--whiteColor);
+
+        &::placeholder {
+            color: #64748b;
+            opacity: 1;
+        }
+
+        &:focus {
+            border-color: var(--daxaColor);
+        }
+    }
+
+    .select-search-clear-button {
+        flex: 0 0 30px;
+        width: 30px;
+        height: 30px;
+        border: 0;
+        border-radius: 50%;
+        padding: 0;
+        line-height: 1;
+        color: #64748b;
+        cursor: pointer;
+        background-color: #f1f5f9;
+
+        &:hover {
+            color: var(--dangerColor);
+            background-color: #fee2e2;
+        }
+    }
+}
 
 // Utilities CSS
 @import "./utilities";

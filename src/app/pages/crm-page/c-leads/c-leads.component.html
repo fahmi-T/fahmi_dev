@@ -69,7 +69,7 @@
                         <mat-icon>close</mat-icon>
                     </button>
                 </mat-form-field>
-  <mat-form-field appearance="outline" class="small-form-field m-0" style="width: 220px; min-width: 220px;">
+                <mat-form-field appearance="outline" class="small-form-field m-0" style="width: 220px; min-width: 220px;">
                     <mat-label>User Location</mat-label>
                     <input matInput [ngModelOptions]="{standalone: true}" [(ngModel)]="searchLocationField"
                         (keyup)="applyLocationFilter()">
@@ -77,6 +77,50 @@
                     <button *ngIf="searchLocationField" mat-icon-button matSuffix (click)="clearSearchLocation()">
                         <mat-icon>close</mat-icon>
                     </button>
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="small-form-field m-0" style="width: 220px; min-width: 220px;">
+                    <mat-label>State</mat-label>
+                    <mat-select [ngModelOptions]="{standalone: true}" [(ngModel)]="selectedState"
+                        (openedChange)="onStateDropdownOpened($event)" (selectionChange)="filterState($event)">
+                        <div class="select-search-box" (click)="$event.stopPropagation()"
+                            (keydown)="$event.stopPropagation()">
+                            <input class="select-search-input" type="text" placeholder="search here ..." [value]="stateSearchTerm"
+                                (input)="filterStateOptions($any($event.target).value)">
+                            <button *ngIf="stateSearchTerm" type="button" class="select-search-clear-button"
+                                (click)="filterStateOptions('')">
+                                ×
+                            </button>
+                        </div>
+                        <mat-option value="">All</mat-option>
+                        <mat-option *ngFor="let option of filteredStateOptions" [value]="option.value">
+                            {{ option.label }}
+                        </mat-option>
+                        <mat-option *ngIf="!filteredStateOptions.length" disabled>
+                            No states found
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="small-form-field m-0" style="width: 220px; min-width: 220px;">
+                    <mat-label>District</mat-label>
+                    <mat-select [ngModelOptions]="{standalone: true}" [(ngModel)]="selectedDistrict"
+                        (openedChange)="onDistrictDropdownOpened($event)" (selectionChange)="filterDistrict($event)">
+                        <div class="select-search-box" (click)="$event.stopPropagation()"
+                            (keydown)="$event.stopPropagation()">
+                            <input class="select-search-input" type="text" placeholder="search here ..." [value]="districtSearchTerm"
+                                (input)="filterDistrictOptions($any($event.target).value)">
+                            <button *ngIf="districtSearchTerm" type="button" class="select-search-clear-button"
+                                (click)="filterDistrictOptions('')">
+                                ×
+                            </button>
+                        </div>
+                        <mat-option value="">All</mat-option>
+                        <mat-option *ngFor="let option of filteredDistrictOptions" [value]="option.value">
+                            {{ option.label }}
+                        </mat-option>
+                        <mat-option *ngIf="!filteredDistrictOptions.length" disabled>
+                            No districts found
+                        </mat-option>
+                    </mat-select>
                 </mat-form-field>
                 <!-- <mat-form-field appearance="outline" class="small-form-field m-0" style="width: 220px; min-width: 220px;">
                     <mat-label>Status</mat-label>

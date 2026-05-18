@@ -122,6 +122,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
 
     activeTab: 'incentives' | 'sales' = 'sales';
     selectedCustomerId = '';
+    selectedSalesAssignedTo = '';
     customers: any[] = [];
     customerSearch = '';
     salesPage = 1;
@@ -136,6 +137,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
     salesDisplayedColumns: string[] = [
         'invoice_no',
         'customer_name',
+        'contact_owner',
         'item_count',
         'grand_total',
         'created_at',
@@ -296,6 +298,11 @@ export class ReportsComponent implements OnInit, AfterViewInit {
     }
 
     onCustomerChange(): void {
+        this.salesPage = 1;
+        this.getSalesList();
+    }
+
+    onSalesAssignedToChange(): void {
         this.salesPage = 1;
         this.getSalesList();
     }
@@ -520,6 +527,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
     private getSalesList(): void {
         const params = this.invoiceService.buildListParams({
             customer_id: this.selectedCustomerId,
+            assigned_to: this.selectedSalesAssignedTo,
         });
 
         this.invoiceService.getInvoiceList(this.salesPage, params).subscribe({
@@ -553,6 +561,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
                 customer?.name ||
                 customer?.user_name ||
                 'N/A';
+            const contactOwner = this.formatContactOwners(customer?.contact_owner);
             const mappedItems = Array.isArray(invoice?.items)
                 ? invoice.items.map((item: any) => ({
                       id: item.id,
@@ -583,6 +592,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
                 id: invoice.id,
                 customer_id: customer?.id || invoice?.admin_id || '',
                 customer_name: customerName,
+                contact_owner: contactOwner,
                 invoice_no: invoice.invoice_no || 'N/A',
                 grand_total: Number(invoice.grand_total || 0),
                 created_at: invoice.createdAt,
@@ -608,6 +618,18 @@ export class ReportsComponent implements OnInit, AfterViewInit {
             };
         });
     }
+
+    private formatContactOwners(owners: any): string {
+        if (Array.isArray(owners)) {
+            const ownerNames = owners
+                .map((owner: any) => owner?.name || owner?.user_name || owner)
+                .filter(Boolean);
+
+            return ownerNames.length ? ownerNames.join(', ') : 'N/A';
+        }
+
+        return owners?.name || owners?.user_name || owners || 'N/A';
+    }
 }
 
 interface SalesItemRow {
@@ -628,6 +650,7 @@ interface SalesRow {
     id: any;
     customer_id: any;
     customer_name: string;
+    contact_owner: string;
     invoice_no: string;
     grand_total: number;
     created_at: any;

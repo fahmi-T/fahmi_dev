@@ -169,9 +169,23 @@
                         <label class="main-label d-block lh-1 text-black">State</label>
                         <mat-form-field>
                             <mat-label>Select state</mat-label>
-                            <mat-select formControlName="state" (selectionChange)="onStateChange($event.value)">
-                                <mat-option *ngFor="let option of stateOptions" [value]="option.value">
+                            <mat-select formControlName="state" (openedChange)="onStateDropdownOpened($event)"
+                                (selectionChange)="onStateChange($event.value)">
+                                <div class="select-search-box" (click)="$event.stopPropagation()"
+                                    (keydown)="$event.stopPropagation()">
+                                    <input class="select-search-input" type="text" placeholder="search here ..."
+                                        [value]="stateSearchTerm"
+                                        (input)="filterStateOptions($any($event.target).value)">
+                                    <button *ngIf="stateSearchTerm" type="button" class="select-search-clear-button"
+                                        (click)="filterStateOptions('')">
+                                        ×
+                                    </button>
+                                </div>
+                                <mat-option *ngFor="let option of filteredStateOptions" [value]="option.value">
                                     {{ option.label }}
+                                </mat-option>
+                                <mat-option *ngIf="!filteredStateOptions.length" disabled>
+                                    No states found
                                 </mat-option>
                             </mat-select>
                         </mat-form-field>
@@ -182,9 +196,22 @@
                         <label class="main-label d-block lh-1 text-black">District</label>
                         <mat-form-field>
                             <mat-label>Select district</mat-label>
-                            <mat-select formControlName="district">
-                                <mat-option *ngFor="let option of districtOptions" [value]="option.value">
+                            <mat-select formControlName="district" (openedChange)="onDistrictDropdownOpened($event)">
+                                <div class="select-search-box" (click)="$event.stopPropagation()"
+                                    (keydown)="$event.stopPropagation()">
+                                    <input class="select-search-input" type="text" placeholder="search here ..."
+                                        [value]="districtSearchTerm"
+                                        (input)="filterDistrictOptions($any($event.target).value)">
+                                    <button *ngIf="districtSearchTerm" type="button" class="select-search-clear-button"
+                                        (click)="filterDistrictOptions('')">
+                                        ×
+                                    </button>
+                                </div>
+                                <mat-option *ngFor="let option of filteredDistrictOptions" [value]="option.value">
                                     {{ option.label }}
+                                </mat-option>
+                                <mat-option *ngIf="!filteredDistrictOptions.length" disabled>
+                                    No districts found
                                 </mat-option>
                             </mat-select>
                         </mat-form-field>

@@ -267,6 +267,16 @@
                         </mat-option>
                     </mat-select>
                 </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Assigned to</mat-label>
+                    <mat-select [(ngModel)]="selectedSalesAssignedTo" (selectionChange)="onSalesAssignedToChange()">
+                        <mat-option value="">All</mat-option>
+                        <mat-option *ngFor="let user of users" [value]="user.id">
+                            {{ user.name || user.user_name }}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
             </div>
 
             <div class="all-projects-table mt-20">
@@ -280,6 +290,11 @@
                         <ng-container matColumnDef="customer_name">
                             <th mat-header-cell *matHeaderCellDef>Customer</th>
                             <td mat-cell *matCellDef="let element">{{ element.customer_name }}</td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="contact_owner">
+                            <th mat-header-cell *matHeaderCellDef>Assigned to</th>
+                            <td mat-cell *matCellDef="let element">{{ element.contact_owner }}</td>
                         </ng-container>
 
                         <ng-container matColumnDef="item_count">
@@ -321,7 +336,7 @@
                         <tr mat-header-row *matHeaderRowDef="salesDisplayedColumns"></tr>
                         <tr mat-row *matRowDef="let row; columns: salesDisplayedColumns;"></tr>
                         <tr class="mat-row" *matNoDataRow>
-                            <td class="mat-cell" colspan="6">No sales found</td>
+                            <td class="mat-cell" colspan="7">No sales found</td>
                         </tr>
                     </table>
                 </div>
