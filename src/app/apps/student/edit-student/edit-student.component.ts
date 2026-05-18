@@ -564,6 +564,20 @@ export class EditStudentComponent implements OnInit {
         this.router.navigate(['/students']);
     }
 
+    openCreateInvoice(): void {
+        if (!this.studentId) {
+            this.toastr.error('Please save the customer before creating an invoice.', 'Error');
+            return;
+        }
+
+        this.router.navigate(['/reports/add-sales'], {
+            queryParams: {
+                customer_id: this.studentId,
+                returnUrl: this.router.url,
+            },
+        });
+    }
+
     private markFormGroupTouched(): void {
         Object.keys(this.studentForm.controls).forEach((key) => {
             const control = this.studentForm.get(key);

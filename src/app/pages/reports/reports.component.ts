@@ -117,17 +117,22 @@ export class ReportsComponent implements OnInit, AfterViewInit {
     incentiveUserId = '';
     incentiveFromDate: Date | null = null;
     incentiveToDate: Date | null = null;
+    incentiveTotalRecords = 0;
+    incentiveTotalAmount = 0;
     users: any[] = [];
     user_type: any;
 
     activeTab: 'incentives' | 'sales' = 'sales';
     selectedCustomerId = '';
     selectedSalesAssignedTo = '';
+    salesFromDate: Date | null = null;
+    salesToDate: Date | null = null;
     customers: any[] = [];
     customerSearch = '';
     salesPage = 1;
     salesPageSize = 20;
     salesTotalRecords = 0;
+    salesTotalAmount = 0;
     salesRows: SalesRow[] = [];
     selectedIncentiveInvoice: SalesRow | null = null;
     incentiveForm!: FormGroup;
@@ -208,6 +213,9 @@ export class ReportsComponent implements OnInit, AfterViewInit {
             next: (response) => {
                 if (response?.success) {
                     const incentives = response.data?.incentives || [];
+                    this.incentiveTotalRecords =
+                        response.data?.total || response.data?.count || incentives.length;
+                    this.incentiveTotalAmount = Number(response.data?.total_amount || 0);
                     this.incentiveRows = incentives.flatMap((incentive: any) => {
                         const items = Array.isArray(incentive?.items)
                             ? incentive.items
@@ -232,10 +240,14 @@ export class ReportsComponent implements OnInit, AfterViewInit {
                     });
                 } else {
                     this.incentiveRows = [];
+                    this.incentiveTotalRecords = 0;
+                    this.incentiveTotalAmount = 0;
                 }
             },
             error: () => {
                 this.incentiveRows = [];
+                this.incentiveTotalRecords = 0;
+                this.incentiveTotalAmount = 0;
             },
         });
     }
@@ -307,6 +319,33 @@ export class ReportsComponent implements OnInit, AfterViewInit {
         this.getSalesList();
     }
 
+    onSalesDateChange(): void {
+        this.salesPage = 1;
+        this.getSalesList();
+    }
+
+    clearSalesFromDate(): void {
+        this.salesFromDate = null;
+        this.onSalesDateChange();
+    }
+
+    clearSalesToDate(): void {
+        this.salesToDate = null;
+        this.onSalesDateChange();
+    }
+
+    clearSalesFilters(): void {
+        this.selectedCustomerId = '';
+        this.selectedSalesAssignedTo = '';
+        this.salesFromDate = null;
+        this.salesToDate = null;
+        this.customerSearch = '';
+        this.salesPage = 1;
+        this.salesPaginator?.firstPage();
+        this.getCustomers();
+        this.getSalesList();
+    }
+
     editSale(invoice: SalesRow): void {
         this.router.navigate(['/reports/add-sales'], { state: { sale: invoice } });
     }
@@ -316,6 +355,11 @@ export class ReportsComponent implements OnInit, AfterViewInit {
     }
 
     openCreateIncentiveDialog(invoice: SalesRow): void {
+        if (invoice?.incentive_created) {
+            this.toastr.info('Incentive already created for this invoice.', 'Info');
+            return;
+        }
+
         this.selectedIncentiveInvoice = invoice;
         this.assignedIncentiveUsers = [];
         this.isLoadingIncentiveUsers = true;
@@ -378,6 +422,12 @@ export class ReportsComponent implements OnInit, AfterViewInit {
     }
 
     submitIncentive(): void {
+        if (this.selectedIncentiveInvoice?.incentive_created) {
+            this.toastr.info('Incentive already created for this invoice.', 'Info');
+            this.closeIncentiveDialog();
+            return;
+        }
+
         if (this.incentiveForm.invalid || this.hasInvalidIncentivePercentageTotal()) {
             this.incentiveForm.markAllAsTouched();
             this.toastr?.error(
@@ -391,6 +441,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
 
         const payload = {
             customer_id: Number(this.selectedIncentiveInvoice?.customer_id || 0),
+            invoice_id: Number(this.selectedIncentiveInvoice?.id || 0),
             total_amount: Number(this.incentiveForm.get('incentive_amount')?.value || 0),
             items: this.incentiveItems.getRawValue().map((item: any) => ({
                 user_id: Number(item.user_id),
@@ -528,6 +579,8 @@ export class ReportsComponent implements OnInit, AfterViewInit {
         const params = this.invoiceService.buildListParams({
             customer_id: this.selectedCustomerId,
             assigned_to: this.selectedSalesAssignedTo,
+            from_date: this.salesFromDate ? this.formatDateParam(this.salesFromDate) : '',
+            to_date: this.salesToDate ? this.formatDateParam(this.salesToDate) : '',
         });
 
         this.invoiceService.getInvoiceList(this.salesPage, params).subscribe({
@@ -536,17 +589,20 @@ export class ReportsComponent implements OnInit, AfterViewInit {
                     this.salesRows = this.mapSalesRows(response.data?.invoices || []);
                     this.salesTotalRecords =
                         response.data?.total || response.data?.count || this.salesRows.length;
+                    this.salesTotalAmount = Number(response.data?.total_amount || 0);
                     this.salesDataSource.data = this.salesRows;
                 } else {
                     this.salesRows = [];
                     this.salesDataSource.data = [];
                     this.salesTotalRecords = 0;
+                    this.salesTotalAmount = 0;
                 }
             },
             error: () => {
                 this.salesRows = [];
                 this.salesDataSource.data = [];
                 this.salesTotalRecords = 0;
+                this.salesTotalAmount = 0;
             },
         });
     }
@@ -594,6 +650,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
                 customer_name: customerName,
                 contact_owner: contactOwner,
                 invoice_no: invoice.invoice_no || 'N/A',
+                incentive_created: Boolean(invoice?.incentive_created),
                 grand_total: Number(invoice.grand_total || 0),
                 created_at: invoice.createdAt,
                 item_count: mappedItems.length,
@@ -652,6 +709,7 @@ interface SalesRow {
     customer_name: string;
     contact_owner: string;
     invoice_no: string;
+    incentive_created: boolean;
     grand_total: number;
     created_at: any;
     item_count: number;

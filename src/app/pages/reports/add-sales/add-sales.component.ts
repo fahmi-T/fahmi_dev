@@ -15,7 +15,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { CourseService } from '../../../services/course.service';
 import { InvoiceService } from '../../../services/invoice.service';
@@ -43,11 +43,13 @@ export class AddSalesComponent implements OnInit {
     invoiceEditId: string | null = null;
     selectedCustomerId: any = '';
     customers: any[] = [];
+    selectedCustomerOption: any = null;
     customerSearch = '';
     masterProducts: any[] = [];
     variantOptionsByItemIndex: any[][] = [];
     isSubmittingSale = false;
     isSubmitAttempted = false;
+    returnUrl = '/reports';
     @ViewChild('customerModel') customerModel?: NgModel;
     private readonly saleState: SalesRow | null;
 
@@ -58,6 +60,7 @@ export class AddSalesComponent implements OnInit {
         private studentService: StudentService,
         private toastr: ToastrService,
         private router: Router,
+        private route: ActivatedRoute,
     ) {
         this.saleState =
             (this.router.getCurrentNavigation()?.extras.state?.['sale'] as SalesRow) ||
@@ -71,6 +74,8 @@ export class AddSalesComponent implements OnInit {
 
         if (this.saleState?.id) {
             this.populateSaleForm(this.saleState);
+        } else {
+            this.applyCustomerFromQueryParams();
         }
     }
 
@@ -170,7 +175,7 @@ export class AddSalesComponent implements OnInit {
                                 : 'Sale created successfully'),
                         'Success',
                     );
-                    this.router.navigate(['/reports']);
+                    this.router.navigateByUrl(this.returnUrl || '/reports');
                 } else {
                     this.toastr.error(response?.message || 'Failed to save sale', 'Error');
                 }
@@ -182,6 +187,10 @@ export class AddSalesComponent implements OnInit {
                 console.error('Sales invoice API error:', error);
             },
         });
+    }
+
+    goBack(): void {
+        this.router.navigateByUrl(this.returnUrl || '/reports');
     }
 
     private initializeInvoiceForm(): void {
@@ -243,11 +252,56 @@ export class AddSalesComponent implements OnInit {
         this.studentService.getStudent(1, params).subscribe({
             next: (response) => {
                 this.customers = response?.success ? response.data?.customer || [] : [];
+                this.prependSelectedCustomerIfMissing();
             },
             error: () => {
                 this.customers = [];
             },
         });
+    }
+
+    private applyCustomerFromQueryParams(): void {
+        const customerId = this.route.snapshot.queryParamMap.get('customer_id');
+        this.returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') || '/reports';
+
+        if (!customerId) {
+            return;
+        }
+
+        this.selectedCustomerId = customerId;
+        this.ensureSelectedCustomerLoaded(customerId);
+        this.loadCustomerItems(customerId);
+    }
+
+    private ensureSelectedCustomerLoaded(customerId: any): void {
+        this.studentService.getStudentById(customerId).subscribe({
+            next: (response) => {
+                const customer = response?.success ? response.customer : null;
+                this.selectedCustomerOption = customer;
+                if (
+                    customer &&
+                    !this.customers.some(
+                        (item: any) => String(item.id) === String(customerId),
+                    )
+                ) {
+                    this.customers = [customer, ...this.customers];
+                }
+            },
+        });
+    }
+
+    private prependSelectedCustomerIfMissing(): void {
+        if (!this.selectedCustomerOption) {
+            return;
+        }
+
+        const exists = this.customers.some(
+            (item: any) =>
+                String(item.id) === String(this.selectedCustomerOption.id),
+        );
+        if (!exists) {
+            this.customers = [this.selectedCustomerOption, ...this.customers];
+        }
     }
 
     private loadCustomerItems(customerId: any): void {

@@ -159,11 +159,11 @@
         <ng-container *ngIf="activeTab === 'incentives'">
             <div class="report-title mt-20">Incentives</div>
             <div class="filters-grid mt-20">
-            <mat-form-field appearance="outline">
+            <!-- <mat-form-field appearance="outline">
                 <mat-label>Search Incentive</mat-label>
                 <input matInput [(ngModel)]="incentiveSearch" (keyup)="onIncentiveSearch()"
                     placeholder="Search by user" />
-            </mat-form-field>
+            </mat-form-field> -->
 
             <mat-form-field appearance="outline">
                 <mat-label>User</mat-label>
@@ -204,6 +204,16 @@
                     Clear
                 </button>
             </div>
+            </div>
+            <div class="sales-summary-grid mt-20">
+                <div class="sales-summary-item">
+                    <span class="sales-summary-label">Total Incentives</span>
+                    <span class="sales-summary-value">{{ incentiveTotalRecords }}</span>
+                </div>
+                <div class="sales-summary-item">
+                    <span class="sales-summary-label">Total Amount</span>
+                    <span class="sales-summary-value">{{ incentiveTotalAmount | number:'1.2-2' }}</span>
+                </div>
             </div>
             <div class="report-table mt-20">
             <table>
@@ -277,6 +287,67 @@
                         </mat-option>
                     </mat-select>
                 </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>From Date</mat-label>
+                    <input
+                        matInput
+                        [matDatepicker]="salesFromPicker"
+                        [(ngModel)]="salesFromDate"
+                        (dateChange)="onSalesDateChange()"
+                    />
+                    <button
+                        *ngIf="salesFromDate"
+                        matSuffix
+                        mat-icon-button
+                        type="button"
+                        aria-label="Clear from date"
+                        (click)="clearSalesFromDate()"
+                    >
+                        <i class="material-symbols-outlined">close</i>
+                    </button>
+                    <mat-datepicker-toggle matSuffix [for]="salesFromPicker"></mat-datepicker-toggle>
+                    <mat-datepicker #salesFromPicker></mat-datepicker>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>To Date</mat-label>
+                    <input
+                        matInput
+                        [matDatepicker]="salesToPicker"
+                        [(ngModel)]="salesToDate"
+                        (dateChange)="onSalesDateChange()"
+                    />
+                    <button
+                        *ngIf="salesToDate"
+                        matSuffix
+                        mat-icon-button
+                        type="button"
+                        aria-label="Clear to date"
+                        (click)="clearSalesToDate()"
+                    >
+                        <i class="material-symbols-outlined">close</i>
+                    </button>
+                    <mat-datepicker-toggle matSuffix [for]="salesToPicker"></mat-datepicker-toggle>
+                    <mat-datepicker #salesToPicker></mat-datepicker>
+                </mat-form-field>
+
+                <div class="filter-actions">
+                    <button mat-stroked-button type="button" (click)="clearSalesFilters()">
+                        Clear Filters
+                    </button>
+                </div>
+            </div>
+
+            <div class="sales-summary-grid mt-20">
+                <div class="sales-summary-item">
+                    <span class="sales-summary-label">Total Invoices</span>
+                    <span class="sales-summary-value">{{ salesTotalRecords }}</span>
+                </div>
+                <div class="sales-summary-item">
+                    <span class="sales-summary-label">Total Amount</span>
+                    <span class="sales-summary-value">{{ salesTotalAmount | number:'1.2-2' }}</span>
+                </div>
             </div>
 
             <div class="all-projects-table mt-20">
@@ -322,9 +393,12 @@
                                         color="primary"
                                         type="button"
                                         class="incentive-action-btn"
+                                        [disabled]="element.incentive_created"
+                                        [matTooltip]="element.incentive_created ? 'Incentive already created' : 'Create incentive'"
+                                        matTooltipPosition="above"
                                         (click)="openCreateIncentiveDialog(element)"
                                     >
-                                        Incentive
+                                        {{ element.incentive_created ? 'Created' : 'Incentive' }}
                                     </button>
                                     <a mat-button matTooltip="Edit Sale" matTooltipPosition="above" (click)="editSale(element)">
                                         <i class="material-symbols-outlined">edit</i>

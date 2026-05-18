@@ -519,6 +519,10 @@
                         aria-hidden="true"></span>
                     {{ editMode ? 'Edit Customer' : 'Create Customer' }}
                 </button>
+                <button *ngIf="editMode" mat-button type="button" class="create-invoice-btn"
+                    (click)="openCreateInvoice()">
+                    Create Invoice
+                </button>
             </div>
         </form>
     </mat-card-content>

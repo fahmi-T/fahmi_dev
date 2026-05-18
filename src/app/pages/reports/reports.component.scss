@@ -41,6 +41,32 @@
     grid-template-columns: minmax(240px, 420px);
 }
 
+.sales-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.sales-summary-item {
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 12px 14px;
+    background: #fff;
+}
+
+.sales-summary-label {
+    display: block;
+    color: #6b7280;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.sales-summary-value {
+    color: #111827;
+    font-size: 20px;
+    font-weight: 700;
+}
+
 .table-responsive {
     overflow-x: auto;
 }
@@ -147,6 +173,12 @@
     display: grid;
     grid-template-columns: repeat(5, minmax(160px, 1fr));
     gap: 12px;
+}
+
+.filter-actions {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
 }
 
 .report-title {

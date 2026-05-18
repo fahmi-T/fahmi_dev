@@ -21,7 +21,7 @@
             <h5 class="mb-0">{{ invoiceEditId ? 'Update Sales' : 'Add Sales' }}</h5>
         </mat-card-title>
         <mat-card-subtitle>
-            <button mat-flat-button type="button" class="secondary-action-btn" routerLink="/reports">
+            <button mat-flat-button type="button" class="secondary-action-btn" (click)="goBack()">
                 Back
             </button>
         </mat-card-subtitle>
@@ -190,7 +190,7 @@
                     <span *ngIf="isSubmittingSale" class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
                     {{ invoiceEditId ? 'Update Sales' : 'Create Invoice' }}
                 </button>
-                <button mat-flat-button type="button" class="secondary-action-btn" routerLink="/reports">
+                <button mat-flat-button type="button" class="secondary-action-btn" (click)="goBack()">
                     Cancel
                 </button>
             </div>

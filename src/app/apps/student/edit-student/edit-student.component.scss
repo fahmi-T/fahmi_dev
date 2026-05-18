@@ -172,6 +172,10 @@
                                 margin-left: 10px;
                                 background-color: var(--dangerColor);
                             }
+
+                            &.create-invoice-btn {
+                                background-color: var(--daxaColor);
+                            }
                         }
                     }
                 }
