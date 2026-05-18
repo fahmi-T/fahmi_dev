@@ -460,6 +460,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
                     );
                     this.closeIncentiveDialog();
                     this.getIncentives();
+                    this.getSalesList();
                 } else {
                     this.toastr.error(response?.message || 'Failed to create incentive', 'Error');
                 }
