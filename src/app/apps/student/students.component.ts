@@ -102,7 +102,6 @@ export class StudentsComponent {
         'phone',
         'location',
         'createdDate',
-        'courses',
         'contact_owner',
         'action',
     ];

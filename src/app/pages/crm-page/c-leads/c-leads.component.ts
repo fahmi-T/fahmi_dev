@@ -100,7 +100,6 @@ export class CLeadsComponent {
         'location',
         'assign_to',
         'created_date',
-        'courses',
         'status',
         'lead_source',
         'action',
