@@ -122,15 +122,15 @@
                         </mat-option>
                     </mat-select>
                 </mat-form-field>
-                <!-- <mat-form-field appearance="outline" class="small-form-field m-0" style="width: 220px; min-width: 220px;">
-                    <mat-label>Status</mat-label>
+                <mat-form-field appearance="outline" class="small-form-field m-0" style="width: 220px; min-width: 220px;">
+                    <mat-label>Lead Status</mat-label>
                     <mat-select [ngModelOptions]="{standalone: true}" [(ngModel)]="selectedStatus"
                         (selectionChange)="filterStatus($event)">
                         <mat-option *ngFor="let option of statusOptions" [value]="option.value">
                             {{ option.label }}
                         </mat-option>
                     </mat-select>
-                </mat-form-field> -->
+                </mat-form-field>
 
                 <mat-form-field *ngIf="user_type == 'ADMIN'" appearance="outline" class="small-form-field m-0" style="width: 220px; min-width: 220px;">
                     <mat-label>Assign to</mat-label>
