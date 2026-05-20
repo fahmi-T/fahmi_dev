@@ -82,8 +82,7 @@
                                 </div>
                                 <div class="col-md-4 col-sm-6 mb-15">
                                     <strong>Assigned To:</strong>
-                                    <div>{{ taskData?.assigned_to?.name || taskData?.assigned_to?.user_name || 'N/A' }}
-                                    </div>
+                                    <div>{{ getAssignedToDisplay(taskData?.assigned_to) }}</div>
                                 </div>
                                 <div class="col-md-4 col-sm-6 mb-15">
                                     <strong>Due Date:</strong>

@@ -1462,6 +1462,35 @@ export class HdCreateTicketComponent {
         return [];
     }
 
+    getAssignedToDisplay(assignedTo: any): string {
+        if (Array.isArray(assignedTo)) {
+            const names = assignedTo
+                .map((user: any) => this.getAssigneeName(user))
+                .filter(Boolean);
+
+            return names.length ? names.join(', ') : 'N/A';
+        }
+
+        return this.getAssigneeName(assignedTo) || 'N/A';
+    }
+
+    private getAssigneeName(assignee: any): string {
+        if (assignee === null || assignee === undefined || assignee === '') {
+            return '';
+        }
+
+        if (typeof assignee === 'string' || typeof assignee === 'number') {
+            return String(assignee);
+        }
+
+        return (
+            assignee?.name ||
+            assignee?.user_name ||
+            assignee?.email ||
+            ''
+        );
+    }
+
     private applyCurrentUserAssigneeIfNeeded(): void {
         if (String(this.user_type || '').trim().toUpperCase() !== 'USER' || !this.currentUserId) {
             return;
