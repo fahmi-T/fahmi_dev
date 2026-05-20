@@ -208,32 +208,30 @@ export class EditStudentComponent implements OnInit {
         this.studentForm = this.formBuilder.group({
             firstName: ['', [trimmedRequiredValidator()]],
             // lastName: ['', Validators.required],
-            title: ['', Validators.required],
-            company_name: ['', Validators.required],
-            designation: ['', Validators.required],
-            lead_value: ['', [Validators.required, Validators.min(0)]],
+            title: [''],
+            company_name: [''],
+            designation: [''],
+            lead_value: [''],
             phone: [
                 '',
                 [Validators.required, Validators.pattern(CRM_PHONE_PATTERN)],
             ],
             pincode: [
-                '',
-                [Validators.required, Validators.pattern(CRM_PINCODE_PATTERN)],
+                ''
             ],
             whatsappNumber: [
-                '',
-                [Validators.required, Validators.pattern(CRM_PHONE_PATTERN)],
+                ''
             ],
-            email: ['', [optionalEmailValidator()]],
+            email: [''],
             address: [''],
             // otherStatus: ['', Validators.required],
-            code: ['', Validators.required],
-            district: [''],
-            state: [''],
+            code: [''],
+            district: ['', Validators.required],
+            state: ['', Validators.required],
             user_location: ['', [trimmedRequiredValidator()]],
             institute_type: ['', Validators.required],
             customer_type: ['', Validators.required],
-            remarks: ['', [trimmedRequiredValidator()]],
+            remarks: [''],
             // campaign_id: [''],
             contact_owner: [[], Validators.required],
         });
