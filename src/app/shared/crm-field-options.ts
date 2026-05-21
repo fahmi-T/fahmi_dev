@@ -243,14 +243,20 @@ export const CUSTOMER_KIND_OPTIONS = [
 ];
 
 export const ACTIVE_INACTIVE_OPTIONS = [
-    { value: true, label: 'Active' },
-    { value: false, label: 'Inactive' },
+    { value: 'NOT_REACHABLE', label: 'NOT REACHABLE' },
+    { value: 'DETAILS_SHARED', label: 'DETAILS SHARED' },
+    { value: 'NOT_INTERESTED', label: 'NOT INTERESTED' },
+    { value: 'NOT_ENQUIRED', label: 'NOT ENQUIRED' },
+    { value: 'INACTIVE', label: 'INACTIVE' },
 ];
 
 export const ACTIVE_INACTIVE_FILTER_OPTIONS = [
     { value: '', label: 'All' },
-    { value: 'true', label: 'Active' },
-    { value: 'false', label: 'Inactive' },
+   { value: 'NOT_REACHABLE', label: 'NOT REACHABLE' },
+    { value: 'DETAILS_SHARED', label: 'DETAILS SHARED' },
+    { value: 'NOT_INTERESTED', label: 'NOT INTERESTED' },
+    { value: 'NOT_ENQUIRED', label: 'NOT ENQUIRED' },
+    { value: 'INACTIVE', label: 'INACTIVE' },
 ];
 
 export const LEAD_STATUS_OPTIONS = [

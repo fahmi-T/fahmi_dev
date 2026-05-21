@@ -1,4 +1,4 @@
-import { formatDate, NgFor, NgIf } from '@angular/common';
+import { formatDate, NgClass, NgFor, NgIf } from '@angular/common';
 import { Component, TemplateRef, ViewChild } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -26,6 +26,7 @@ import { CourseService } from '../../../services/course.service';
 import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import {
     ACTIVE_INACTIVE_FILTER_OPTIONS,
+    ACTIVE_INACTIVE_OPTIONS,
     INDIA_STATE_DISTRICT_MAP,
     INDIA_STATE_OPTIONS,
     INSTITUTE_TYPE_OPTIONS,
@@ -63,6 +64,7 @@ import {
         FormsModule, // ✅ needed for [(ngModel)]
         MatDialogModule,
         NgFor,
+        NgClass,
     ],
     templateUrl: './c-contacts.component.html',
     styleUrl: './c-contacts.component.scss',
@@ -70,6 +72,9 @@ import {
 export class CContactsComponent {
     ELEMENT_DATA: PeriodicElement[] = [];
     readonly statusOptions = ACTIVE_INACTIVE_FILTER_OPTIONS;
+    private readonly statusLabelMap = new Map(
+        ACTIVE_INACTIVE_OPTIONS.map((option) => [option.value, option.label]),
+    );
     readonly instituteTypeOptions = INSTITUTE_TYPE_OPTIONS;
     readonly stateOptions = INDIA_STATE_OPTIONS;
     filteredStateOptions = INDIA_STATE_OPTIONS;
@@ -514,12 +519,43 @@ export class CContactsComponent {
         }
     }
 
-    private normalizeContactStatus(status: any): boolean {
-        if (typeof status === 'string') {
-            return status.toLowerCase() === 'true' || status.toLowerCase() === 'active';
+    getStatusLabel(status: any): string {
+        const normalizedStatus = this.normalizeContactStatus(status);
+
+        if (!normalizedStatus) {
+            return 'N/A';
         }
 
-        return !!status;
+        return (
+            this.statusLabelMap.get(normalizedStatus) ||
+            normalizedStatus.replace(/_/g, ' ')
+        );
+    }
+
+    isInactiveStatus(status: any): boolean {
+        return this.normalizeContactStatus(status) === 'INACTIVE';
+    }
+
+    private normalizeContactStatus(status: any): string {
+        if (typeof status === 'string') {
+            const normalized = status.trim();
+
+            if (!normalized) {
+                return '';
+            }
+
+            if (normalized.toLowerCase() === 'true') {
+                return 'ACTIVE';
+            }
+
+            if (normalized.toLowerCase() === 'false') {
+                return 'INACTIVE';
+            }
+
+            return normalized.toUpperCase();
+        }
+
+        return status ? 'ACTIVE' : 'INACTIVE';
     }
 
     private resetToFirstPage(): void {
