@@ -1,16 +1,30 @@
 .report-card {
-    padding: 10px 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.report-card .mat-mdc-card-content {
+    padding: 22px 24px 24px;
 }
 
 .report-tabs {
     display: flex;
+    align-items: center;
+    flex-wrap: wrap;
     gap: 8px;
     border-bottom: 1px solid #e3e3e3;
-    padding-bottom: 10px;
+    margin: -22px -24px 0;
+    padding: 12px 24px;
 
     button {
+        min-width: 122px;
+        height: 50px;
+        padding: 0 22px;
         border: 1px solid #e3e3e3;
-        border-radius: 6px;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 500;
+        text-transform: none;
 
         &.active {
             background: #eef3ff;
@@ -25,6 +39,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    padding-top: 8px;
 }
 
 .sales-action-btn {
@@ -172,7 +187,8 @@
 .filters-grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(160px, 1fr));
-    gap: 12px;
+    gap: 14px;
+    align-items: end;
 }
 
 .filter-actions {
@@ -187,6 +203,7 @@
     font-size: 20px;
     color: #c62828;
     margin-bottom: 16px;
+    padding-top: 8px;
 }
 
 .report-filters {
@@ -247,6 +264,22 @@
 }
 
 @media (max-width: 768px) {
+    .report-card .mat-mdc-card-content {
+        padding: 18px 16px 20px;
+    }
+
+    .report-tabs {
+        margin: -18px -16px 0;
+        padding: 10px 16px;
+    }
+
+    .report-tabs button {
+        min-width: 0;
+        flex: 1 1 0;
+        height: 46px;
+        padding: 0 14px;
+    }
+
     .report-table-half {
         width: 100%;
     }

@@ -135,6 +135,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
     salesTotalAmount = 0;
     salesRows: SalesRow[] = [];
     selectedIncentiveInvoice: SalesRow | null = null;
+    isIncentiveEditMode = false;
     incentiveForm!: FormGroup;
     isSubmittingIncentive = false;
     assignedIncentiveUsers: any[] = [];
@@ -355,11 +356,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
     }
 
     openCreateIncentiveDialog(invoice: SalesRow): void {
-        if (invoice?.incentive_created) {
-            this.toastr.info('Incentive already created for this invoice.', 'Info');
-            return;
-        }
-
+        this.isIncentiveEditMode = false;
         this.selectedIncentiveInvoice = invoice;
         this.assignedIncentiveUsers = [];
         this.isLoadingIncentiveUsers = true;
@@ -371,9 +368,50 @@ export class ReportsComponent implements OnInit, AfterViewInit {
         this.loadAssignedIncentiveUsers(invoice);
     }
 
+    openEditIncentiveDialog(invoice: SalesRow): void {
+        this.selectedIncentiveInvoice = invoice;
+        this.isIncentiveEditMode = true;
+        this.assignedIncentiveUsers = [];
+        this.isLoadingIncentiveUsers = true;
+        this.resetIncentiveForm(invoice, []);
+        this.incentiveDialogRef = this.dialog.open(this.incentiveDialog, {
+            width: '960px',
+            maxWidth: '95vw',
+        });
+        this.incentiveService.getIncentiveByInvoice(invoice.id).subscribe({
+            next: (response) => {
+                const incentive = response?.data?.incentive;
+
+                if (!response?.success || !incentive) {
+                    this.isLoadingIncentiveUsers = false;
+                    this.closeIncentiveDialog();
+                    this.toastr.error(
+                        response?.message || 'Failed to load incentive details.',
+                        'Error',
+                    );
+                    return;
+                }
+
+                this.loadAssignedIncentiveUsers(
+                    invoice,
+                    this.mapIncentiveRecord(incentive),
+                );
+            },
+            error: (error) => {
+                this.isLoadingIncentiveUsers = false;
+                this.closeIncentiveDialog();
+                this.toastr.error(
+                    error?.error?.message || 'Failed to load incentive details.',
+                    'Error',
+                );
+            },
+        });
+    }
+
     closeIncentiveDialog(): void {
         this.incentiveDialogRef?.close();
         this.selectedIncentiveInvoice = null;
+        this.isIncentiveEditMode = false;
         this.assignedIncentiveUsers = [];
         this.isLoadingIncentiveUsers = false;
     }
@@ -422,7 +460,7 @@ export class ReportsComponent implements OnInit, AfterViewInit {
     }
 
     submitIncentive(): void {
-        if (this.selectedIncentiveInvoice?.incentive_created) {
+        if (this.selectedIncentiveInvoice?.incentive_created && !this.isIncentiveEditMode) {
             this.toastr.info('Incentive already created for this invoice.', 'Info');
             this.closeIncentiveDialog();
             return;
@@ -440,29 +478,46 @@ export class ReportsComponent implements OnInit, AfterViewInit {
         }
 
         const payload = {
-            customer_id: Number(this.selectedIncentiveInvoice?.customer_id || 0),
-            invoice_id: Number(this.selectedIncentiveInvoice?.id || 0),
+            customer_id: String(this.selectedIncentiveInvoice?.customer_id || ''),
+            invoice_id: String(this.selectedIncentiveInvoice?.id || ''),
             total_amount: Number(this.incentiveForm.get('incentive_amount')?.value || 0),
             items: this.incentiveItems.getRawValue().map((item: any) => ({
-                user_id: Number(item.user_id),
+                user_id: String(item.user_id),
                 percentage: Number(item.percentage || 0),
                 incentive_amount: Number(item.incentive_amount || 0),
             })),
         };
 
         this.isSubmittingIncentive = true;
-        this.incentiveService.createIncentive(payload).subscribe({
+        const request$ =
+            this.isIncentiveEditMode && this.selectedIncentiveInvoice?.id
+                ? this.incentiveService.updateIncentiveByInvoice(
+                      payload,
+                      this.selectedIncentiveInvoice.id,
+                  )
+                : this.incentiveService.createIncentive(payload);
+
+        request$.subscribe({
             next: (response) => {
                 if (response?.success) {
                     this.toastr.success(
-                        response?.message || 'Incentive created successfully',
+                        response?.message ||
+                            (this.isIncentiveEditMode
+                                ? 'Incentive updated successfully'
+                                : 'Incentive created successfully'),
                         'Success',
                     );
                     this.closeIncentiveDialog();
                     this.getIncentives();
                     this.getSalesList();
                 } else {
-                    this.toastr.error(response?.message || 'Failed to create incentive', 'Error');
+                    this.toastr.error(
+                        response?.message ||
+                            (this.isIncentiveEditMode
+                                ? 'Failed to update incentive'
+                                : 'Failed to create incentive'),
+                        'Error',
+                    );
                 }
                 this.isSubmittingIncentive = false;
             },
@@ -490,39 +545,67 @@ export class ReportsComponent implements OnInit, AfterViewInit {
         });
     }
 
-    private resetIncentiveForm(invoice: SalesRow, assignedUsers: any[] = []): void {
-        const items = assignedUsers.map((user: any) =>
-            this.fb.group({
+    private resetIncentiveForm(
+        invoice: SalesRow,
+        assignedUsers: any[] = [],
+        incentiveRecord?: IncentiveRecord,
+    ): void {
+        const existingItems = incentiveRecord?.items || [];
+        const totalAmount = incentiveRecord?.total_amount ?? Number(invoice?.grand_total || 0);
+        const overallPercentage =
+            incentiveRecord?.incentive_percentage ??
+            existingItems.reduce(
+                (sum: number, item: IncentiveItemRecord) =>
+                    sum + Number(item.percentage || 0),
+                0,
+            );
+        const overallIncentiveAmount = existingItems.reduce(
+            (sum: number, item: IncentiveItemRecord) =>
+                sum + Number(item.incentive_amount || 0),
+            0,
+        );
+        const items = assignedUsers.map((user: any) => {
+            const existingItem = existingItems.find(
+                (item) => String(item.user_id) === String(user?.id || ''),
+            );
+
+            return this.fb.group({
                 user_id: [user?.id || '', Validators.required],
                 user_name: [user?.name || user?.user_name || 'N/A'],
                 percentage: [
-                    0,
+                    Number(existingItem?.percentage || 0),
                     [Validators.required, Validators.min(0), Validators.max(100)],
                 ],
-                incentive_amount: [0, [Validators.required, Validators.min(0)]],
-            }),
-        );
+                incentive_amount: [
+                    Number(existingItem?.incentive_amount || 0),
+                    [Validators.required, Validators.min(0)],
+                ],
+            });
+        });
 
         this.incentiveForm = this.fb.group({
-            total_amount: [
-                Number(invoice?.grand_total || 0),
-                [Validators.required, Validators.min(0)],
-            ],
+            total_amount: [totalAmount, [Validators.required, Validators.min(0)]],
             incentive_percentage: [
-                0,
+                Number(overallPercentage || 0),
                 [Validators.required, Validators.min(0), Validators.max(100)],
             ],
-            incentive_amount: [0, [Validators.required, Validators.min(0)]],
+            incentive_amount: [
+                Number(overallIncentiveAmount || 0),
+                [Validators.required, Validators.min(0)],
+            ],
             items: this.fb.array(items),
         });
     }
 
-    private loadAssignedIncentiveUsers(invoice: SalesRow): void {
+    private loadAssignedIncentiveUsers(
+        invoice: SalesRow,
+        incentiveRecord?: IncentiveRecord,
+    ): void {
         const customerId = Number(invoice?.customer_id || 0);
         if (!customerId) {
             this.assignedIncentiveUsers = [];
             this.isLoadingIncentiveUsers = false;
-            this.resetIncentiveForm(invoice, []);
+            this.resetIncentiveForm(invoice, [], incentiveRecord);
             return;
         }
 
@@ -531,12 +614,16 @@ export class ReportsComponent implements OnInit, AfterViewInit {
                 const customer =
                     response?.customer || response?.data?.customer || response?.data || {};
                 this.assignedIncentiveUsers = this.extractAssignedOwners(customer);
-                this.resetIncentiveForm(invoice, this.assignedIncentiveUsers);
+                this.resetIncentiveForm(
+                    invoice,
+                    this.assignedIncentiveUsers,
+                    incentiveRecord,
+                );
                 this.isLoadingIncentiveUsers = false;
             },
             error: () => {
                 this.assignedIncentiveUsers = [];
-                this.resetIncentiveForm(invoice, []);
+                this.resetIncentiveForm(invoice, [], incentiveRecord);
                 this.isLoadingIncentiveUsers = false;
                 this.toastr.error('Failed to load assigned users for this customer.', 'Error');
             },
@@ -552,6 +639,29 @@ export class ReportsComponent implements OnInit, AfterViewInit {
             return [owners];
         }
         return [];
+    }
+
+    private mapIncentiveRecord(incentive: any): IncentiveRecord {
+        return {
+            total_amount: Number(incentive?.total_amount || 0),
+            incentive_percentage: Array.isArray(incentive?.items)
+                ? incentive.items.reduce(
+                      (sum: number, item: any) => sum + Number(item?.percentage || 0),
+                      0,
+                  )
+                : 0,
+            items: Array.isArray(incentive?.items)
+                ? incentive.items.map((item: any) => ({
+                      user_id: item?.user?.id || item?.user_id || '',
+                      user_name:
+                          item?.user?.name ||
+                          item?.user?.user_name ||
+                          'N/A',
+                      percentage: Number(item?.percentage || 0),
+                      incentive_amount: Number(item?.incentive_amount || 0),
+                  }))
+                : [],
+        };
     }
 
     private syncReportsRoute(): void {
@@ -720,4 +830,17 @@ interface SalesRow {
     tax: number;
     item_total: number;
     items: SalesItemRow[];
+}
+
+interface IncentiveItemRecord {
+    user_id: any;
+    user_name: string;
+    percentage: number;
+    incentive_amount: number;
+}
+
+interface IncentiveRecord {
+    total_amount: number;
+    incentive_percentage: number;
+    items: IncentiveItemRecord[];
 }

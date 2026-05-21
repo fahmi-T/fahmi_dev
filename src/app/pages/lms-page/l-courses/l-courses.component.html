@@ -19,7 +19,7 @@
     </ol>
 </div>
 
-<mat-card class="daxa-card leads-card border-radius bg-white border-none d-block">
+<mat-card class="daxa-card leads-card courses-card border-radius bg-white border-none d-block">
     <mat-card-content>
         <mat-tab-group animationDuration="0ms">
             <mat-tab label="Product">
@@ -32,7 +32,7 @@
                             placeholder="Search product..." (keyup)="applyProductFilter($event)">
                     </form>
 
-                    <button mat-button type="button" class="add-new-btn" (click)="openProductDialog()">
+                    <button mat-flat-button color="primary" type="button" class="primary-action-btn" (click)="openProductDialog()">
                         + Add Product
                     </button>
                 </div>
@@ -97,9 +97,9 @@
             </mat-tab>
 
             <mat-tab label="Variants">
-                <div class="d-md-flex align-items-center justify-content-between mb-25">
-                    <div class="d-md-flex align-items-center gap-3">
-                        <form class="search-box position-relative mb-0">
+                <div class="variant-toolbar mb-25">
+                    <div class="variant-toolbar__filters">
+                        <form class="search-box variant-toolbar__search position-relative mb-0">
                             <i class="material-symbols-outlined">
                                 search
                             </i>
@@ -107,7 +107,7 @@
                                 placeholder="Search variant..." (keyup)="applyVariantSearch($event)">
                         </form>
 
-                        <mat-form-field class="mb-0">
+                        <mat-form-field class="variant-toolbar__field mb-0">
                             <mat-label>Product</mat-label>
                             <mat-select [(ngModel)]="variantProductId" name="variantProductId"
                                 (selectionChange)="onVariantFilterChange()">
@@ -118,7 +118,7 @@
                             </mat-select>
                         </mat-form-field>
 
-                        <mat-form-field class="mb-0">
+                        <mat-form-field class="variant-toolbar__field mb-0">
                             <mat-label>Status</mat-label>
                             <mat-select [(ngModel)]="variantStatus" name="variantStatus"
                                 (selectionChange)="onVariantFilterChange()">
@@ -129,7 +129,7 @@
                         </mat-form-field>
                     </div>
 
-                    <a mat-button class="add-new-btn" routerLink="/lms-page/create-course">
+                    <a mat-flat-button color="primary" class="primary-action-btn variant-toolbar__action" routerLink="/lms-page/create-course">
                         + Add New Variant
                     </a>
                 </div>

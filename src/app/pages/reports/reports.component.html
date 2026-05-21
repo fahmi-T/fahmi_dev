@@ -393,12 +393,11 @@
                                         color="primary"
                                         type="button"
                                         class="incentive-action-btn"
-                                        [disabled]="element.incentive_created"
-                                        [matTooltip]="element.incentive_created ? 'Incentive already created' : 'Create incentive'"
+                                        [matTooltip]="element.incentive_created ? 'Edit incentive' : 'Create incentive'"
                                         matTooltipPosition="above"
-                                        (click)="openCreateIncentiveDialog(element)"
+                                        (click)="element.incentive_created ? openEditIncentiveDialog(element) : openCreateIncentiveDialog(element)"
                                     >
-                                        {{ element.incentive_created ? 'Created' : 'Incentive' }}
+                                        {{ element.incentive_created ? 'Edit Incentive' : 'Create Incentive' }}
                                     </button>
                                     <a mat-button matTooltip="Edit Sale" matTooltipPosition="above" (click)="editSale(element)">
                                         <i class="material-symbols-outlined">edit</i>
@@ -423,7 +422,7 @@
 </mat-card>
 
 <ng-template #incentiveDialog>
-    <h2 mat-dialog-title>Create Incentive</h2>
+    <h2 mat-dialog-title>{{ isIncentiveEditMode ? 'Edit Incentive' : 'Create Incentive' }}</h2>
     <div mat-dialog-content>
         <form [formGroup]="incentiveForm">
             <div class="incentive-summary">
@@ -531,7 +530,7 @@
             (click)="submitIncentive()"
         >
             <span *ngIf="isSubmittingIncentive" class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
-            Submit
+            {{ isIncentiveEditMode ? 'Update' : 'Submit' }}
         </button>
     </div>
 </ng-template>

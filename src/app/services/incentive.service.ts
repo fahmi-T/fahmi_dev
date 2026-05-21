@@ -18,9 +18,15 @@ export class IncentiveService {
         );
     }
 
-    updateIncentive(payload: any, incentiveId: any): Observable<any> {
+    getIncentiveByInvoice(invoiceId: any): Observable<any> {
+        return this.http.get<any>(
+            `${this.apiUrl}/admin/incentive/view/${invoiceId}`,
+        );
+    }
+
+    updateIncentiveByInvoice(payload: any, invoiceId: any): Observable<any> {
         return this.http.patch<any>(
-            `${this.apiUrl}/admin/incentive/update/${incentiveId}`,
+            `${this.apiUrl}/admin/incentive/update-by-invoice/${invoiceId}`,
             payload,
         );
     }

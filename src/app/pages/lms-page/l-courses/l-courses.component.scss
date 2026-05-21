@@ -1,3 +1,45 @@
+.variant-toolbar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.variant-toolbar__filters {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    flex: 1 1 720px;
+    flex-wrap: wrap;
+}
+
+.variant-toolbar__search {
+    flex: 1 1 260px;
+    min-width: 240px;
+}
+
+.variant-toolbar__field {
+    flex: 0 0 320px;
+    min-width: 220px;
+}
+
+.variant-toolbar__action {
+    flex: 0 0 auto;
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+.primary-action-btn {
+    min-width: 92px;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: none;
+}
+
 .mat-mdc-card {
     &.daxa-card {
         &.courses-card {
@@ -44,7 +86,8 @@
                         display: block;
 
                         .mat-mdc-tab-header {
-                            display: block;
+                            display: flex;
+                            justify-content: flex-end;
                             text-align: right;
                             margin: {
                                 top: -26.5px;
@@ -55,31 +98,47 @@
                                 right: 20px;
                             };
                             .mat-mdc-tab {
-                                display: inline-block;
-                                margin-right: 10px;
-                                min-width: auto;
+                                display: inline-flex;
+                                align-items: stretch;
+                                min-width: 0;
                                 height: auto;
                                 padding: 0;
+                                margin: 0;
+                                border-radius: 10px;
+                                overflow: hidden;
                                 font: {
                                     size: 15px;
-                                    weight: 500;
+                                    weight: 600;
                                 };
+
+                                .mdc-tab__content {
+                                    width: 100%;
+                                }
+
                                 .mdc-tab__text-label {
-                                    border: 1px solid #e0e0e0;
-                                    color: var(--blackColor);
-                                    display: inline-block;
-                                    border-radius: 2px;
-                                    padding: 6px 15px;
-                                    transition: unset;
+                                    color: #5f6b7a;
+                                    display: inline-flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    min-width: 94px;
+                                    padding: 10px 20px;
+                                    border-radius: 8px;
+                                    line-height: 1;
+                                    transition: all .2s ease;
                                 }
-                                &:last-child {
-                                    margin-right: 0;
+
+                                &:hover {
+                                    .mdc-tab__text-label {
+                                        color: var(--blackColor);
+                                        background-color: #eef4ff;
+                                    }
                                 }
+
                                 &.mdc-tab--active {
                                     .mdc-tab__text-label {
                                         color: var(--whiteColor);
-                                        border-color: var(--daxaColor);
-                                        background-color: var(--daxaColor);
+                                        background: linear-gradient(135deg, #2f80ed 0%, #1f6fe5 100%);
+                                        box-shadow: 0 10px 20px rgba(47, 128, 237, 0.22);
                                     }
                                 }
                             }
@@ -87,7 +146,14 @@
                                 display: none;
                             }
                             .mat-mdc-tab-labels {
-                                display: block;
+                                display: inline-flex;
+                                align-items: center;
+                                gap: 6px;
+                                padding: 6px;
+                                border: 1px solid #d7e1f2;
+                                border-radius: 12px;
+                                background: linear-gradient(180deg, #f9fbff 0%, #f1f5fb 100%);
+                                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
                             }
                             .mat-mdc-tab-label-container {
                                 display: block;
@@ -117,14 +183,26 @@
                             .mat-mdc-tab-header {
                                 .mat-mdc-tab {
                                     .mdc-tab__text-label {
-                                        border-color: rgba(255, 255, 255, 0.09);
-                                        color: var(--whiteColor);
+                                        color: rgba(255, 255, 255, 0.78);
+                                    }
+                                    &:hover {
+                                        .mdc-tab__text-label {
+                                            color: var(--whiteColor);
+                                            background-color: rgba(255, 255, 255, 0.08);
+                                        }
                                     }
                                     &.mdc-tab--active {
                                         .mdc-tab__text-label {
-                                            border-color: var(--daxaColor);
+                                            background: linear-gradient(135deg, var(--daxaColor) 0%, #7c4dff 100%);
+                                            color: var(--whiteColor);
+                                            box-shadow: none;
                                         }
                                     }
+                                }
+                                .mat-mdc-tab-labels {
+                                    border-color: rgba(255, 255, 255, 0.08);
+                                    background: rgba(255, 255, 255, 0.04);
+                                    box-shadow: none;
                                 }
                             }
                         }
@@ -151,14 +229,10 @@
                                 text-align: left;
                                 
                                 .mat-mdc-tab {
-                                    margin-right: 10px;
                                     margin: {
                                         right: 0;
-                                        left: 10px;
+                                        left: 0;
                                     };
-                                    &:last-child {
-                                        margin-left: 0;
-                                    }
                                 }
                             }
                         }
@@ -171,6 +245,27 @@
 
 /* Max width 767px */
 @media only screen and (max-width : 767px) {
+
+    .variant-toolbar {
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .variant-toolbar__filters {
+        gap: 12px;
+    }
+
+    .variant-toolbar__search,
+    .variant-toolbar__field,
+    .variant-toolbar__action {
+        flex-basis: 100%;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .variant-toolbar__action {
+        margin-left: 0;
+    }
 
     .mat-mdc-card {
         &.daxa-card {
@@ -226,14 +321,21 @@
                                     top: 0;
                                     bottom: 5px;
                                 };
+                                justify-content: flex-start;
+
+                                .mat-mdc-tab-labels {
+                                    width: 100%;
+                                    justify-content: stretch;
+                                }
+
                                 .mat-mdc-tab {
+                                    flex: 1 1 0;
                                     font-size: 14px;
-                                    margin: {
-                                        right: 10px;
-                                        bottom: 10px;
-                                    };
+
                                     .mdc-tab__text-label {
-                                        padding: 5px 12px;
+                                        min-width: 0;
+                                        width: 100%;
+                                        padding: 10px 12px;
                                     }
                                 }
                             }
@@ -244,13 +346,7 @@
                             .mat-mdc-tab-group {
                                 .mat-mdc-tab-header {
                                     text-align: right;
-                                    
-                                    .mat-mdc-tab {
-                                        margin: {
-                                            right: 0;
-                                            left: 10px;
-                                        };
-                                    }
+                                    justify-content: flex-end;
                                 }
                             }
                         }
@@ -309,6 +405,18 @@
 /* Min width 768px to Max width 991px */
 @media only screen and (min-width : 768px) and (max-width : 991px) {
 
+    .variant-toolbar {
+        align-items: stretch;
+    }
+
+    .variant-toolbar__filters {
+        flex-basis: 100%;
+    }
+
+    .variant-toolbar__action {
+        margin-left: 0;
+    }
+
     ::ng-deep {
         .mat-mdc-card {
             &.daxa-card {
@@ -318,6 +426,7 @@
                             .mat-mdc-tab-header {
                                 text-align: left;
                                 margin-top: 0;
+                                justify-content: flex-start;
                             }
                         }
                     }
