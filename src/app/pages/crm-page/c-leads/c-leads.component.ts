@@ -7,7 +7,7 @@ import { MatCardModule } from '@angular/material/card';
 import { LeadConversionComponent } from './lead-conversion/lead-conversion.component';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatCheckboxModule } from '@angular/material/checkbox';
-import { formatDate, NgFor, NgIf } from '@angular/common';
+import { formatDate, NgClass, NgFor, NgIf } from '@angular/common';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
@@ -59,6 +59,7 @@ import { UsersService } from '../../../services/users.service';
         MatDatepickerModule,
         MatNativeDateModule,
         NgFor,
+        NgClass,
     ],
     templateUrl: './c-leads.component.html',
     styleUrl: './c-leads.component.scss',
@@ -66,6 +67,14 @@ import { UsersService } from '../../../services/users.service';
 export class CLeadsComponent {
     ELEMENT_DATA: PeriodicElement[] = [];
     readonly statusOptions = LEAD_STATUS_FILTER_OPTIONS;
+    private readonly leadStatusLabelMap = new Map<string, string>([
+        ['NEW', 'New'],
+        ['IN_PROGRESS', 'In Progress'],
+        ['ON_HOLD', 'On Hold'],
+        ['WON', 'Won'],
+        ['LOST', 'Lost'],
+        ['OTHER', 'Other'],
+    ]);
     readonly instituteTypeOptions = INSTITUTE_TYPE_OPTIONS;
     readonly stateOptions = INDIA_STATE_OPTIONS;
     filteredStateOptions = INDIA_STATE_OPTIONS;
@@ -328,7 +337,7 @@ export class CLeadsComponent {
                                   u?.assign_to ||
                                   'N/A',
 
-                            status: u.status,
+                            status: this.normalizeLeadStatus(u.status),
                             action: '', // we will handle icons directly in template
                         };
                     });
@@ -461,6 +470,51 @@ export class CLeadsComponent {
         return options.filter((option) =>
             option.label.toLowerCase().includes(normalizedSearchTerm),
         );
+    }
+
+    getLeadStatusLabel(status: any): string {
+        const normalizedStatus = this.normalizeLeadStatus(status);
+
+        return (
+            this.leadStatusLabelMap.get(normalizedStatus) ||
+            normalizedStatus.replace(/_/g, ' ') ||
+            'N/A'
+        );
+    }
+
+    getLeadStatusClass(status: any): string {
+        switch (this.normalizeLeadStatus(status)) {
+            case 'NEW':
+                return 'new';
+            case 'IN_PROGRESS':
+                return 'in-progress';
+            case 'ON_HOLD':
+                return 'in-progress';
+            case 'WON':
+                return 'won';
+            case 'LOST':
+                return 'lost';
+            default:
+                return 'other';
+        }
+    }
+
+    private normalizeLeadStatus(status: any): string {
+        if (typeof status !== 'string') {
+            return status ? String(status).trim().toUpperCase() : 'OTHER';
+        }
+
+        const normalizedStatus = status.trim().toUpperCase().replace(/[\s-]+/g, '_');
+
+        if (normalizedStatus === 'INPROGRESS') {
+            return 'IN_PROGRESS';
+        }
+
+        if (normalizedStatus === 'ONHOLD') {
+            return 'ON_HOLD';
+        }
+
+        return normalizedStatus || 'OTHER';
     }
 
     
