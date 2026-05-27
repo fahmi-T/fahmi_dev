@@ -532,6 +532,25 @@ export class CContactsComponent {
         );
     }
 
+    getContactStatusClass(status: any): string {
+        switch (this.normalizeContactStatus(status)) {
+            case 'NEW':
+                return 'new';
+            case 'DETAILS_SHARED':
+                return 'won';
+            case 'NOT_REACHABLE':
+                return 'on-hold';
+            case 'NOT_INTERESTED':
+                return 'lost';
+            case 'NOT_ENQUIRED':
+                return 'other';
+            case 'INACTIVE':
+                return 'deactive';
+            default:
+                return 'active';
+        }
+    }
+
     isInactiveStatus(status: any): boolean {
         return this.normalizeContactStatus(status) === 'INACTIVE';
     }

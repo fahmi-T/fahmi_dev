@@ -365,3 +365,9 @@
   border-radius: 6px;
   text-transform: none; /* Keep button text normal case */
 }
+
+::ng-deep .daxa-badge.on-hold {
+  color: #7c3aed;
+  border-color: #7c3aed;
+  background: rgba(124, 58, 237, 0.12);
+}

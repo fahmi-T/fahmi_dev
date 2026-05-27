@@ -363,3 +363,45 @@
   border-radius: 6px;
   text-transform: none; /* Keep button text normal case */
 }
+
+::ng-deep .contacts-list-card .daxa-badge.active {
+  color: #15803d;
+  border-color: #15803d;
+  background: rgba(21, 128, 61, 0.12);
+}
+
+::ng-deep .contacts-list-card .daxa-badge.new {
+  color: #15803d;
+  border-color: #15803d;
+  background: rgba(21, 128, 61, 0.12);
+}
+
+::ng-deep .contacts-list-card .daxa-badge.on-hold {
+  color: #7c3aed;
+  border-color: #7c3aed;
+  background: rgba(124, 58, 237, 0.12);
+}
+
+::ng-deep .contacts-list-card .daxa-badge.won {
+  color: #0f79f3;
+  border-color: #0f79f3;
+  background: rgba(15, 121, 243, 0.12);
+}
+
+::ng-deep .contacts-list-card .daxa-badge.lost {
+  color: #dc2626;
+  border-color: #dc2626;
+  background: rgba(220, 38, 38, 0.12);
+}
+
+::ng-deep .contacts-list-card .daxa-badge.other {
+  color: #475569;
+  border-color: #94a3b8;
+  background: rgba(148, 163, 184, 0.14);
+}
+
+::ng-deep .contacts-list-card .daxa-badge.deactive {
+  color: #b45309;
+  border-color: #b45309;
+  background: rgba(180, 83, 9, 0.12);
+}

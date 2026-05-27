@@ -243,6 +243,7 @@ export const CUSTOMER_KIND_OPTIONS = [
 ];
 
 export const ACTIVE_INACTIVE_OPTIONS = [
+    {value:'NEW', label: 'NEW'},
     { value: 'NOT_REACHABLE', label: 'NOT REACHABLE' },
     { value: 'DETAILS_SHARED', label: 'DETAILS SHARED' },
     { value: 'NOT_INTERESTED', label: 'NOT INTERESTED' },
@@ -252,6 +253,7 @@ export const ACTIVE_INACTIVE_OPTIONS = [
 
 export const ACTIVE_INACTIVE_FILTER_OPTIONS = [
     { value: '', label: 'All' },
+        {value:'NEW', label: 'NEW'},
    { value: 'NOT_REACHABLE', label: 'NOT REACHABLE' },
     { value: 'DETAILS_SHARED', label: 'DETAILS SHARED' },
     { value: 'NOT_INTERESTED', label: 'NOT INTERESTED' },

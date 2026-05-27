@@ -489,7 +489,7 @@ export class CLeadsComponent {
             case 'IN_PROGRESS':
                 return 'in-progress';
             case 'ON_HOLD':
-                return 'in-progress';
+                return 'on-hold';
             case 'WON':
                 return 'won';
             case 'LOST':

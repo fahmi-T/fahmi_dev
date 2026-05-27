@@ -352,7 +352,7 @@
                         <td mat-cell *matCellDef="let element">
                             <span
                                 class="daxa-badge d-inline-block"
-                                [ngClass]="isInactiveStatus(element.status) ? 'deactive' : 'active'"
+                                [ngClass]="getContactStatusClass(element.status)"
                             >
                                 {{ getStatusLabel(element.status) }}
                             </span>
