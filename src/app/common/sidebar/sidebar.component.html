@@ -124,6 +124,41 @@
                             Task
                         </span>
                     </a>
+                    <mat-expansion-panel>
+                        <mat-expansion-panel-header>
+                            <mat-panel-title>
+                                <i class="material-symbols-outlined">
+                                    share
+                                </i>
+                                <span class="title">
+                                    Social Media
+                                </span>
+                            </mat-panel-title>
+                        </mat-expansion-panel-header>
+                        <ul class="sidebar-sub-menu">
+                            <li class="sidemenu-item">
+                                <a routerLink="/chat" routerLinkActive="active"
+                                    [routerLinkActiveOptions]="{exact: true}" class="sidemenu-link"
+                                    (click)="closeSidebarOnMobile()">
+                                    WhatsApp
+                                </a>
+                            </li>
+                            <li class="sidemenu-item">
+                                <a routerLink="/facebook" routerLinkActive="active"
+                                    [routerLinkActiveOptions]="{exact: true}" class="sidemenu-link"
+                                    (click)="closeSidebarOnMobile()">
+                                    Facebook
+                                </a>
+                            </li>
+                            <li class="sidemenu-item">
+                                <a routerLink="/instagram" routerLinkActive="active"
+                                    [routerLinkActiveOptions]="{exact: true}" class="sidemenu-link"
+                                    (click)="closeSidebarOnMobile()">
+                                    Instagram
+                                </a>
+                            </li>
+                        </ul>
+                    </mat-expansion-panel>
 
                     <!-- <a routerLink="/expences" class="sidebar-menu-link" routerLinkActive="active"
                         [routerLinkActiveOptions]="{exact: true}" (click)="closeSidebarOnMobile()">

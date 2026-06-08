@@ -143,7 +143,7 @@ export const routes: Routes = [
         component: AddSchoolComponent,
         canActivate: [AuthGuard],
     },
-    // {path: 'chat', component: ChatComponent},
+    { path: 'chat', component: ChatComponent, canActivate: [AuthGuard] },
     // {path: 'kanban-board', component: KanbanBoardComponent},
     {
         path: 'crm-page',

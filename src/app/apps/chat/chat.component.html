@@ -1,7 +1,7 @@
 <!-- Breadcrumb -->
 <div class="breadcrumb-card mb-25 d-md-flex align-items-center justify-content-between">
     <h5 class="mb-0">
-        Chat
+        WhatsApp
     </h5>
     <ol class="breadcrumb list-unstyled mt-0 mb-0 pl-0">
         <li class="breadcrumb-item position-relative">
@@ -11,10 +11,10 @@
             </a>
         </li>
         <li class="breadcrumb-item position-relative">
-            Apps
+            Social Media
         </li>
         <li class="breadcrumb-item position-relative">
-            Chat
+            WhatsApp
         </li>
     </ol>
 </div>
@@ -332,7 +332,8 @@
                     </mat-tab>
                     <mat-tab label="Contacts">
                         <div class="chat-users-list">
-                            <div class="single-user-item active d-flex align-items-center justify-content-between">
+                            @for (contact of contacts; track contact.id) {
+                            <div class="single-user-item d-flex align-items-center justify-content-between">
                                 <div class="user d-flex align-items-center">
                                     <div class="img position-relative">
                                         <img src="images/users/user1.jpg" class="rounded-circle" alt="user-image">
@@ -340,128 +341,17 @@
                                     </div>
                                     <div class="title">
                                         <span class="d-block fw-medium">
-                                            Marcia Baker
+                                            {{ contact.contact_name || contact.name || 'Unknown Contact' }}
                                         </span>
                                     </div>
                                 </div>
                             </div>
-                            <div class="single-user-item d-flex align-items-center justify-content-between">
-                                <div class="user d-flex align-items-center">
-                                    <div class="img position-relative">
-                                        <img src="images/users/user2.jpg" class="rounded-circle" alt="user-image">
-                                        <span class="active-status"></span>
-                                    </div>
-                                    <div class="title">
-                                        <span class="d-block fw-medium">
-                                            Carolyn Barnes
-                                        </span>
-                                    </div>
-                                </div>
+                            }
+                            @empty {
+                            <div class="p-3 text-center text-muted">
+                                No contacts found.
                             </div>
-                            <div class="single-user-item d-flex align-items-center justify-content-between">
-                                <div class="user d-flex align-items-center">
-                                    <div class="img position-relative">
-                                        <img src="images/users/user4.jpg" class="rounded-circle" alt="user-image">
-                                        <span class="active-status off"></span>
-                                    </div>
-                                    <div class="title">
-                                        <span class="d-block fw-medium">
-                                            Donna Miller
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="single-user-item d-flex align-items-center justify-content-between">
-                                <div class="user d-flex align-items-center">
-                                    <div class="img position-relative">
-                                        <img src="images/users/user5.jpg" class="rounded-circle" alt="user-image">
-                                        <span class="active-status"></span>
-                                    </div>
-                                    <div class="title">
-                                        <span class="d-block fw-medium">
-                                            Barbara Cross
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="single-user-item d-flex align-items-center justify-content-between">
-                                <div class="user d-flex align-items-center">
-                                    <div class="img position-relative">
-                                        <img src="images/users/user6.jpg" class="rounded-circle" alt="user-image">
-                                        <span class="active-status off"></span>
-                                    </div>
-                                    <div class="title">
-                                        <span class="d-block fw-medium">
-                                            Rebecca Block
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="single-user-item d-flex align-items-center justify-content-between">
-                                <div class="user d-flex align-items-center">
-                                    <div class="img position-relative">
-                                        <img src="images/users/user7.jpg" class="rounded-circle" alt="user-image">
-                                        <span class="active-status"></span>
-                                    </div>
-                                    <div class="title">
-                                        <span class="d-block fw-medium">
-                                            Ramiro McCarty
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="single-user-item d-flex align-items-center justify-content-between">
-                                <div class="user d-flex align-items-center">
-                                    <div class="img position-relative">
-                                        <img src="images/users/user8.jpg" class="rounded-circle" alt="user-image">
-                                        <span class="active-status off"></span>
-                                    </div>
-                                    <div class="title">
-                                        <span class="d-block fw-medium">
-                                            Robert Fairweather
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="single-user-item d-flex align-items-center justify-content-between">
-                                <div class="user d-flex align-items-center">
-                                    <div class="img position-relative">
-                                        <img src="images/users/user9.jpg" class="rounded-circle" alt="user-image">
-                                        <span class="active-status"></span>
-                                    </div>
-                                    <div class="title">
-                                        <span class="d-block fw-medium">
-                                            Marcelino Haddock
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="single-user-item d-flex align-items-center justify-content-between">
-                                <div class="user d-flex align-items-center">
-                                    <div class="img position-relative">
-                                        <img src="images/users/user10.jpg" class="rounded-circle" alt="user-image">
-                                        <span class="active-status off"></span>
-                                    </div>
-                                    <div class="title">
-                                        <span class="d-block fw-medium">
-                                            Thomas Wilson
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="single-user-item d-flex align-items-center justify-content-between">
-                                <div class="user d-flex align-items-center">
-                                    <div class="img position-relative">
-                                        <img src="images/users/user11.jpg" class="rounded-circle" alt="user-image">
-                                        <span class="active-status"></span>
-                                    </div>
-                                    <div class="title">
-                                        <span class="d-block fw-medium">
-                                            Nathaniel Hulsey
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
+                            }
                         </div>
                     </mat-tab>
                 </mat-tab-group>
@@ -508,7 +398,7 @@
                         </button>
                         <mat-menu #chatHeaderMenu="matMenu" class="card-header-menu" xPosition="before">
                             <button mat-menu-item>
-                                Mute Chat
+                                Mute WhatsApp
                             </button>
                             <button mat-menu-item>
                                 Delete
