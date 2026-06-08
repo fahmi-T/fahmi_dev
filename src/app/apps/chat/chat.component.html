@@ -44,220 +44,49 @@
                 <mat-tab-group animationDuration="0ms">
                     <mat-tab label="All Message">
                         <div class="chat-users-list">
-                            <div class="single-user-item active d-flex align-items-center justify-content-between">
+                            @if (selectedMessages.length > 0) {
+                                <div class="p-3 border-bottom d-flex justify-content-end">
+                                    <button mat-raised-button color="primary" (click)="addToContactFromMessages()">
+                                        Add to contact ({{ selectedMessages.length }})
+                                    </button>
+                                </div>
+                            }
+                            @for (msg of messages; track msg.id) {
+                            <div class="single-user-item d-flex align-items-center justify-content-between" [class.active]="msg.active">
                                 <div class="user d-flex align-items-center">
+                                    <mat-checkbox 
+                                        (change)="toggleMessageSelection(msg)" 
+                                        [checked]="isMessageSelected(msg)" 
+                                        class="me-3">
+                                    </mat-checkbox>
                                     <div class="img position-relative">
-                                        <img src="images/users/user1.jpg" class="rounded-circle" alt="user-image">
-                                        <span class="active-status"></span>
+                                        <img [src]="msg.userImg" class="rounded-circle" alt="user-image">
+                                        <span class="active-status" [class.off]="msg.status === 'offline'"></span>
                                     </div>
                                     <div class="title">
                                         <span class="d-block fw-medium">
-                                            Marcia Baker
+                                            {{ msg.phone }}
                                         </span>
-                                        <span class="d-block text-success">
-                                            Typing...
+                                        <span class="d-block text-body" [class.text-success]="msg.text === 'Typing...'">
+                                            @if (msg.isVoice) {
+                                                <i class="ri-mic-line"></i>
+                                            }
+                                            {{ msg.text }}
                                         </span>
                                     </div>
                                 </div>
                                 <div class="info">
                                     <span class="time d-block text-body">
-                                        Just Now
+                                        {{ msg.time }}
                                     </span>
+                                    @if (msg.badge > 0) {
+                                        <span class="daxa-badge d-inline-block rounded-circle">
+                                            {{ msg.badge }}
+                                        </span>
+                                    }
                                 </div>
                             </div>
-                            <div class="single-user-item d-flex align-items-center justify-content-between">
-                                <div class="user d-flex align-items-center">
-                                    <div class="img position-relative">
-                                        <img src="images/users/user2.jpg" class="rounded-circle" alt="user-image">
-                                        <span class="active-status"></span>
-                                    </div>
-                                    <div class="title">
-                                        <span class="d-block fw-medium">
-                                            Carolyn Barnes
-                                        </span>
-                                        <span class="d-block text-body">
-                                            Hello Mateo...
-                                        </span>
-                                    </div>
-                                </div>
-                                <div class="info">
-                                    <span class="time d-block text-body">
-                                        Sun 9:10 PM
-                                    </span>
-                                    <span class="daxa-badge d-inline-block rounded-circle">
-                                        2
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="single-user-item d-flex align-items-center justify-content-between">
-                                <div class="user d-flex align-items-center">
-                                    <div class="img position-relative">
-                                        <img src="images/users/user4.jpg" class="rounded-circle" alt="user-image">
-                                        <span class="active-status off"></span>
-                                    </div>
-                                    <div class="title">
-                                        <span class="d-block fw-medium">
-                                            Donna Miller
-                                        </span>
-                                        <span class="d-block text-body">
-                                            Great ! 🔥
-                                        </span>
-                                    </div>
-                                </div>
-                                <div class="info">
-                                    <span class="time d-block text-body">
-                                        Mon 2:12 PM
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="single-user-item d-flex align-items-center justify-content-between">
-                                <div class="user d-flex align-items-center">
-                                    <div class="img position-relative">
-                                        <img src="images/users/user5.jpg" class="rounded-circle" alt="user-image">
-                                        <span class="active-status"></span>
-                                    </div>
-                                    <div class="title">
-                                        <span class="d-block fw-medium">
-                                            Barbara Cross
-                                        </span>
-                                        <span class="d-block text-body">
-                                            That cool, go for it...😀
-                                        </span>
-                                    </div>
-                                </div>
-                                <div class="info">
-                                    <span class="time d-block text-body">
-                                        Tue 8:50 AM
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="single-user-item d-flex align-items-center justify-content-between">
-                                <div class="user d-flex align-items-center">
-                                    <div class="img position-relative">
-                                        <img src="images/users/user6.jpg" class="rounded-circle" alt="user-image">
-                                        <span class="active-status off"></span>
-                                    </div>
-                                    <div class="title">
-                                        <span class="d-block fw-medium">
-                                            Rebecca Block
-                                        </span>
-                                        <span class="d-block text-body">
-                                            Hello!
-                                        </span>
-                                    </div>
-                                </div>
-                                <div class="info">
-                                    <span class="time d-block text-body">
-                                        Wed 9:20 PAM
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="single-user-item d-flex align-items-center justify-content-between">
-                                <div class="user d-flex align-items-center">
-                                    <div class="img position-relative">
-                                        <img src="images/users/user7.jpg" class="rounded-circle" alt="user-image">
-                                        <span class="active-status"></span>
-                                    </div>
-                                    <div class="title">
-                                        <span class="d-block fw-medium">
-                                            Ramiro McCarty
-                                        </span>
-                                        <span class="d-block text-body">
-                                            How are you Luca? Would...😐
-                                        </span>
-                                    </div>
-                                </div>
-                                <div class="info">
-                                    <span class="time d-block text-body">
-                                        Wed 11:50 PM
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="single-user-item d-flex align-items-center justify-content-between">
-                                <div class="user d-flex align-items-center">
-                                    <div class="img position-relative">
-                                        <img src="images/users/user8.jpg" class="rounded-circle" alt="user-image">
-                                        <span class="active-status off"></span>
-                                    </div>
-                                    <div class="title">
-                                        <span class="d-block fw-medium">
-                                            Robert Fairweather
-                                        </span>
-                                        <span class="voice d-block text-body">
-                                            <i class="ri-mic-line"></i>
-                                            Voice message
-                                        </span>
-                                    </div>
-                                </div>
-                                <div class="info">
-                                    <span class="time d-block text-body">
-                                        Thu 6:10 PM
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="single-user-item d-flex align-items-center justify-content-between">
-                                <div class="user d-flex align-items-center">
-                                    <div class="img position-relative">
-                                        <img src="images/users/user9.jpg" class="rounded-circle" alt="user-image">
-                                        <span class="active-status"></span>
-                                    </div>
-                                    <div class="title">
-                                        <span class="d-block fw-medium">
-                                            Marcelino Haddock
-                                        </span>
-                                        <span class="d-block text-body">
-                                            Cool ! 🔥
-                                        </span>
-                                    </div>
-                                </div>
-                                <div class="info">
-                                    <span class="time d-block text-body">
-                                        Fri 3:09 PM
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="single-user-item d-flex align-items-center justify-content-between">
-                                <div class="user d-flex align-items-center">
-                                    <div class="img position-relative">
-                                        <img src="images/users/user10.jpg" class="rounded-circle" alt="user-image">
-                                        <span class="active-status off"></span>
-                                    </div>
-                                    <div class="title">
-                                        <span class="d-block fw-medium">
-                                            Thomas Wilson
-                                        </span>
-                                        <span class="d-block text-body">
-                                            What are you doing...🙁
-                                        </span>
-                                    </div>
-                                </div>
-                                <div class="info">
-                                    <span class="time d-block text-body">
-                                        Sun 9:51 PM
-                                    </span>
-                                </div>
-                            </div>
-                            <div class="single-user-item d-flex align-items-center justify-content-between">
-                                <div class="user d-flex align-items-center">
-                                    <div class="img position-relative">
-                                        <img src="images/users/user11.jpg" class="rounded-circle" alt="user-image">
-                                        <span class="active-status"></span>
-                                    </div>
-                                    <div class="title">
-                                        <span class="d-block fw-medium">
-                                            Nathaniel Hulsey
-                                        </span>
-                                        <span class="d-block text-body">
-                                            Could you please...
-                                        </span>
-                                    </div>
-                                </div>
-                                <div class="info">
-                                    <span class="time d-block text-body">
-                                        Mon 7:23 AM
-                                    </span>
-                                </div>
-                            </div>
+                            }
                         </div>
                     </mat-tab>
                     <mat-tab label="Group Chat">
@@ -332,16 +161,28 @@
                     </mat-tab>
                     <mat-tab label="Contacts">
                         <div class="chat-users-list">
+                            @if (selectedContacts.length > 0) {
+                                <div class="p-3 border-bottom d-flex justify-content-end">
+                                    <button mat-raised-button color="primary" (click)="addToContact()">
+                                        Add to contact ({{ selectedContacts.length }})
+                                    </button>
+                                </div>
+                            }
                             @for (contact of contacts; track contact.id) {
                             <div class="single-user-item d-flex align-items-center justify-content-between">
                                 <div class="user d-flex align-items-center">
+                                    <mat-checkbox 
+                                        (change)="toggleContactSelection(contact)" 
+                                        [checked]="isContactSelected(contact)" 
+                                        class="me-3">
+                                    </mat-checkbox>
                                     <div class="img position-relative">
                                         <img src="images/users/user1.jpg" class="rounded-circle" alt="user-image">
                                         <span class="active-status"></span>
                                     </div>
                                     <div class="title">
                                         <span class="d-block fw-medium">
-                                            {{ contact.contact_name || contact.name || 'Unknown Contact' }}
+                                            {{ contact.phone || 'No Number' }}
                                         </span>
                                     </div>
                                 </div>
@@ -373,7 +214,7 @@
                         </div>
                         <div class="title">
                             <span class="d-block fw-medium">
-                                Marcia Baker
+                                +1 234-567-8901
                             </span>
                             <span class="d-block text-success">
                                 Active Now
